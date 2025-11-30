@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_number">
+    <sys_number action="INSERT_OR_UPDATE">
+        <category display_value="" name="x_1844390_d_mei_0_reservation">x_1844390_d_mei_0_reservation</category>
+        <maximum_digits>7</maximum_digits>
+        <number>1000</number>
+        <prefix>RES</prefix>
+        <sys_class_name>sys_number</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-11-25 11:22:14</sys_created_on>
+        <sys_id>1518bf67c31df2104f493eec050131e9</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>RES</sys_name>
+        <sys_package display_value="D'Mei Residence Inn" source="x_1844390_d_mei_0">2945d42fc311b2104f493eec0501317a</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="D'Mei Residence Inn">2945d42fc311b2104f493eec0501317a</sys_scope>
+        <sys_update_name>sys_number_1518bf67c31df2104f493eec050131e9</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-11-25 11:22:14</sys_updated_on>
+    </sys_number>
+</record_update>

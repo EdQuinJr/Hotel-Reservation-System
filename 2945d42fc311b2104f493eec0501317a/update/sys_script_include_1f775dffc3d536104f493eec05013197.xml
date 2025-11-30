@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>public</access>
+        <active>true</active>
+        <api_name>x_1844390_d_mei_0.HrsReservationAjax</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description/>
+        <mobile_callable>false</mobile_callable>
+        <name>HrsReservationAjax</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var HrsReservationAjax = Class.create();
+HrsReservationAjax.prototype = Object.extendsObject(global.AbstractAjaxProcessor, {
+
+    /**
+     * getRates()
+     * Returns: JSON string containing room_rate and activity_rate
+     * Used by the Reservation onChange client script
+     */
+    getRates: function() {
+        var roomSysId = this.getParameter('sysparm_room');
+        var activitySysId = this.getParameter('sysparm_activity');
+
+        var result = {
+            room_rate: 0,
+            activity_rate: 0
+        };
+
+        // ----- Fetch ROOM RATE -----
+        if (roomSysId) {
+            var rm = new GlideRecord('x_1844390_d_mei_0_room');
+            if (rm.get(roomSysId)) {
+                result.room_rate = parseFloat(rm.getValue('room_rate')) || 0;
+            }
+        }
+
+        // ----- Fetch ACTIVITY RATE -----
+        if (activitySysId) {
+            var act = new GlideRecord('x_1844390_d_mei_0_sports_activity');
+            if (act.get(activitySysId)) {
+                result.activity_rate = parseFloat(act.getValue('activity_rate')) || 0;
+            }
+        }
+
+        return JSON.stringify(result);
+    },
+
+    // required boilerplate
+    type: 'HrsReservationAjax'
+});
+]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-11-25 18:22:32</sys_created_on>
+        <sys_id>1f775dffc3d536104f493eec05013197</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>HrsReservationAjax</sys_name>
+        <sys_package display_value="D'Mei Residence Inn" source="x_1844390_d_mei_0">2945d42fc311b2104f493eec0501317a</sys_package>
+        <sys_policy>read</sys_policy>
+        <sys_scope display_value="D'Mei Residence Inn">2945d42fc311b2104f493eec0501317a</sys_scope>
+        <sys_update_name>sys_script_include_1f775dffc3d536104f493eec05013197</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-11-25 18:23:04</sys_updated_on>
+    </sys_script_include>
+</record_update>
