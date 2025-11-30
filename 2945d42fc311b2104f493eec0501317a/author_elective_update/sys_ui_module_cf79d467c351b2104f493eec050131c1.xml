@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_ui_module">
+    <sys_ui_module action="DELETE">
+        <active>true</active>
+        <application display_value="D'Mei Residence Inn">9386dcafc311b2104f493eec050131e2</application>
+        <filter/>
+        <name>Hotel Users</name>
+        <order/>
+        <path/>
+        <path_relative_to_root>false</path_relative_to_root>
+        <roles>x_1844390_d_mei_0.hotel_user_user</roles>
+        <sys_class_name>sys_ui_module</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-11-24 19:09:42</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>cf79d467c351b2104f493eec050131c1</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Hotel Users</sys_name>
+        <sys_package display_value="D'Mei Residence Inn" source="x_1844390_d_mei_0">2945d42fc311b2104f493eec0501317a</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="D'Mei Residence Inn">2945d42fc311b2104f493eec0501317a</sys_scope>
+        <sys_update_name>sys_ui_module_cf79d467c351b2104f493eec050131c1</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-11-24 19:09:42</sys_updated_on>
+        <table>x_1844390_d_mei_0_hotel_user</table>
+        <uncancelable>false</uncancelable>
+        <view_name/>
+    </sys_ui_module>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="D'Mei Residence Inn">2945d42fc311b2104f493eec0501317a</application>
+        <file_path/>
+        <instance_id>b3ebc2551b4a79d89377eb9b2d4bcb74</instance_id>
+        <instance_name>dev192946</instance_name>
+        <name>sys_ui_module_cf79d467c351b2104f493eec050131c1</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_ui_module"><sys_ui_module action="INSERT_OR_UPDATE"><active>true</active><application display_value="D'Mei Residence Inn">9386dcafc311b2104f493eec050131e2</application><filter/><name>Hotel Users</name><order/><path/><path_relative_to_root>false</path_relative_to_root><roles>x_1844390_d_mei_0.hotel_user_user</roles><sys_class_name>sys_ui_module</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2025-11-24 19:09:42</sys_created_on><sys_domain>global</sys_domain><sys_domain_path>/</sys_domain_path><sys_id>cf79d467c351b2104f493eec050131c1</sys_id><sys_mod_count>0</sys_mod_count><sys_name>Hotel Users</sys_name><sys_package display_value="D'Mei Residence Inn" source="x_1844390_d_mei_0">2945d42fc311b2104f493eec0501317a</sys_package><sys_policy/><sys_scope display_value="D'Mei Residence Inn">2945d42fc311b2104f493eec0501317a</sys_scope><sys_update_name>sys_ui_module_cf79d467c351b2104f493eec050131c1</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2025-11-24 19:09:42</sys_updated_on><table>x_1844390_d_mei_0_hotel_user</table><uncancelable>false</uncancelable><view_name/></sys_ui_module></record_update>]]></payload>
+        <payload_hash>-1070292985</payload_hash>
+        <record_name>Hotel Users</record_name>
+        <reverted_from/>
+        <source>b945d42fc311b2104f493eec05013183</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-11-24 19:09:42</sys_created_on>
+        <sys_id>8b79d467c351b2104f493eec050131d1</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>19ab74598460000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-11-24 19:09:42</sys_updated_on>
+        <type>Module</type>
+        <update_guid>8379d4678151b210ccf5118bd87f41c4</update_guid>
+        <update_guid_history>8379d4678151b210ccf5118bd87f41c4:-1070292985</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-11-24 19:10:11</sys_created_on>
+        <sys_db_object display_value="" name="sys_ui_module">sys_ui_module</sys_db_object>
+        <sys_id>34d3743074fe46f2b987c95b9d632921</sys_id>
+        <sys_metadata>cf79d467c351b2104f493eec050131c1</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Hotel Users</sys_name>
+        <sys_package display_value="D'Mei Residence Inn" source="x_1844390_d_mei_0">2945d42fc311b2104f493eec0501317a</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="D'Mei Residence Inn">2945d42fc311b2104f493eec0501317a</sys_scope>
+        <sys_scope_delete display_value="">48be9a5439be4eecab6af9449829bba1</sys_scope_delete>
+        <sys_update_name>sys_ui_module_cf79d467c351b2104f493eec050131c1</sys_update_name>
+        <sys_update_version display_value="sys_ui_module_cf79d467c351b2104f493eec050131c1">8b79d467c351b2104f493eec050131d1</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-11-24 19:10:11</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

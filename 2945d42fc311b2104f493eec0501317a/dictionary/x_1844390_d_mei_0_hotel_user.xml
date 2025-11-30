@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element db_object_id="b2a9dc67c351b2104f493eec050131db" extends="sys_user" label="Hotel User" max_length="40" name="x_1844390_d_mei_0_hotel_user" type="collection">
+        <element label="Age" max_length="40" name="age" type="integer"/>
+        <element choice="1" label="User type" max_length="40" name="user_type" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Registered User" sequence="0" value="registered user"/>
+                <element inactive_on_update="false" label="Guest" sequence="1" value="guest"/>
+                <element inactive_on_update="false" label="Employee" sequence="2" value="employee"/>
+            </choice>
+        </element>
+        <element label="Years Of Experience" max_length="40" name="years_of_experience" type="integer"/>
+    </element>
+</database>

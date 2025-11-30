@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element db_object_id="a4b8d423c351b2104f493eec050131d2" label="Sports Activity" max_length="40" name="x_1844390_d_mei_0_sports_activity" type="collection">
+        <element label="Date Time" max_length="40" name="date_time" type="glide_date_time"/>
+        <element label="Activity Rate" max_length="20" name="activity_rate" type="currency"/>
+        <element label="Name" max_length="40" name="name" type="string"/>
+    </element>
+</database>

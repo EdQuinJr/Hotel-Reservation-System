@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_script">
+    <sys_script action="INSERT_OR_UPDATE">
+        <abort_action>false</abort_action>
+        <access>package_private</access>
+        <action_delete>false</action_delete>
+        <action_insert>true</action_insert>
+        <action_query>false</action_query>
+        <action_update>true</action_update>
+        <active>true</active>
+        <add_message>false</add_message>
+        <advanced>true</advanced>
+        <change_fields>false</change_fields>
+        <client_callable>false</client_callable>
+        <collection>x_1844390_d_mei_0_reservation</collection>
+        <condition/>
+        <description/>
+        <execute_function>false</execute_function>
+        <filter_condition/>
+        <is_rest>false</is_rest>
+        <message/>
+        <name>Calculate Total Payment</name>
+        <order>200</order>
+        <priority>100</priority>
+        <rest_method/>
+        <rest_method_text/>
+        <rest_service/>
+        <rest_service_text/>
+        <rest_variables/>
+        <role_conditions/>
+        <script><![CDATA[(function executeRule(current, previous /*null on insert*/) {
+  // need days to be computed
+  if (!current.days || !current.room) {
+    // If days is not set yet, we can calculate trivially or abort (depends on flow)
+    // we assume BR_Calc_Number_Of_Days ran before and set current.days
+  }
+
+  var roomRate = 0;
+  var activityRate = 0;
+  var subtotal = 0;
+
+  // Get room rate
+  var roomGR = new GlideRecord('x_1844390_d_mei_0_room');
+  if (roomGR.get(current.room)) {
+    roomRate = parseFloat(roomGR.room_rate) || 0;
+  }
+
+  // Get activity rate if activity present
+  if (current.activity) {
+    var actGR = new GlideRecord('x_1844390_d_mei_0_sports_activity');
+    if (actGR.get(current.activity)) {
+      activityRate = parseFloat(actGR.activity_rate) || 0;
+    }
+  }
+
+  // Calculate subtotal
+  subtotal = (roomRate * parseInt(current.days, 10)) + activityRate;
+
+  // Apply discount if you have one (assuming field 'u_discount' percent value, optional)
+  if (current.discount) {
+    var discountPercent = parseFloat(current.discount) || 0; // e.g., 10 for 10%
+    var discountAmount = subtotal * (discountPercent / 100.0);
+    subtotal = subtotal - discountAmount;
+  }
+
+  current.total_payment = subtotal;
+})(current, previous);
+]]></script>
+        <sys_class_name>sys_script</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-11-25 12:18:29</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>6fc34cfbc35df2104f493eec050131b9</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>Calculate Total Payment</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="D'Mei Residence Inn" source="x_1844390_d_mei_0">2945d42fc311b2104f493eec0501317a</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="D'Mei Residence Inn">2945d42fc311b2104f493eec0501317a</sys_scope>
+        <sys_update_name>sys_script_6fc34cfbc35df2104f493eec050131b9</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-11-25 12:22:34</sys_updated_on>
+        <template/>
+        <when>before</when>
+    </sys_script>
+    <sys_translated_text action="delete_multiple" query="documentkey=6fc34cfbc35df2104f493eec050131b9"/>
+</record_update>

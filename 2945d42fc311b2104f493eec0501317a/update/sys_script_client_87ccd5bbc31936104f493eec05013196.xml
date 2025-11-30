@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_script_client">
+    <sys_script_client action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <applies_extended>false</applies_extended>
+        <condition/>
+        <description>Triggers live estimate calculation for days and total payment whenever key fields change.&#13;
+</description>
+        <field>discount</field>
+        <global>true</global>
+        <isolate_script>true</isolate_script>
+        <messages/>
+        <name>Live Estimate on Reservation Form (room)</name>
+        <order/>
+        <script><![CDATA[function onChange(control, oldValue, newValue, isLoading) {
+  if (isLoading) return;
+
+  var room = g_form.getValue('room');
+  var checkIn = g_form.getValue('check_in_date');
+  var checkOut = g_form.getValue('check_out_date');
+  if (!room || !checkIn || !checkOut) {
+    g_form.setValue('days', '');
+    g_form.setValue('total_payment', '');
+    return;
+  }
+
+  // Call server to get room_rate and activity_rate (recommended)
+  var ga = new GlideAjax('HrsReservationAjax'); // create Script Include with AJAX methods
+  ga.addParam('sysparm_name', 'getRates');
+  ga.addParam('sysparm_room', room);
+  ga.addParam('sysparm_activity', g_form.getValue('activity'));
+  ga.getXMLAnswer(function(response) {
+    try {
+      var obj = JSON.parse(response);
+      var roomRate = parseFloat(obj.room_rate || 0);
+      var activityRate = parseFloat(obj.activity_rate || 0);
+
+      // compute days in client (simple)
+      var inDate = new Date(checkIn);
+      var outDate = new Date(checkOut);
+      var msDiff = outDate.getTime() - inDate.getTime();
+      if (msDiff <= 0) {
+        g_form.showFieldMsg('check_out_date', 'Check-out must be after check-in', 'error');
+        return;
+      }
+      var days = Math.ceil(msDiff / (24*60*60*1000));
+      g_form.setValue('days', days);
+
+      var subtotal = roomRate * days + activityRate;
+      var discount = parseFloat(g_form.getValue('u_discount') || 0);
+      if (discount) subtotal = subtotal - (subtotal * (discount/100));
+      g_form.setValue('total_payment', subtotal.toFixed(2));
+    } catch (e) {
+      // fail silently, server BR will compute correct values
+    }
+  });
+}]]></script>
+        <sys_class_name>sys_script_client</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-11-25 18:43:15</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>87ccd5bbc31936104f493eec05013196</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Live Estimate on Reservation Form (room)</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="D'Mei Residence Inn" source="x_1844390_d_mei_0">2945d42fc311b2104f493eec0501317a</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="D'Mei Residence Inn">2945d42fc311b2104f493eec0501317a</sys_scope>
+        <sys_update_name>sys_script_client_87ccd5bbc31936104f493eec05013196</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-11-25 18:43:15</sys_updated_on>
+        <table>x_1844390_d_mei_0_reservation</table>
+        <type>onChange</type>
+        <ui_type>10</ui_type>
+        <view/>
+    </sys_script_client>
+</record_update>

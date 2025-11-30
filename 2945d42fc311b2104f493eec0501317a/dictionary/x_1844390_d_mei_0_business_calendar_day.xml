@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element db_object_id="fec75c63c351b2104f493eec05013129" label="Business Calendar Day" max_length="40" name="x_1844390_d_mei_0_business_calendar_day" type="collection">
+        <element label="Description" max_length="40" name="description" type="string"/>
+        <element label="Is Business Day" max_length="40" name="is_business_day" type="boolean"/>
+        <element label="Is Holiday" max_length="40" name="is_holiday" type="boolean"/>
+        <element label="Date" max_length="40" name="date" type="glide_date"/>
+    </element>
+</database>

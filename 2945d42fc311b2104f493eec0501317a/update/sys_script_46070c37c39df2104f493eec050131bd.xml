@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_script">
+    <sys_script action="INSERT_OR_UPDATE">
+        <abort_action>false</abort_action>
+        <access>package_private</access>
+        <action_delete>false</action_delete>
+        <action_insert>true</action_insert>
+        <action_query>false</action_query>
+        <action_update>true</action_update>
+        <active>true</active>
+        <add_message>false</add_message>
+        <advanced>true</advanced>
+        <change_fields>false</change_fields>
+        <client_callable>false</client_callable>
+        <collection>x_1844390_d_mei_0_reservation</collection>
+        <condition/>
+        <description/>
+        <execute_function>false</execute_function>
+        <filter_condition/>
+        <is_rest>false</is_rest>
+        <message/>
+        <name>Prevent Overlapping Reservations</name>
+        <order>300</order>
+        <priority>100</priority>
+        <rest_method/>
+        <rest_method_text/>
+        <rest_service/>
+        <rest_service_text/>
+        <rest_variables/>
+        <role_conditions/>
+        <script><![CDATA[// BR: Prevent overlapping reservations (robust)
+// When: Before Insert, Before Update. Advanced = true. Order ~300.
+
+(function executeRule(current, previous) {
+  // Required fields
+  if (!current.room || !current.check_in_date || !current.check_out_date) {
+    return;
+  }
+
+  // Ensure check_out > check_in
+  try {
+    var gdtIn = new GlideDateTime(current.check_in_date + ' 00:00:00');
+    var gdtOut = new GlideDateTime(current.check_out_date + ' 00:00:00');
+    if (gdtOut.getNumericValue() <= gdtIn.getNumericValue()) {
+      gs.addErrorMessage('Check-out must be after check-in.');
+      current.setAbortAction(true);
+      return;
+    }
+  } catch (e) {
+    // If conversion fails, let other validations handle it
+  }
+
+  var tbl = current.getTableName();
+  // Build encoded query - inclusive overlap to catch identical ranges
+  var enc = 'room=' + current.room +
+            '^sys_id!=' + current.sys_id +
+            '^check_in_date<=' + current.check_out_date +
+            '^check_out_date>=' + current.check_in_date;
+
+  gs.info('[OverlapCheck] table=' + tbl + ' enc=' + enc);
+
+  var gr = new GlideRecord(tbl);
+  gr.addEncodedQuery(enc);
+  gr.query();
+  while (gr.next()) {
+    // If the found reservation is cancelled, skip it (handle case-insensitively)
+    var st = (gr.getValue('status') || '').toString().toLowerCase();
+    if (st === 'cancelled' || st === 'canceled') {
+      continue;
+    }
+    var resNum = gr.getValue('number') || gr.getUniqueValue();
+    gs.addErrorMessage('Room already booked for the selected dates. Conflicting reservation: ' + resNum);
+    current.setAbortAction(true);
+    // log details for debugging
+    gs.info('[OverlapCheck] conflict found: sys_id=' + gr.getUniqueValue() +
+            ' res=' + resNum +
+            ' in=' + gr.getValue('check_in_date') +
+            ' out=' + gr.getValue('check_out_date'));
+    return;
+  }
+})(current, previous);]]></script>
+        <sys_class_name>sys_script</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-11-25 12:30:31</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>46070c37c39df2104f493eec050131bd</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_name>Prevent Overlapping Reservations</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="D'Mei Residence Inn" source="x_1844390_d_mei_0">2945d42fc311b2104f493eec0501317a</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="D'Mei Residence Inn">2945d42fc311b2104f493eec0501317a</sys_scope>
+        <sys_update_name>sys_script_46070c37c39df2104f493eec050131bd</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-11-25 12:49:11</sys_updated_on>
+        <template/>
+        <when>before</when>
+    </sys_script>
+    <sys_translated_text action="delete_multiple" query="documentkey=46070c37c39df2104f493eec050131bd"/>
+</record_update>
