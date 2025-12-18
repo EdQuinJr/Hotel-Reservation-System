@@ -4,13 +4,13 @@
             <element>user_name</element>
             <position>0</position>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2025-11-25 11:55:35</sys_created_on>
-            <sys_id>21bffb67c35df2104f493eec050131c2</sys_id>
+            <sys_created_on>2025-12-18 18:10:22</sys_created_on>
+            <sys_id>bf02f78f837932105d6894b6feaad35f</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_ui_formatter/>
             <sys_ui_section caption="NULL" display_value="" name="x_1844390_d_mei_0_hotel_user" sys_domain="global" view="Default view">02ab542bc351b2104f493eec05013179</sys_ui_section>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2025-11-25 11:55:35</sys_updated_on>
+            <sys_updated_on>2025-12-18 18:10:22</sys_updated_on>
             <sys_user/>
             <type/>
         </sys_ui_element>
@@ -18,13 +18,13 @@
             <element>first_name</element>
             <position>1</position>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2025-11-25 11:55:35</sys_created_on>
-            <sys_id>adbffb67c35df2104f493eec050131c2</sys_id>
+            <sys_created_on>2025-12-18 18:10:22</sys_created_on>
+            <sys_id>3f02f78f837932105d6894b6feaad360</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_ui_formatter/>
             <sys_ui_section caption="NULL" display_value="" name="x_1844390_d_mei_0_hotel_user" sys_domain="global" view="Default view">02ab542bc351b2104f493eec05013179</sys_ui_section>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2025-11-25 11:55:35</sys_updated_on>
+            <sys_updated_on>2025-12-18 18:10:22</sys_updated_on>
             <sys_user/>
             <type/>
         </sys_ui_element>
@@ -32,167 +32,153 @@
             <element>last_name</element>
             <position>2</position>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2025-11-25 11:55:35</sys_created_on>
-            <sys_id>2dbffb67c35df2104f493eec050131c3</sys_id>
+            <sys_created_on>2025-12-18 18:10:22</sys_created_on>
+            <sys_id>bb02f78f837932105d6894b6feaad361</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_ui_formatter/>
             <sys_ui_section caption="NULL" display_value="" name="x_1844390_d_mei_0_hotel_user" sys_domain="global" view="Default view">02ab542bc351b2104f493eec05013179</sys_ui_section>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2025-11-25 11:55:35</sys_updated_on>
+            <sys_updated_on>2025-12-18 18:10:22</sys_updated_on>
             <sys_user/>
             <type/>
         </sys_ui_element>
         <sys_ui_element action="INSERT_OR_UPDATE">
-            <element>user_type</element>
+            <element>title</element>
             <position>3</position>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2025-11-25 11:55:35</sys_created_on>
-            <sys_id>a9bffb67c35df2104f493eec050131c4</sys_id>
+            <sys_created_on>2025-12-18 18:10:22</sys_created_on>
+            <sys_id>3b02f78f837932105d6894b6feaad362</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_ui_formatter/>
             <sys_ui_section caption="NULL" display_value="" name="x_1844390_d_mei_0_hotel_user" sys_domain="global" view="Default view">02ab542bc351b2104f493eec05013179</sys_ui_section>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2025-11-25 11:55:35</sys_updated_on>
+            <sys_updated_on>2025-12-18 18:10:22</sys_updated_on>
             <sys_user/>
             <type/>
         </sys_ui_element>
         <sys_ui_element action="INSERT_OR_UPDATE">
-            <element>years_of_experience</element>
+            <element>department</element>
             <position>4</position>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2025-11-25 11:55:35</sys_created_on>
-            <sys_id>29bffb67c35df2104f493eec050131c5</sys_id>
+            <sys_created_on>2025-12-18 18:10:22</sys_created_on>
+            <sys_id>b702f78f837932105d6894b6feaad363</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_ui_formatter/>
             <sys_ui_section caption="NULL" display_value="" name="x_1844390_d_mei_0_hotel_user" sys_domain="global" view="Default view">02ab542bc351b2104f493eec05013179</sys_ui_section>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2025-11-25 11:55:35</sys_updated_on>
+            <sys_updated_on>2025-12-18 18:10:22</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>user_password</element>
+            <position>5</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2025-12-18 18:10:22</sys_created_on>
+            <sys_id>3702f78f837932105d6894b6feaad364</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_1844390_d_mei_0_hotel_user" sys_domain="global" view="Default view">02ab542bc351b2104f493eec05013179</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2025-12-18 18:10:22</sys_updated_on>
             <sys_user/>
             <type/>
         </sys_ui_element>
         <sys_ui_element action="INSERT_OR_UPDATE">
             <element>.split</element>
-            <position>5</position>
+            <position>6</position>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2025-11-25 11:55:35</sys_created_on>
-            <sys_id>a5bffb67c35df2104f493eec050131c6</sys_id>
+            <sys_created_on>2025-12-18 18:10:22</sys_created_on>
+            <sys_id>b302f78f837932105d6894b6feaad365</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_ui_formatter/>
             <sys_ui_section caption="NULL" display_value="" name="x_1844390_d_mei_0_hotel_user" sys_domain="global" view="Default view">02ab542bc351b2104f493eec05013179</sys_ui_section>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2025-11-25 11:55:35</sys_updated_on>
+            <sys_updated_on>2025-12-18 18:10:22</sys_updated_on>
             <sys_user/>
             <type>.split</type>
         </sys_ui_element>
         <sys_ui_element action="INSERT_OR_UPDATE">
             <element>email</element>
-            <position>6</position>
-            <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2025-11-25 11:55:35</sys_created_on>
-            <sys_id>25bffb67c35df2104f493eec050131c7</sys_id>
-            <sys_mod_count>0</sys_mod_count>
-            <sys_ui_formatter/>
-            <sys_ui_section caption="NULL" display_value="" name="x_1844390_d_mei_0_hotel_user" sys_domain="global" view="Default view">02ab542bc351b2104f493eec05013179</sys_ui_section>
-            <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2025-11-25 11:55:35</sys_updated_on>
-            <sys_user/>
-            <type/>
-        </sys_ui_element>
-        <sys_ui_element action="INSERT_OR_UPDATE">
-            <element>employee_number</element>
             <position>7</position>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2025-11-25 11:55:35</sys_created_on>
-            <sys_id>a1bffb67c35df2104f493eec050131c8</sys_id>
+            <sys_created_on>2025-12-18 18:10:22</sys_created_on>
+            <sys_id>3302f78f837932105d6894b6feaad366</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_ui_formatter/>
             <sys_ui_section caption="NULL" display_value="" name="x_1844390_d_mei_0_hotel_user" sys_domain="global" view="Default view">02ab542bc351b2104f493eec05013179</sys_ui_section>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2025-11-25 11:55:35</sys_updated_on>
+            <sys_updated_on>2025-12-18 18:10:22</sys_updated_on>
             <sys_user/>
             <type/>
         </sys_ui_element>
         <sys_ui_element action="INSERT_OR_UPDATE">
-            <element>preferred_language</element>
+            <element>user_type</element>
             <position>8</position>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2025-11-25 11:55:35</sys_created_on>
-            <sys_id>21bffb67c35df2104f493eec050131c9</sys_id>
+            <sys_created_on>2025-12-18 18:10:22</sys_created_on>
+            <sys_id>bf02f78f837932105d6894b6feaad366</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_ui_formatter/>
             <sys_ui_section caption="NULL" display_value="" name="x_1844390_d_mei_0_hotel_user" sys_domain="global" view="Default view">02ab542bc351b2104f493eec05013179</sys_ui_section>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2025-11-25 11:55:35</sys_updated_on>
+            <sys_updated_on>2025-12-18 18:10:22</sys_updated_on>
             <sys_user/>
             <type/>
         </sys_ui_element>
         <sys_ui_element action="INSERT_OR_UPDATE">
-            <element>age</element>
+            <element>years_of_experience</element>
             <position>9</position>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2025-11-25 11:55:35</sys_created_on>
-            <sys_id>adbffb67c35df2104f493eec050131c9</sys_id>
+            <sys_created_on>2025-12-18 18:10:22</sys_created_on>
+            <sys_id>f302f78f837932105d6894b6feaad374</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_ui_formatter/>
             <sys_ui_section caption="NULL" display_value="" name="x_1844390_d_mei_0_hotel_user" sys_domain="global" view="Default view">02ab542bc351b2104f493eec05013179</sys_ui_section>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2025-11-25 11:55:35</sys_updated_on>
+            <sys_updated_on>2025-12-18 18:10:22</sys_updated_on>
             <sys_user/>
             <type/>
         </sys_ui_element>
         <sys_ui_element action="INSERT_OR_UPDATE">
-            <element>time_zone</element>
+            <element>date_format</element>
             <position>10</position>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2025-11-25 11:55:35</sys_created_on>
-            <sys_id>2dbffb67c35df2104f493eec050131ca</sys_id>
+            <sys_created_on>2025-12-18 18:10:22</sys_created_on>
+            <sys_id>7302f78f837932105d6894b6feaad375</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_ui_formatter/>
             <sys_ui_section caption="NULL" display_value="" name="x_1844390_d_mei_0_hotel_user" sys_domain="global" view="Default view">02ab542bc351b2104f493eec05013179</sys_ui_section>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2025-11-25 11:55:35</sys_updated_on>
-            <sys_user/>
-            <type/>
-        </sys_ui_element>
-        <sys_ui_element action="INSERT_OR_UPDATE">
-            <element>phone</element>
-            <position>11</position>
-            <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2025-11-25 11:55:35</sys_created_on>
-            <sys_id>a9bffb67c35df2104f493eec050131cb</sys_id>
-            <sys_mod_count>0</sys_mod_count>
-            <sys_ui_formatter/>
-            <sys_ui_section caption="NULL" display_value="" name="x_1844390_d_mei_0_hotel_user" sys_domain="global" view="Default view">02ab542bc351b2104f493eec05013179</sys_ui_section>
-            <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2025-11-25 11:55:35</sys_updated_on>
+            <sys_updated_on>2025-12-18 18:10:22</sys_updated_on>
             <sys_user/>
             <type/>
         </sys_ui_element>
         <sys_ui_element action="INSERT_OR_UPDATE">
             <element>mobile_phone</element>
-            <position>12</position>
+            <position>11</position>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2025-11-25 11:55:35</sys_created_on>
-            <sys_id>29bffb67c35df2104f493eec050131cc</sys_id>
+            <sys_created_on>2025-12-18 18:10:22</sys_created_on>
+            <sys_id>ff02f78f837932105d6894b6feaad375</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_ui_formatter/>
             <sys_ui_section caption="NULL" display_value="" name="x_1844390_d_mei_0_hotel_user" sys_domain="global" view="Default view">02ab542bc351b2104f493eec05013179</sys_ui_section>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2025-11-25 11:55:35</sys_updated_on>
+            <sys_updated_on>2025-12-18 18:10:22</sys_updated_on>
             <sys_user/>
             <type/>
         </sys_ui_element>
         <sys_ui_element action="INSERT_OR_UPDATE">
             <element>photo</element>
-            <position>13</position>
+            <position>12</position>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2025-11-25 11:55:35</sys_created_on>
-            <sys_id>a5bffb67c35df2104f493eec050131cd</sys_id>
+            <sys_created_on>2025-12-18 18:10:22</sys_created_on>
+            <sys_id>7f02f78f837932105d6894b6feaad376</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_ui_formatter/>
             <sys_ui_section caption="NULL" display_value="" name="x_1844390_d_mei_0_hotel_user" sys_domain="global" view="Default view">02ab542bc351b2104f493eec05013179</sys_ui_section>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2025-11-25 11:55:35</sys_updated_on>
+            <sys_updated_on>2025-12-18 18:10:22</sys_updated_on>
             <sys_user/>
             <type/>
         </sys_ui_element>
@@ -210,9 +196,9 @@
             <sys_mod_count>0</sys_mod_count>
             <sys_name>x_1844390_d_mei_0_hotel_user</sys_name>
             <sys_overrides/>
-            <sys_package display_value="D'Mei Residence Inn" source="x_1844390_d_mei_0">2945d42fc311b2104f493eec0501317a</sys_package>
+            <sys_package display_value="Velara" source="x_1844390_d_mei_0">2945d42fc311b2104f493eec0501317a</sys_package>
             <sys_policy/>
-            <sys_scope display_value="D'Mei Residence Inn">2945d42fc311b2104f493eec0501317a</sys_scope>
+            <sys_scope display_value="Velara">2945d42fc311b2104f493eec0501317a</sys_scope>
             <sys_update_name>sys_ui_section_02ab542bc351b2104f493eec05013179</sys_update_name>
             <sys_updated_by>admin</sys_updated_by>
             <sys_updated_on>2025-11-24 19:19:12</sys_updated_on>

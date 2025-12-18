@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_css">
+    <sp_css action="DELETE">
+        <css>a {color: #2dc26b;}&#13;
+a:visited {color: #2dc26b;}&#13;
+a:hover {color: #ffffff;}&#13;
+</css>
+        <name>request_link.css</name>
+        <sys_class_name>sp_css</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-01 06:30:44</sys_created_on>
+        <sys_id>ab0d692583e5ba105d6894b6feaad3cc</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>request_link.css</sys_name>
+        <sys_package display_value="D'Mei Residence Inn" source="x_1844390_d_mei_0">2945d42fc311b2104f493eec0501317a</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="D'Mei Residence Inn">2945d42fc311b2104f493eec0501317a</sys_scope>
+        <sys_update_name>sp_css_ab0d692583e5ba105d6894b6feaad3cc</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-01 06:30:44</sys_updated_on>
+        <turn_off_scss_compilation>false</turn_off_scss_compilation>
+    </sp_css>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="Velara">2945d42fc311b2104f493eec0501317a</application>
+        <file_path/>
+        <instance_id>70a900d01b96fdd439a54089bd4bcb0f</instance_id>
+        <instance_name>dev198543</instance_name>
+        <name>sp_css_ab0d692583e5ba105d6894b6feaad3cc</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_css"><sp_css action="INSERT_OR_UPDATE"><css>a {color: #2dc26b;}&#13;
+a:visited {color: #2dc26b;}&#13;
+a:hover {color: #ffffff;}&#13;
+</css><name>request_link.css</name><sys_class_name>sp_css</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2025-12-01 06:30:44</sys_created_on><sys_id>ab0d692583e5ba105d6894b6feaad3cc</sys_id><sys_mod_count>0</sys_mod_count><sys_name>request_link.css</sys_name><sys_package display_value="D'Mei Residence Inn" source="x_1844390_d_mei_0">2945d42fc311b2104f493eec0501317a</sys_package><sys_policy/><sys_scope display_value="D'Mei Residence Inn">2945d42fc311b2104f493eec0501317a</sys_scope><sys_update_name>sp_css_ab0d692583e5ba105d6894b6feaad3cc</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2025-12-01 06:30:44</sys_updated_on><turn_off_scss_compilation>false</turn_off_scss_compilation></sp_css></record_update>]]></payload>
+        <payload_hash>36066206</payload_hash>
+        <record_name>request_link.css</record_name>
+        <reverted_from/>
+        <source>7edd971d83657a105d6894b6feaad36e</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-01 06:30:44</sys_created_on>
+        <sys_id>15ee216983e5ba105d6894b6feaad3b3</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>19ad89b3f330000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-01 06:30:44</sys_updated_on>
+        <type>Style Sheet</type>
+        <update_guid>d1ee2169bde5ba106f26fbbb47b7a7b2</update_guid>
+        <update_guid_history>d1ee2169bde5ba106f26fbbb47b7a7b2:36066206</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete display_value="request_link.css">542f696983e5ba105d6894b6feaad38b</sys_audit_delete>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-01 06:31:45</sys_created_on>
+        <sys_db_object display_value="" name="sp_css">sp_css</sys_db_object>
+        <sys_id>4b80721193344324a67bc460eed18fc4</sys_id>
+        <sys_metadata>ab0d692583e5ba105d6894b6feaad3cc</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>request_link.css</sys_name>
+        <sys_package display_value="Velara" source="x_1844390_d_mei_0">2945d42fc311b2104f493eec0501317a</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="Velara">2945d42fc311b2104f493eec0501317a</sys_scope>
+        <sys_scope_delete display_value="">48be9a5439be4eecab6af9449829bba1</sys_scope_delete>
+        <sys_update_name>sp_css_ab0d692583e5ba105d6894b6feaad3cc</sys_update_name>
+        <sys_update_version display_value="sp_css_ab0d692583e5ba105d6894b6feaad3cc">15ee216983e5ba105d6894b6feaad3b3</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-01 06:31:45</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

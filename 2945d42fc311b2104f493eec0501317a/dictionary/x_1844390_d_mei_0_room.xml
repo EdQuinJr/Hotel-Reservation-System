@@ -1,26 +1,29 @@
 <?xml version="1.0" encoding="UTF-8"?><database>
     <element db_object_id="4b55d82fc311b2104f493eec050131d4" label="Room" max_length="40" name="x_1844390_d_mei_0_room" type="collection">
         <element label="Capacity" max_length="40" name="capacity" type="integer"/>
+        <element label="Room rate" max_length="20" name="room_rate" type="currency"/>
+        <element attributes="ignore_filter_on_new=true" default="javascript:global.getNextObjNumberPadded();" label="Number" max_length="40" name="number" type="string"/>
         <element label="Active" max_length="40" name="active" type="boolean"/>
-        <element label="Room Status" max_length="40" name="room_status" type="choice">
+        <element choice="1" label="Type" max_length="40" name="type" type="choice">
             <choice>
-                <element inactive_on_update="false" label="Not Available" sequence="1" value="not_available"/>
-                <element inactive_on_update="false" label="Available" sequence="0" value="available"/>
+                <element inactive_on_update="false" label="Quad" sequence="3" value="quad"/>
+                <element inactive_on_update="false" label="Presidential Suite" sequence="7" value="presidential suite"/>
+                <element inactive_on_update="false" label="Executive Suite" sequence="6" value="executive suite"/>
+                <element inactive_on_update="false" label="Triple" sequence="2" value="triple"/>
+                <element inactive_on_update="false" label="Double" sequence="1" value="double"/>
+                <element inactive_on_update="false" label="King" sequence="5" value="king"/>
+                <element inactive_on_update="false" label="Queen" sequence="4" value="queen"/>
+                <element inactive_on_update="false" label="Single" sequence="0" value="single"/>
+            </choice>
+        </element>
+        <element label="Description" max_length="400" name="description" type="string"/>
+        <element choice="1" label="Room Status" max_length="40" name="room_status" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Maintenance" sequence="2" value="maintenance"/>
+                <element inactive_on_update="false" label="Free" sequence="0" value="free"/>
+                <element inactive_on_update="false" label="Occupied" sequence="1" value="occupied"/>
             </choice>
         </element>
         <element label="Name" max_length="40" name="name" type="string"/>
-        <element label="Room rate" max_length="20" name="room_rate" type="currency"/>
-        <element choice="1" label="Type" max_length="40" name="type" type="choice">
-            <choice>
-                <element inactive_on_update="false" label="Single" sequence="0" value="single"/>
-                <element inactive_on_update="false" label="Quad" sequence="3" value="quad"/>
-                <element inactive_on_update="false" label="Double" sequence="1" value="double"/>
-                <element inactive_on_update="false" label="Presidential Suite" sequence="7" value="presidential suite"/>
-                <element inactive_on_update="false" label="King" sequence="5" value="king"/>
-                <element inactive_on_update="false" label="Executive Suite" sequence="6" value="executive suite"/>
-                <element inactive_on_update="false" label="Queen" sequence="4" value="queen"/>
-                <element inactive_on_update="false" label="Triple" sequence="2" value="triple"/>
-            </choice>
-        </element>
     </element>
 </database>

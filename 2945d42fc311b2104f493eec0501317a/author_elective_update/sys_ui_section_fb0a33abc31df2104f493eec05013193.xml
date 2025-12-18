@@ -1,0 +1,326 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_ui_section action="DELETE" caption="Reservation Details" section_id="fb0a33abc31df2104f493eec05013193" sys_domain="global" table="x_1844390_d_mei_0_reservation" version="3" view="">
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>room</element>
+            <position>0</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2025-11-25 11:30:53</sys_created_on>
+            <sys_id>041a73abc31df2104f493eec05013113</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Reservation Details" display_value="Reservation Details" name="x_1844390_d_mei_0_reservation" sys_domain="global" view="Default view">fb0a33abc31df2104f493eec05013193</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2025-11-25 11:30:53</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>days</element>
+            <position>1</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2025-11-25 11:30:53</sys_created_on>
+            <sys_id>cc1a73abc31df2104f493eec05013113</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Reservation Details" display_value="Reservation Details" name="x_1844390_d_mei_0_reservation" sys_domain="global" view="Default view">fb0a33abc31df2104f493eec05013193</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2025-11-25 11:30:53</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>adults</element>
+            <position>2</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2025-11-25 11:30:53</sys_created_on>
+            <sys_id>881a73abc31df2104f493eec05013114</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Reservation Details" display_value="Reservation Details" name="x_1844390_d_mei_0_reservation" sys_domain="global" view="Default view">fb0a33abc31df2104f493eec05013193</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2025-11-25 11:30:53</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>children</element>
+            <position>3</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2025-11-25 11:30:53</sys_created_on>
+            <sys_id>441a73abc31df2104f493eec05013115</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Reservation Details" display_value="Reservation Details" name="x_1844390_d_mei_0_reservation" sys_domain="global" view="Default view">fb0a33abc31df2104f493eec05013193</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2025-11-25 11:30:53</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>.split</element>
+            <position>4</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2025-11-25 11:30:53</sys_created_on>
+            <sys_id>001a73abc31df2104f493eec05013116</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Reservation Details" display_value="Reservation Details" name="x_1844390_d_mei_0_reservation" sys_domain="global" view="Default view">fb0a33abc31df2104f493eec05013193</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2025-11-25 11:30:53</sys_updated_on>
+            <sys_user/>
+            <type>.split</type>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>check_in_date</element>
+            <position>5</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2025-11-25 11:30:53</sys_created_on>
+            <sys_id>c81a73abc31df2104f493eec05013116</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Reservation Details" display_value="Reservation Details" name="x_1844390_d_mei_0_reservation" sys_domain="global" view="Default view">fb0a33abc31df2104f493eec05013193</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2025-11-25 11:30:53</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>check_out_date</element>
+            <position>6</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2025-11-25 11:30:53</sys_created_on>
+            <sys_id>841a73abc31df2104f493eec05013117</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Reservation Details" display_value="Reservation Details" name="x_1844390_d_mei_0_reservation" sys_domain="global" view="Default view">fb0a33abc31df2104f493eec05013193</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2025-11-25 11:30:53</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>activity</element>
+            <position>7</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2025-11-25 11:30:53</sys_created_on>
+            <sys_id>401a73abc31df2104f493eec05013118</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Reservation Details" display_value="Reservation Details" name="x_1844390_d_mei_0_reservation" sys_domain="global" view="Default view">fb0a33abc31df2104f493eec05013193</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2025-11-25 11:30:53</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_section action="DELETE">
+            <caption>Reservation Details</caption>
+            <header>false</header>
+            <name>x_1844390_d_mei_0_reservation</name>
+            <roles/>
+            <sys_class_name>sys_ui_section</sys_class_name>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2025-11-25 11:30:53</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>fb0a33abc31df2104f493eec05013193</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>x_1844390_d_mei_0_reservation</sys_name>
+            <sys_overrides/>
+            <sys_package display_value="D'Mei Residence Inn" source="x_1844390_d_mei_0">2945d42fc311b2104f493eec0501317a</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="D'Mei Residence Inn">2945d42fc311b2104f493eec0501317a</sys_scope>
+            <sys_update_name>sys_ui_section_fb0a33abc31df2104f493eec05013193</sys_update_name>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2025-11-25 11:30:53</sys_updated_on>
+            <sys_user/>
+            <title>false</title>
+            <view display_value="Default view" name="NULL">Default view</view>
+            <view_name/>
+        </sys_ui_section>
+    </sys_ui_section>
+<sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="Velara">2945d42fc311b2104f493eec0501317a</application>
+        <file_path/>
+        <instance_id>70a900d01b96fdd439a54089bd4bcb0f</instance_id>
+        <instance_name>dev198543</instance_name>
+        <name>sys_ui_section_fb0a33abc31df2104f493eec05013193</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_ui_section caption="Reservation Details" section_id="fb0a33abc31df2104f493eec05013193" sys_domain="global" table="x_1844390_d_mei_0_reservation" version="3" view="">
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>room</element>
+            <position>0</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2025-11-25 11:30:53</sys_created_on>
+            <sys_id>041a73abc31df2104f493eec05013113</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Reservation Details" display_value="Reservation Details" name="x_1844390_d_mei_0_reservation" sys_domain="global" view="Default view">fb0a33abc31df2104f493eec05013193</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2025-11-25 11:30:53</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>days</element>
+            <position>1</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2025-11-25 11:30:53</sys_created_on>
+            <sys_id>cc1a73abc31df2104f493eec05013113</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Reservation Details" display_value="Reservation Details" name="x_1844390_d_mei_0_reservation" sys_domain="global" view="Default view">fb0a33abc31df2104f493eec05013193</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2025-11-25 11:30:53</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>adults</element>
+            <position>2</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2025-11-25 11:30:53</sys_created_on>
+            <sys_id>881a73abc31df2104f493eec05013114</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Reservation Details" display_value="Reservation Details" name="x_1844390_d_mei_0_reservation" sys_domain="global" view="Default view">fb0a33abc31df2104f493eec05013193</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2025-11-25 11:30:53</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>children</element>
+            <position>3</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2025-11-25 11:30:53</sys_created_on>
+            <sys_id>441a73abc31df2104f493eec05013115</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Reservation Details" display_value="Reservation Details" name="x_1844390_d_mei_0_reservation" sys_domain="global" view="Default view">fb0a33abc31df2104f493eec05013193</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2025-11-25 11:30:53</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>.split</element>
+            <position>4</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2025-11-25 11:30:53</sys_created_on>
+            <sys_id>001a73abc31df2104f493eec05013116</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Reservation Details" display_value="Reservation Details" name="x_1844390_d_mei_0_reservation" sys_domain="global" view="Default view">fb0a33abc31df2104f493eec05013193</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2025-11-25 11:30:53</sys_updated_on>
+            <sys_user/>
+            <type>.split</type>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>check_in_date</element>
+            <position>5</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2025-11-25 11:30:53</sys_created_on>
+            <sys_id>c81a73abc31df2104f493eec05013116</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Reservation Details" display_value="Reservation Details" name="x_1844390_d_mei_0_reservation" sys_domain="global" view="Default view">fb0a33abc31df2104f493eec05013193</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2025-11-25 11:30:53</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>check_out_date</element>
+            <position>6</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2025-11-25 11:30:53</sys_created_on>
+            <sys_id>841a73abc31df2104f493eec05013117</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Reservation Details" display_value="Reservation Details" name="x_1844390_d_mei_0_reservation" sys_domain="global" view="Default view">fb0a33abc31df2104f493eec05013193</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2025-11-25 11:30:53</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>activity</element>
+            <position>7</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2025-11-25 11:30:53</sys_created_on>
+            <sys_id>401a73abc31df2104f493eec05013118</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Reservation Details" display_value="Reservation Details" name="x_1844390_d_mei_0_reservation" sys_domain="global" view="Default view">fb0a33abc31df2104f493eec05013193</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2025-11-25 11:30:53</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_section action="INSERT_OR_UPDATE">
+            <caption>Reservation Details</caption>
+            <header>false</header>
+            <name>x_1844390_d_mei_0_reservation</name>
+            <roles/>
+            <sys_class_name>sys_ui_section</sys_class_name>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2025-11-25 11:30:53</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>fb0a33abc31df2104f493eec05013193</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>x_1844390_d_mei_0_reservation</sys_name>
+            <sys_overrides/>
+            <sys_package display_value="D'Mei Residence Inn" source="x_1844390_d_mei_0">2945d42fc311b2104f493eec0501317a</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="D'Mei Residence Inn">2945d42fc311b2104f493eec0501317a</sys_scope>
+            <sys_update_name>sys_ui_section_fb0a33abc31df2104f493eec05013193</sys_update_name>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2025-11-25 11:30:53</sys_updated_on>
+            <sys_user/>
+            <title>false</title>
+            <view display_value="Default view" name="NULL">Default view</view>
+            <view_name/>
+        </sys_ui_section>
+    </sys_ui_section>
+</record_update>]]></payload>
+        <payload_hash>1149202031</payload_hash>
+        <record_name>Reservation</record_name>
+        <reverted_from/>
+        <source>4ccdd7d983657a105d6894b6feaad30c</source>
+        <source_table>sys_upgrade_history</source_table>
+        <state>previous</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-11-30 19:56:53</sys_created_on>
+        <sys_id>e4dd531d83657a105d6894b6feaad345</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>19ad656f0210000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-11-30 19:56:53</sys_updated_on>
+        <type>Form Layout</type>
+        <update_guid>a4dd531de7657a10f41b32305914ac45</update_guid>
+        <update_guid_history>a4dd531de7657a10f41b32305914ac45:1149202031</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-18 18:39:54</sys_created_on>
+        <sys_db_object display_value="" name="sys_ui_section">sys_ui_section</sys_db_object>
+        <sys_id>0437d1acc23d4f0b8666f2da1d4809c1</sys_id>
+        <sys_metadata>fb0a33abc31df2104f493eec05013193</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>x_1844390_d_mei_0_reservation</sys_name>
+        <sys_package display_value="Velara" source="x_1844390_d_mei_0">2945d42fc311b2104f493eec0501317a</sys_package>
+        <sys_parent display_value="Reservation">340d946fc351b2104f493eec0501319a</sys_parent>
+        <sys_policy/>
+        <sys_scope display_value="Velara">2945d42fc311b2104f493eec0501317a</sys_scope>
+        <sys_scope_delete display_value="">48be9a5439be4eecab6af9449829bba1</sys_scope_delete>
+        <sys_update_name>sys_ui_section_fb0a33abc31df2104f493eec05013193</sys_update_name>
+        <sys_update_version display_value="sys_ui_section_fb0a33abc31df2104f493eec05013193">e4dd531d83657a105d6894b6feaad345</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-18 18:39:54</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

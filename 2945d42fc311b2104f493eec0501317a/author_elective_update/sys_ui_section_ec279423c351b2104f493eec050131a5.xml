@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_ui_section action="DELETE" caption="Room" section_id="ec279423c351b2104f493eec050131a5" sys_domain="global" table="x_1844390_d_mei_0_room" version="3" view="">
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>name</element>
+            <position>0</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2025-12-18 18:28:46</sys_created_on>
+            <sys_id>e9463b0b83b932105d6894b6feaad3bd</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Room" display_value="Room" name="x_1844390_d_mei_0_room" sys_domain="global" view="Default view">ec279423c351b2104f493eec050131a5</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2025-12-18 18:28:46</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>type</element>
+            <position>1</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2025-12-18 18:28:46</sys_created_on>
+            <sys_id>69463b0b83b932105d6894b6feaad3be</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Room" display_value="Room" name="x_1844390_d_mei_0_room" sys_domain="global" view="Default view">ec279423c351b2104f493eec050131a5</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2025-12-18 18:28:46</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>.split</element>
+            <position>2</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2025-12-18 18:28:46</sys_created_on>
+            <sys_id>e5463b0b83b932105d6894b6feaad3bf</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Room" display_value="Room" name="x_1844390_d_mei_0_room" sys_domain="global" view="Default view">ec279423c351b2104f493eec050131a5</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2025-12-18 18:28:46</sys_updated_on>
+            <sys_user/>
+            <type>.split</type>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>capacity</element>
+            <position>3</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2025-12-18 18:28:46</sys_created_on>
+            <sys_id>65463b0b83b932105d6894b6feaad3c0</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Room" display_value="Room" name="x_1844390_d_mei_0_room" sys_domain="global" view="Default view">ec279423c351b2104f493eec050131a5</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2025-12-18 18:28:46</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>room_rate</element>
+            <position>4</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2025-12-18 18:28:46</sys_created_on>
+            <sys_id>e1463b0b83b932105d6894b6feaad3c1</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Room" display_value="Room" name="x_1844390_d_mei_0_room" sys_domain="global" view="Default view">ec279423c351b2104f493eec050131a5</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2025-12-18 18:28:46</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_section action="DELETE">
+            <caption>Room</caption>
+            <header>false</header>
+            <name>x_1844390_d_mei_0_room</name>
+            <roles/>
+            <sys_class_name>sys_ui_section</sys_class_name>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2025-11-24 18:59:25</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>ec279423c351b2104f493eec050131a5</sys_id>
+            <sys_mod_count>1</sys_mod_count>
+            <sys_name>x_1844390_d_mei_0_room</sys_name>
+            <sys_overrides/>
+            <sys_package display_value="Velara" source="x_1844390_d_mei_0">2945d42fc311b2104f493eec0501317a</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="Velara">2945d42fc311b2104f493eec0501317a</sys_scope>
+            <sys_update_name>sys_ui_section_ec279423c351b2104f493eec050131a5</sys_update_name>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2025-12-18 18:28:46</sys_updated_on>
+            <sys_user/>
+            <title>true</title>
+            <view display_value="Default view" name="NULL">Default view</view>
+            <view_name/>
+        </sys_ui_section>
+    </sys_ui_section>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="Velara">2945d42fc311b2104f493eec0501317a</application>
+        <file_path/>
+        <instance_id>70a900d01b96fdd439a54089bd4bcb0f</instance_id>
+        <instance_name>dev198543</instance_name>
+        <name>sys_ui_section_ec279423c351b2104f493eec050131a5</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update><sys_ui_section caption="Room" section_id="ec279423c351b2104f493eec050131a5" sys_domain="global" table="x_1844390_d_mei_0_room" version="3" view=""><sys_ui_element action="INSERT_OR_UPDATE"><element>name</element><position>0</position><sys_created_by>admin</sys_created_by><sys_created_on>2025-12-18 18:28:46</sys_created_on><sys_id>e9463b0b83b932105d6894b6feaad3bd</sys_id><sys_mod_count>0</sys_mod_count><sys_ui_formatter/><sys_ui_section caption="Room" display_value="Room" name="x_1844390_d_mei_0_room" sys_domain="global" view="Default view">ec279423c351b2104f493eec050131a5</sys_ui_section><sys_updated_by>admin</sys_updated_by><sys_updated_on>2025-12-18 18:28:46</sys_updated_on><sys_user/><type/></sys_ui_element><sys_ui_element action="INSERT_OR_UPDATE"><element>type</element><position>1</position><sys_created_by>admin</sys_created_by><sys_created_on>2025-12-18 18:28:46</sys_created_on><sys_id>69463b0b83b932105d6894b6feaad3be</sys_id><sys_mod_count>0</sys_mod_count><sys_ui_formatter/><sys_ui_section caption="Room" display_value="Room" name="x_1844390_d_mei_0_room" sys_domain="global" view="Default view">ec279423c351b2104f493eec050131a5</sys_ui_section><sys_updated_by>admin</sys_updated_by><sys_updated_on>2025-12-18 18:28:46</sys_updated_on><sys_user/><type/></sys_ui_element><sys_ui_element action="INSERT_OR_UPDATE"><element>.split</element><position>2</position><sys_created_by>admin</sys_created_by><sys_created_on>2025-12-18 18:28:46</sys_created_on><sys_id>e5463b0b83b932105d6894b6feaad3bf</sys_id><sys_mod_count>0</sys_mod_count><sys_ui_formatter/><sys_ui_section caption="Room" display_value="Room" name="x_1844390_d_mei_0_room" sys_domain="global" view="Default view">ec279423c351b2104f493eec050131a5</sys_ui_section><sys_updated_by>admin</sys_updated_by><sys_updated_on>2025-12-18 18:28:46</sys_updated_on><sys_user/><type>.split</type></sys_ui_element><sys_ui_element action="INSERT_OR_UPDATE"><element>capacity</element><position>3</position><sys_created_by>admin</sys_created_by><sys_created_on>2025-12-18 18:28:46</sys_created_on><sys_id>65463b0b83b932105d6894b6feaad3c0</sys_id><sys_mod_count>0</sys_mod_count><sys_ui_formatter/><sys_ui_section caption="Room" display_value="Room" name="x_1844390_d_mei_0_room" sys_domain="global" view="Default view">ec279423c351b2104f493eec050131a5</sys_ui_section><sys_updated_by>admin</sys_updated_by><sys_updated_on>2025-12-18 18:28:46</sys_updated_on><sys_user/><type/></sys_ui_element><sys_ui_element action="INSERT_OR_UPDATE"><element>room_rate</element><position>4</position><sys_created_by>admin</sys_created_by><sys_created_on>2025-12-18 18:28:46</sys_created_on><sys_id>e1463b0b83b932105d6894b6feaad3c1</sys_id><sys_mod_count>0</sys_mod_count><sys_ui_formatter/><sys_ui_section caption="Room" display_value="Room" name="x_1844390_d_mei_0_room" sys_domain="global" view="Default view">ec279423c351b2104f493eec050131a5</sys_ui_section><sys_updated_by>admin</sys_updated_by><sys_updated_on>2025-12-18 18:28:46</sys_updated_on><sys_user/><type/></sys_ui_element><sys_ui_section action="INSERT_OR_UPDATE"><caption>Room</caption><header>false</header><name>x_1844390_d_mei_0_room</name><roles/><sys_class_name>sys_ui_section</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2025-11-24 18:59:25</sys_created_on><sys_domain>global</sys_domain><sys_domain_path>/</sys_domain_path><sys_id>ec279423c351b2104f493eec050131a5</sys_id><sys_mod_count>1</sys_mod_count><sys_name>x_1844390_d_mei_0_room</sys_name><sys_overrides/><sys_package display_value="Velara" source="x_1844390_d_mei_0">2945d42fc311b2104f493eec0501317a</sys_package><sys_policy/><sys_scope display_value="Velara">2945d42fc311b2104f493eec0501317a</sys_scope><sys_update_name>sys_ui_section_ec279423c351b2104f493eec050131a5</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2025-12-18 18:28:46</sys_updated_on><sys_user/><title>true</title><view display_value="Default view" name="NULL">Default view</view><view_name/></sys_ui_section></sys_ui_section></record_update>]]></payload>
+        <payload_hash>-826100714</payload_hash>
+        <record_name>Room</record_name>
+        <reverted_from/>
+        <source>7edd971d83657a105d6894b6feaad36e</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-18 18:28:46</sys_created_on>
+        <sys_id>65463b0b83b932105d6894b6feaad3c5</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>19b32b8bf060000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-18 18:28:46</sys_updated_on>
+        <type>Form Layout</type>
+        <update_guid>65463b0bfeb9321041b09b26900d2ac4</update_guid>
+        <update_guid_history>65463b0bfeb9321041b09b26900d2ac4:-826100714,e5463b0bbab932108a2ffb110852499a:-246118247,68dd531d5f657a100ff13dc16a95593a:553019332</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-18 18:32:08</sys_created_on>
+        <sys_db_object display_value="" name="sys_ui_section">sys_ui_section</sys_db_object>
+        <sys_id>318a402343fc47f0aa7dd0b65ce38c44</sys_id>
+        <sys_metadata>ec279423c351b2104f493eec050131a5</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Room</sys_name>
+        <sys_package display_value="Velara" source="x_1844390_d_mei_0">2945d42fc311b2104f493eec0501317a</sys_package>
+        <sys_parent display_value="Room">4b55d82fc311b2104f493eec050131d4</sys_parent>
+        <sys_policy/>
+        <sys_scope display_value="Velara">2945d42fc311b2104f493eec0501317a</sys_scope>
+        <sys_scope_delete display_value="">48be9a5439be4eecab6af9449829bba1</sys_scope_delete>
+        <sys_update_name>sys_ui_section_ec279423c351b2104f493eec050131a5</sys_update_name>
+        <sys_update_version display_value="sys_ui_section_ec279423c351b2104f493eec050131a5">65463b0b83b932105d6894b6feaad3c5</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-18 18:32:08</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

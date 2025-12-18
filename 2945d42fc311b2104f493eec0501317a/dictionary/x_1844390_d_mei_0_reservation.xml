@@ -1,25 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?><database>
     <element db_object_id="340d946fc351b2104f493eec0501319a" label="Reservation" max_length="40" name="x_1844390_d_mei_0_reservation" type="collection">
-        <element label="Check Out Date" max_length="40" name="check_out_date" type="glide_date"/>
-        <element label="Days" max_length="40" name="days" type="integer"/>
-        <element label="Check In Date" max_length="40" name="check_in_date" type="glide_date"/>
-        <element label="Room" mandatory="true" max_length="32" name="room" reference="x_1844390_d_mei_0_room" type="reference"/>
         <element label="Total Payment" max_length="40" name="total_payment" type="currency"/>
-        <element label="Guest" max_length="32" name="guest" reference="sys_user" type="reference"/>
+        <element label="Activity" max_length="32" name="activity" reference="x_1844390_d_mei_0_sports_activity" type="reference"/>
+        <element default="javascript:gs.getUserID();" dynamic_default_value="90d1921e5f510100a9ad2572f2b477fe" label="Guest" max_length="32" name="guest" reference="sys_user" type="reference" use_dynamic_default="true"/>
+        <element attributes="ignore_filter_on_new=true" default="javascript:global.getNextObjNumberPadded();" label="Number" max_length="40" name="number" type="string"/>
         <element label="Discount" max_length="38" name="discount" type="decimal"/>
         <element label="Adults" max_length="40" name="adults" type="integer"/>
-        <element label="Activity" max_length="32" name="activity" reference="x_1844390_d_mei_0_sports_activity" type="reference"/>
-        <element attributes="ignore_filter_on_new=true" default="javascript:global.getNextObjNumberPadded();" display="true" label="Number" max_length="40" name="number" type="string"/>
-        <element label="Children" max_length="40" name="children" type="integer"/>
-        <element choice="1" label="Status" max_length="40" name="status" type="choice">
+        <element choice="1" label="Status" max_length="40" name="status" read_only="true" type="choice">
             <choice>
-                <element inactive_on_update="false" label="Cancelled" sequence="2" value="cancelled"/>
-                <element inactive_on_update="false" label="Draft" sequence="0" value="draft"/>
                 <element inactive_on_update="false" label="Completed" sequence="3" value="completed"/>
+                <element inactive_on_update="false" label="Cancelled" sequence="2" value="cancelled"/>
                 <element inactive_on_update="false" label="Confirmed" sequence="1" value="confirmed"/>
+                <element inactive_on_update="false" label="Draft" sequence="0" value="draft"/>
             </choice>
         </element>
-        <element label="Reservation Number" max_length="40" name="reservation_number" type="string"/>
+        <element attributes="edge_encryption_enabled=true,ignore_filter_on_new=true" default="javascript:global.getNextObjNumberPadded" display="true" label="Reservation Number" max_length="40" name="reservation_number" type="string"/>
+        <element label="Days" max_length="40" name="days" read_only="true" type="integer"/>
+        <element label="Check In Date" max_length="40" name="check_in_date" type="glide_date"/>
+        <element label="Room" mandatory="true" max_length="32" name="room" reference="x_1844390_d_mei_0_room" type="reference"/>
+        <element label="Children" max_length="40" name="children" type="integer"/>
+        <element label="Check Out Date" max_length="40" name="check_out_date" type="glide_date"/>
         <index name="index">
             <element name="activity"/>
         </index>

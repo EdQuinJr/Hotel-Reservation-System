@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_security_acl_role">
+    <sys_security_acl_role action="DELETE">
+        <sys_class_name>sys_security_acl_role</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-11-24 19:15:57</sys_created_on>
+        <sys_id>a6ea5c2bc351b2104f493eec05013195</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>x_1844390_d_mei_0_hotel_user.x_1844390_d_mei_0.hotel_user_user</sys_name>
+        <sys_package display_value="D'Mei Residence Inn" source="x_1844390_d_mei_0">2945d42fc311b2104f493eec0501317a</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="D'Mei Residence Inn">2945d42fc311b2104f493eec0501317a</sys_scope>
+        <sys_security_acl display_value="x_1844390_d_mei_0_hotel_user">aeea5c2bc351b2104f493eec0501318f</sys_security_acl>
+        <sys_update_name>sys_security_acl_role_a6ea5c2bc351b2104f493eec05013195</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-11-24 19:15:57</sys_updated_on>
+        <sys_user_role display_value="x_1844390_d_mei_0.hotel_user_user" name="x_1844390_d_mei_0.hotel_user_user">43799467c351b2104f493eec05013194</sys_user_role>
+    </sys_security_acl_role>
+<sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="Velara">2945d42fc311b2104f493eec0501317a</application>
+        <file_path/>
+        <instance_id>70a900d01b96fdd439a54089bd4bcb0f</instance_id>
+        <instance_name>dev198543</instance_name>
+        <name>sys_security_acl_role_a6ea5c2bc351b2104f493eec05013195</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_security_acl_role">
+    <sys_security_acl_role action="INSERT_OR_UPDATE">
+        <sys_class_name>sys_security_acl_role</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-11-24 19:15:57</sys_created_on>
+        <sys_id>a6ea5c2bc351b2104f493eec05013195</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>x_1844390_d_mei_0_hotel_user.x_1844390_d_mei_0.hotel_user_user</sys_name>
+        <sys_package display_value="D'Mei Residence Inn" source="x_1844390_d_mei_0">2945d42fc311b2104f493eec0501317a</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="D'Mei Residence Inn">2945d42fc311b2104f493eec0501317a</sys_scope>
+        <sys_security_acl display_value="x_1844390_d_mei_0_hotel_user">aeea5c2bc351b2104f493eec0501318f</sys_security_acl>
+        <sys_update_name>sys_security_acl_role_a6ea5c2bc351b2104f493eec05013195</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-11-24 19:15:57</sys_updated_on>
+        <sys_user_role display_value="x_1844390_d_mei_0.hotel_user_user" name="x_1844390_d_mei_0.hotel_user_user">43799467c351b2104f493eec05013194</sys_user_role>
+    </sys_security_acl_role>
+</record_update>]]></payload>
+        <payload_hash>-2115780850</payload_hash>
+        <record_name>x_1844390_d_mei_0_hotel_user.x_1844390_d_mei_0.hotel_user_user</record_name>
+        <reverted_from/>
+        <source>4ccdd7d983657a105d6894b6feaad30c</source>
+        <source_table>sys_upgrade_history</source_table>
+        <state>previous</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-11-30 19:56:51</sys_created_on>
+        <sys_id>88dddfd983657a105d6894b6feaad3c9</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>19ad656e8c00000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-11-30 19:56:51</sys_updated_on>
+        <type>Access Roles</type>
+        <update_guid>48dddfd9e1657a10f314e4a8fe198fc9</update_guid>
+        <update_guid_history>48dddfd9e1657a10f314e4a8fe198fc9:-2115780850</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete display_value="x_1844390_d_mei_0_hotel_user.x_1844390_d_mei_0.hotel_user_user">c845778783b932105d6894b6feaad3e2</sys_audit_delete>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-18 18:24:18</sys_created_on>
+        <sys_db_object display_value="" name="sys_security_acl_role">sys_security_acl_role</sys_db_object>
+        <sys_id>0b81265bc28c4c4e829ef407e9ececc1</sys_id>
+        <sys_metadata>a6ea5c2bc351b2104f493eec05013195</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>x_1844390_d_mei_0_hotel_user.x_1844390_d_mei_0.hotel_user_user</sys_name>
+        <sys_package display_value="Velara" source="x_1844390_d_mei_0">2945d42fc311b2104f493eec0501317a</sys_package>
+        <sys_parent display_value="x_1844390_d_mei_0_hotel_user">aeea5c2bc351b2104f493eec0501318f</sys_parent>
+        <sys_policy/>
+        <sys_scope display_value="Velara">2945d42fc311b2104f493eec0501317a</sys_scope>
+        <sys_scope_delete display_value="">48be9a5439be4eecab6af9449829bba1</sys_scope_delete>
+        <sys_update_name>sys_security_acl_role_a6ea5c2bc351b2104f493eec05013195</sys_update_name>
+        <sys_update_version display_value="sys_security_acl_role_a6ea5c2bc351b2104f493eec05013195">88dddfd983657a105d6894b6feaad3c9</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-18 18:24:18</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

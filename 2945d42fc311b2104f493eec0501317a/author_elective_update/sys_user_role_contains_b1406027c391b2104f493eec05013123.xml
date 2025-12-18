@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_user_role_contains">
+    <sys_user_role_contains action="DELETE">
+        <contains display_value="itil" name="itil">282bf1fac6112285017366cb5f867469</contains>
+        <role display_value="x_1844390_d_mei_0.hrs.receptionist" name="x_1844390_d_mei_0.hrs.receptionist">6d10e4e3c391b2104f493eec05013182</role>
+        <sys_class_name>sys_user_role_contains</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-11-24 19:39:22</sys_created_on>
+        <sys_id>b1406027c391b2104f493eec05013123</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>itil.x_1844390_d_mei_0.hrs.receptionist</sys_name>
+        <sys_package display_value="D'Mei Residence Inn" source="x_1844390_d_mei_0">2945d42fc311b2104f493eec0501317a</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="D'Mei Residence Inn">2945d42fc311b2104f493eec0501317a</sys_scope>
+        <sys_update_name>sys_user_role_contains_b1406027c391b2104f493eec05013123</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-11-24 19:39:22</sys_updated_on>
+    </sys_user_role_contains>
+<sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="Velara">2945d42fc311b2104f493eec0501317a</application>
+        <file_path/>
+        <instance_id>70a900d01b96fdd439a54089bd4bcb0f</instance_id>
+        <instance_name>dev198543</instance_name>
+        <name>sys_user_role_contains_b1406027c391b2104f493eec05013123</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_user_role_contains">
+    <sys_user_role_contains action="INSERT_OR_UPDATE">
+        <contains display_value="itil" name="itil">282bf1fac6112285017366cb5f867469</contains>
+        <role display_value="x_1844390_d_mei_0.hrs.receptionist" name="x_1844390_d_mei_0.hrs.receptionist">6d10e4e3c391b2104f493eec05013182</role>
+        <sys_class_name>sys_user_role_contains</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-11-24 19:39:22</sys_created_on>
+        <sys_id>b1406027c391b2104f493eec05013123</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>itil.x_1844390_d_mei_0.hrs.receptionist</sys_name>
+        <sys_package display_value="D'Mei Residence Inn" source="x_1844390_d_mei_0">2945d42fc311b2104f493eec0501317a</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="D'Mei Residence Inn">2945d42fc311b2104f493eec0501317a</sys_scope>
+        <sys_update_name>sys_user_role_contains_b1406027c391b2104f493eec05013123</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-11-24 19:39:22</sys_updated_on>
+    </sys_user_role_contains>
+</record_update>]]></payload>
+        <payload_hash>-692676955</payload_hash>
+        <record_name>itil.x_1844390_d_mei_0.hrs.receptionist</record_name>
+        <reverted_from/>
+        <source>4ccdd7d983657a105d6894b6feaad30c</source>
+        <source_table>sys_upgrade_history</source_table>
+        <state>previous</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-11-30 19:56:53</sys_created_on>
+        <sys_id>a4dd531d83657a105d6894b6feaad3c8</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>19ad656f2420000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-11-30 19:56:53</sys_updated_on>
+        <type>Contained Role</type>
+        <update_guid>64dd531dde657a10b7e29d5c094c36c8</update_guid>
+        <update_guid_history>64dd531dde657a10b7e29d5c094c36c8:-692676955</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-18 18:20:28</sys_created_on>
+        <sys_db_object display_value="" name="sys_user_role_contains">sys_user_role_contains</sys_db_object>
+        <sys_id>3e05ec0709794711a9d4b9d7c4ee37d1</sys_id>
+        <sys_metadata>b1406027c391b2104f493eec05013123</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>itil.x_1844390_d_mei_0.hrs.receptionist</sys_name>
+        <sys_package display_value="Velara" source="x_1844390_d_mei_0">2945d42fc311b2104f493eec0501317a</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="Velara">2945d42fc311b2104f493eec0501317a</sys_scope>
+        <sys_scope_delete display_value="">48be9a5439be4eecab6af9449829bba1</sys_scope_delete>
+        <sys_update_name>sys_user_role_contains_b1406027c391b2104f493eec05013123</sys_update_name>
+        <sys_update_version display_value="sys_user_role_contains_b1406027c391b2104f493eec05013123">a4dd531d83657a105d6894b6feaad3c8</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-18 18:20:28</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

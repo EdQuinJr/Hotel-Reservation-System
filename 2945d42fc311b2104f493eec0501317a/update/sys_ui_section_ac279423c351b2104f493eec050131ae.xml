@@ -4,13 +4,13 @@
             <element>name</element>
             <position>0</position>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2025-11-25 11:38:58</sys_created_on>
-            <sys_id>92ebfb6fc31df2104f493eec050131df</sys_id>
+            <sys_created_on>2025-12-18 18:51:16</sys_created_on>
+            <sys_id>876bffc383f932105d6894b6feaad3dd</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_ui_formatter/>
             <sys_ui_section caption="Room Details" display_value="Room Details" name="x_1844390_d_mei_0_room" sys_domain="global" view="Default view">ac279423c351b2104f493eec050131ae</sys_ui_section>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2025-11-25 11:38:58</sys_updated_on>
+            <sys_updated_on>2025-12-18 18:51:16</sys_updated_on>
             <sys_user/>
             <type/>
         </sys_ui_element>
@@ -18,13 +18,13 @@
             <element>type</element>
             <position>1</position>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2025-11-25 11:38:58</sys_created_on>
-            <sys_id>12ebfb6fc31df2104f493eec050131e0</sys_id>
+            <sys_created_on>2025-12-18 18:51:16</sys_created_on>
+            <sys_id>cf6bffc383f932105d6894b6feaad3de</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_ui_formatter/>
             <sys_ui_section caption="Room Details" display_value="Room Details" name="x_1844390_d_mei_0_room" sys_domain="global" view="Default view">ac279423c351b2104f493eec050131ae</sys_ui_section>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2025-11-25 11:38:58</sys_updated_on>
+            <sys_updated_on>2025-12-18 18:51:16</sys_updated_on>
             <sys_user/>
             <type/>
         </sys_ui_element>
@@ -32,13 +32,13 @@
             <element>room_status</element>
             <position>2</position>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2025-11-25 11:38:58</sys_created_on>
-            <sys_id>9eebfb6fc31df2104f493eec050131e0</sys_id>
+            <sys_created_on>2025-12-18 18:51:16</sys_created_on>
+            <sys_id>4f6bffc383f932105d6894b6feaad3df</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_ui_formatter/>
             <sys_ui_section caption="Room Details" display_value="Room Details" name="x_1844390_d_mei_0_room" sys_domain="global" view="Default view">ac279423c351b2104f493eec050131ae</sys_ui_section>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2025-11-25 11:38:58</sys_updated_on>
+            <sys_updated_on>2025-12-18 18:51:16</sys_updated_on>
             <sys_user/>
             <type/>
         </sys_ui_element>
@@ -46,13 +46,13 @@
             <element>.split</element>
             <position>3</position>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2025-11-25 11:38:58</sys_created_on>
-            <sys_id>1eebfb6fc31df2104f493eec050131e1</sys_id>
+            <sys_created_on>2025-12-18 18:51:16</sys_created_on>
+            <sys_id>cb6bffc383f932105d6894b6feaad3e0</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_ui_formatter/>
             <sys_ui_section caption="Room Details" display_value="Room Details" name="x_1844390_d_mei_0_room" sys_domain="global" view="Default view">ac279423c351b2104f493eec050131ae</sys_ui_section>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2025-11-25 11:38:58</sys_updated_on>
+            <sys_updated_on>2025-12-18 18:51:16</sys_updated_on>
             <sys_user/>
             <type>.split</type>
         </sys_ui_element>
@@ -60,13 +60,13 @@
             <element>capacity</element>
             <position>4</position>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2025-11-25 11:38:58</sys_created_on>
-            <sys_id>9aebfb6fc31df2104f493eec050131e2</sys_id>
+            <sys_created_on>2025-12-18 18:51:16</sys_created_on>
+            <sys_id>4b6bffc383f932105d6894b6feaad3e1</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_ui_formatter/>
             <sys_ui_section caption="Room Details" display_value="Room Details" name="x_1844390_d_mei_0_room" sys_domain="global" view="Default view">ac279423c351b2104f493eec050131ae</sys_ui_section>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2025-11-25 11:38:58</sys_updated_on>
+            <sys_updated_on>2025-12-18 18:51:16</sys_updated_on>
             <sys_user/>
             <type/>
         </sys_ui_element>
@@ -74,13 +74,13 @@
             <element>room_rate</element>
             <position>5</position>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2025-11-25 11:38:58</sys_created_on>
-            <sys_id>1aebfb6fc31df2104f493eec050131e3</sys_id>
+            <sys_created_on>2025-12-18 18:51:16</sys_created_on>
+            <sys_id>c76bffc383f932105d6894b6feaad3e2</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_ui_formatter/>
             <sys_ui_section caption="Room Details" display_value="Room Details" name="x_1844390_d_mei_0_room" sys_domain="global" view="Default view">ac279423c351b2104f493eec050131ae</sys_ui_section>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2025-11-25 11:38:58</sys_updated_on>
+            <sys_updated_on>2025-12-18 18:51:16</sys_updated_on>
             <sys_user/>
             <type/>
         </sys_ui_element>
@@ -88,13 +88,41 @@
             <element>active</element>
             <position>6</position>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2025-11-25 11:38:58</sys_created_on>
-            <sys_id>96ebfb6fc31df2104f493eec050131e4</sys_id>
+            <sys_created_on>2025-12-18 18:51:16</sys_created_on>
+            <sys_id>476bffc383f932105d6894b6feaad3e3</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_ui_formatter/>
             <sys_ui_section caption="Room Details" display_value="Room Details" name="x_1844390_d_mei_0_room" sys_domain="global" view="Default view">ac279423c351b2104f493eec050131ae</sys_ui_section>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2025-11-25 11:38:58</sys_updated_on>
+            <sys_updated_on>2025-12-18 18:51:16</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>.end_split</element>
+            <position>7</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2025-12-18 18:51:16</sys_created_on>
+            <sys_id>c36bffc383f932105d6894b6feaad3e4</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Room Details" display_value="Room Details" name="x_1844390_d_mei_0_room" sys_domain="global" view="Default view">ac279423c351b2104f493eec050131ae</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2025-12-18 18:51:16</sys_updated_on>
+            <sys_user/>
+            <type>.end_split</type>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>description</element>
+            <position>8</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2025-12-18 18:51:16</sys_created_on>
+            <sys_id>436bffc383f932105d6894b6feaad3e5</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Room Details" display_value="Room Details" name="x_1844390_d_mei_0_room" sys_domain="global" view="Default view">ac279423c351b2104f493eec050131ae</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2025-12-18 18:51:16</sys_updated_on>
             <sys_user/>
             <type/>
         </sys_ui_element>
@@ -112,9 +140,9 @@
             <sys_mod_count>1</sys_mod_count>
             <sys_name>x_1844390_d_mei_0_room</sys_name>
             <sys_overrides/>
-            <sys_package display_value="D'Mei Residence Inn" source="x_1844390_d_mei_0">2945d42fc311b2104f493eec0501317a</sys_package>
+            <sys_package display_value="Velara" source="x_1844390_d_mei_0">2945d42fc311b2104f493eec0501317a</sys_package>
             <sys_policy/>
-            <sys_scope display_value="D'Mei Residence Inn">2945d42fc311b2104f493eec0501317a</sys_scope>
+            <sys_scope display_value="Velara">2945d42fc311b2104f493eec0501317a</sys_scope>
             <sys_update_name>sys_ui_section_ac279423c351b2104f493eec050131ae</sys_update_name>
             <sys_updated_by>admin</sys_updated_by>
             <sys_updated_on>2025-11-25 11:38:58</sys_updated_on>

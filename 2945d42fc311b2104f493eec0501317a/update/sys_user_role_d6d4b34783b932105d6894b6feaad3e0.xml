@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_user_role">
+    <sys_user_role action="INSERT_OR_UPDATE">
+        <assignable_by/>
+        <can_delegate>true</can_delegate>
+        <description>Guest of Velara</description>
+        <elevated_privilege>false</elevated_privilege>
+        <grantable>true</grantable>
+        <includes_roles/>
+        <name>x_1844390_d_mei_0.Guest</name>
+        <scoped_admin>false</scoped_admin>
+        <suffix>Guest</suffix>
+        <sys_class_name>sys_user_role</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-18 18:22:33</sys_created_on>
+        <sys_id>d6d4b34783b932105d6894b6feaad3e0</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>x_1844390_d_mei_0.Guest</sys_name>
+        <sys_package display_value="Velara" source="x_1844390_d_mei_0">2945d42fc311b2104f493eec0501317a</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Velara">2945d42fc311b2104f493eec0501317a</sys_scope>
+        <sys_update_name>sys_user_role_d6d4b34783b932105d6894b6feaad3e0</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-18 18:22:33</sys_updated_on>
+    </sys_user_role>
+</record_update>
