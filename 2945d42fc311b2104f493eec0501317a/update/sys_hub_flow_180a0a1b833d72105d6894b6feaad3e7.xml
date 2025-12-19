@@ -1,0 +1,1714 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_hub_flow">
+    <sys_hub_flow action="INSERT_OR_UPDATE">
+        <access>public</access>
+        <acls/>
+        <active>true</active>
+        <annotation/>
+        <attributes>browserActivatedIn=chrome,integrationActivatedIn=standalone,labelCacheCleanUpExecuted=true,timeFromCreateToActivate=8672000,viewActivatedIn=naturalLanguage</attributes>
+        <authored_on_release_version>28100</authored_on_release_version>
+        <callable_by_client_api>false</callable_by_client_api>
+        <category/>
+        <copied_from/>
+        <copied_from_name/>
+        <description>Notify receptionists when important changes occur.</description>
+        <display_name_after_preview/>
+        <flow_priority>HIGH</flow_priority>
+        <generation_source/>
+        <internal_name>reservation_updated_notification</internal_name>
+        <label_cache>[{"name":"Updated_1.current.children","label":"Trigger - Record Updated➛Reservation Record➛Children","reference":"","reference_display":"Children","type":"integer","base_type":"integer","parent_table_name":"x_1844390_d_mei_0_reservation","column_name":"children","usedInstances":{"0c810eda-398d-49cb-a71a-7a50a54b1724":[null]}},{"name":"Updated_1.current.adults","label":"Trigger - Record Updated➛Reservation Record➛Adults","reference":"","reference_display":"Adults","type":"integer","base_type":"integer","parent_table_name":"x_1844390_d_mei_0_reservation","column_name":"adults","usedInstances":{"0c810eda-398d-49cb-a71a-7a50a54b1724":[null]}},{"name":"Updated_1.current","label":"Trigger - Record Updated➛Reservation Record","reference":"x_1844390_d_mei_0_reservation","reference_display":"Reservation","type":"reference","base_type":"reference","usedInstances":{"0c810eda-398d-49cb-a71a-7a50a54b1724":["record"]},"attributes":{}},{"name":"842363a1-87be-4b51-905f-877482f02a16.Record.email","label":"1➛User Record➛Email","reference":"","reference_display":"Email","type":"email","base_type":"email","parent_table_name":"sys_user","column_name":"email","usedInstances":{"0c810eda-398d-49cb-a71a-7a50a54b1724":["ah_to"]}},{"name":"Updated_1.current.reservation_number","label":"Trigger - Record Updated➛Reservation Record➛Reservation Number","reference":"","reference_display":"Reservation Number","type":"string","base_type":"string","parent_table_name":"x_1844390_d_mei_0_reservation","column_name":"reservation_number","usedInstances":{"0c810eda-398d-49cb-a71a-7a50a54b1724":[null,"ah_subject"]}},{"name":"Updated_1.changed_fields","label":"Trigger - Record Updated➛Changed Fields","type":"array.object","base_type":"array.object","usedInstances":{"9bf59673-272b-49bb-84e1-80fa9eba957e":["items"],"5715626d-68e6-4f4f-90d6-c4b7d850e699":["change_summary-0"],"0c810eda-398d-49cb-a71a-7a50a54b1724":[null]},"attributes":{"uiTypeLabel":"Array.Object","co_type_name":"FDCollection","child_label":"FDChangeDetails","child_type_label":"Object","element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper","pwd2droppable":"true","uiType":"array.object","child_type":"object","child_name":"FDChangeDetails"}},{"name":"flow_variable.change_summary","label":"Flow Variables➛change_summary","type":"string","base_type":"string","usedInstances":{"5715626d-68e6-4f4f-90d6-c4b7d850e699":["change_summary-0"],"0c810eda-398d-49cb-a71a-7a50a54b1724":[null]},"attributes":{"sourceUiUniqueId":"","sourceType":"","sourceId":"","uiUniqueId":"cba245dc-f19c-4023-b020-e62a5f3bbe70"}},{"name":"Updated_1.current.number","label":"Trigger - Record Updated➛Reservation Record➛Number","reference":"","reference_display":"Number","type":"string","base_type":"string","parent_table_name":"x_1844390_d_mei_0_reservation","column_name":"number","usedInstances":{"0c810eda-398d-49cb-a71a-7a50a54b1724":[null]}},{"name":"Updated_1.current.status","label":"Trigger - Record Updated➛Reservation Record➛Status","reference":"","reference_display":"Status","type":"choice","base_type":"choice","parent_table_name":"x_1844390_d_mei_0_reservation","column_name":"status","choices":[{"label":"-- None --","used":false,"image":"","reference":false,"rawLabel":"-- None --","selected":false,"missing":false,"value":""},{"label":"Draft","used":false,"image":"","reference":false,"rawLabel":"Draft","selected":false,"missing":false,"value":"draft","parameters":{"name":"x_1844390_d_mei_0_reservation","dependent_values":[""]}},{"label":"Confirmed","used":false,"image":"","reference":false,"rawLabel":"Confirmed","selected":false,"missing":false,"value":"confirmed","parameters":{"name":"x_1844390_d_mei_0_reservation","dependent_values":[""]}},{"label":"Cancelled","used":false,"image":"","reference":false,"rawLabel":"Cancelled","selected":false,"missing":false,"value":"cancelled","parameters":{"name":"x_1844390_d_mei_0_reservation","dependent_values":[""]}},{"label":"Completed","used":false,"image":"","reference":false,"rawLabel":"Completed","selected":false,"missing":false,"value":"completed","parameters":{"name":"x_1844390_d_mei_0_reservation","dependent_values":[""]}}],"usedInstances":{"0c810eda-398d-49cb-a71a-7a50a54b1724":[null]}},{"name":"Updated_1.current.guest.name","label":"Trigger - Record Updated➛Reservation Record➛Guest➛Name","reference":"","reference_display":"Name","type":"string","base_type":"string","parent_table_name":"sys_user","column_name":"name","usedInstances":{"0c810eda-398d-49cb-a71a-7a50a54b1724":[null]}},{"name":"Updated_1.current.room.name","label":"Trigger - Record Updated➛Reservation Record➛Room➛Name","reference":"","reference_display":"Name","type":"string","base_type":"string","parent_table_name":"x_1844390_d_mei_0_room","column_name":"name","usedInstances":{"0c810eda-398d-49cb-a71a-7a50a54b1724":[null]}},{"name":"Updated_1.current.check_in_date","label":"Trigger - Record Updated➛Reservation Record➛Check In Date","reference":"","reference_display":"Check In Date","type":"glide_date","base_type":"glide_date","parent_table_name":"x_1844390_d_mei_0_reservation","column_name":"check_in_date","usedInstances":{"0c810eda-398d-49cb-a71a-7a50a54b1724":[null]}},{"name":"Updated_1.current.check_out_date","label":"Trigger - Record Updated➛Reservation Record➛Check Out Date","reference":"","reference_display":"Check Out Date","type":"glide_date","base_type":"glide_date","parent_table_name":"x_1844390_d_mei_0_reservation","column_name":"check_out_date","usedInstances":{"0c810eda-398d-49cb-a71a-7a50a54b1724":[null]}},{"name":"Updated_1.current.activity","label":"Trigger - Record Updated➛Reservation Record➛Activity","reference":"x_1844390_d_mei_0_sports_activity","reference_display":"Sports Activity","type":"reference","base_type":"reference","parent_table_name":"x_1844390_d_mei_0_reservation","column_name":"activity","usedInstances":{"0c810eda-398d-49cb-a71a-7a50a54b1724":[null]}},{"name":"Updated_1.current.total_payment","label":"Trigger - Record Updated➛Reservation Record➛Total Payment","reference":"","reference_display":"Total Payment","type":"currency","base_type":"currency","parent_table_name":"x_1844390_d_mei_0_reservation","column_name":"total_payment","usedInstances":{"0c810eda-398d-49cb-a71a-7a50a54b1724":[null]}}]</label_cache>
+        <master_snapshot>e71ec657837d72105d6894b6feaad306</master_snapshot>
+        <master_snapshot_digest/>
+        <name>Reservation Updated Notification</name>
+        <natlang/>
+        <outputs/>
+        <pre_compiled>false</pre_compiled>
+        <remote_trigger_id>061ba6178371b2105d6894b6feaad36b</remote_trigger_id>
+        <run_as>system</run_as>
+        <run_with_roles/>
+        <sc_callable>false</sc_callable>
+        <show_draft_actions>false</show_draft_actions>
+        <show_triggered_flows>false</show_triggered_flows>
+        <status>published</status>
+        <substatus/>
+        <sys_class_name>sys_hub_flow</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-19 05:14:13</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>180a0a1b833d72105d6894b6feaad3e7</sys_id>
+        <sys_mod_count>89</sys_mod_count>
+        <sys_name>Reservation Updated Notification</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="Velara" source="x_1844390_d_mei_0">2945d42fc311b2104f493eec0501317a</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Velara">2945d42fc311b2104f493eec0501317a</sys_scope>
+        <sys_update_name>sys_hub_flow_180a0a1b833d72105d6894b6feaad3e7</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-19 07:38:53</sys_updated_on>
+        <type>flow</type>
+        <updation_source/>
+        <version>2</version>
+        <version_record display_value="Created 2025-12-19 15:38:48">d61ba6178371b2105d6894b6feaad3d1</version_record>
+    </sys_hub_flow>
+    <sys_translated_text action="delete_multiple" query="documentkey=180a0a1b833d72105d6894b6feaad3e7"/>
+    <sys_variable_value action="delete_multiple" query="document_key=180a0a1b833d72105d6894b6feaad3e7"/>
+    <sys_flow_record_trigger action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <condition table="x_1844390_d_mei_0_reservation">status!=cancelled^status!=confirmed^roomVALCHANGES^ORcheck_in_dateVALCHANGES^ORcheck_out_dateVALCHANGES^ORactivityVALCHANGES^ORadultsVALCHANGES^ORchildrenVALCHANGES<item display_value="Cancelled" endquery="false" field="status" goto="false" newquery="false" operator="!=" or="false" value="cancelled"/>
+            <item display_value="Confirmed" endquery="false" field="status" goto="false" newquery="false" operator="!=" or="false" value="confirmed"/>
+            <item endquery="false" field="room" goto="false" newquery="false" operator="VALCHANGES" or="false" value=""/>
+            <item endquery="false" field="check_in_date" goto="false" newquery="false" operator="VALCHANGES" or="true" value=""/>
+            <item endquery="false" field="check_out_date" goto="false" newquery="false" operator="VALCHANGES" or="true" value=""/>
+            <item endquery="false" field="activity" goto="false" newquery="false" operator="VALCHANGES" or="true" value=""/>
+            <item endquery="false" field="adults" goto="false" newquery="false" operator="VALCHANGES" or="true" value=""/>
+            <item endquery="false" field="children" goto="false" newquery="false" operator="VALCHANGES" or="true" value=""/>
+        </condition>
+        <name/>
+        <on_delete>false</on_delete>
+        <on_insert>false</on_insert>
+        <on_update>true</on_update>
+        <published_version/>
+        <run_flow_in>background</run_flow_in>
+        <run_on_extended>false</run_on_extended>
+        <run_when_setting>both</run_when_setting>
+        <run_when_user_list/>
+        <run_when_user_setting>any</run_when_user_setting>
+        <sys_class_name>sys_flow_record_trigger</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-19 07:38:47</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>061ba6178371b2105d6894b6feaad36b</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_overrides/>
+        <sys_scope display_value="Velara">2945d42fc311b2104f493eec0501317a</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-19 07:38:47</sys_updated_on>
+        <table>x_1844390_d_mei_0_reservation</table>
+        <trigger_definition/>
+    </sys_flow_record_trigger>
+    <sys_trigger_runner_mapping action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <data>{"run_flow_in":"background","run_when_user_list":[],"run_when_setting":"both","run_when_user_setting":"any","run_on_extended":"false"}</data>
+        <identifier>180a0a1b833d72105d6894b6feaad3e7</identifier>
+        <runner>FDTriggerRunner</runner>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-19 07:38:47</sys_created_on>
+        <sys_id>021ba6178371b2105d6894b6feaad36c</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-19 07:38:47</sys_updated_on>
+        <trigger display_value="">061ba6178371b2105d6894b6feaad36b</trigger>
+    </sys_trigger_runner_mapping>
+    <sys_trigger_runner_mapping action="delete_multiple" query="identifier=180a0a1b833d72105d6894b6feaad3e7^sys_idNOT IN021ba6178371b2105d6894b6feaad36c"/>
+    <sys_hub_flow_stage action="delete_multiple" query="flow=180a0a1b833d72105d6894b6feaad3e7"/>
+    <sys_flow_cat_variable_model action="delete_multiple" query="id=180a0a1b833d72105d6894b6feaad3e7^sys_idNOT IN580a0a1b833d72105d6894b6feaad3e8"/>
+    <sys_flow_cat_variable_model action="INSERT_OR_UPDATE">
+        <id>180a0a1b833d72105d6894b6feaad3e7</id>
+        <name>Reservation Updated Notification</name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-19 05:14:13</sys_created_on>
+        <sys_id>580a0a1b833d72105d6894b6feaad3e8</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-19 05:14:13</sys_updated_on>
+    </sys_flow_cat_variable_model>
+    <sys_flow_cat_variable action="delete_multiple" query="flow_catalog_model=580a0a1b833d72105d6894b6feaad3e8"/>
+    <sys_hub_flow_input action="delete_multiple" query="model=180a0a1b833d72105d6894b6feaad3e7^sys_idNOT INac1a0a5f833d72105d6894b6feaad343,dc1ac65f833d72105d6894b6feaad3a4,e41a0a5f833d72105d6894b6feaad35a"/>
+    <sys_hub_flow_input action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,uiType=document_id,uiTypeLabel=Document ID</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent>table_name</dependent>
+        <dependent_on_field>table_name</dependent_on_field>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>current</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_type display_value="">document_id</internal_type>
+        <label>Record</label>
+        <mandatory>true</mandatory>
+        <max_length>200</max_length>
+        <model display_value="Reservation Updated Notification">180a0a1b833d72105d6894b6feaad3e7</model>
+        <model_id>180a0a1b833d72105d6894b6feaad3e7</model_id>
+        <model_table>sys_hub_flow</model_table>
+        <name>var__m_sys_hub_flow_input_180a0a1b833d72105d6894b6feaad3e7</name>
+        <next_element/>
+        <order>100</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_flow_input</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-19 05:14:30</sys_created_on>
+        <sys_id>ac1a0a5f833d72105d6894b6feaad343</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="Velara">2945d42fc311b2104f493eec0501317a</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-19 05:32:10</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>true</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_flow_input>
+    <sys_hub_action_input_action_instance action="delete_multiple" query="action_input=ac1a0a5f833d72105d6894b6feaad343"/>
+    <sys_hub_flow_input action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,test_input_hidden=true,uiType=table_name,uiTypeLabel=Table Name</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent/>
+        <dependent_on_field/>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>table_name</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_type display_value="">table_name</internal_type>
+        <label>Table Name</label>
+        <mandatory>false</mandatory>
+        <max_length>200</max_length>
+        <model display_value="Reservation Updated Notification">180a0a1b833d72105d6894b6feaad3e7</model>
+        <model_id>180a0a1b833d72105d6894b6feaad3e7</model_id>
+        <model_table>sys_hub_flow</model_table>
+        <name>var__m_sys_hub_flow_input_180a0a1b833d72105d6894b6feaad3e7</name>
+        <next_element/>
+        <order>101</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_flow_input</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-19 05:14:30</sys_created_on>
+        <sys_id>dc1ac65f833d72105d6894b6feaad3a4</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="Velara">2945d42fc311b2104f493eec0501317a</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-19 05:32:11</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>false</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_flow_input>
+    <sys_hub_action_input_action_instance action="delete_multiple" query="action_input=dc1ac65f833d72105d6894b6feaad3a4"/>
+    <sys_hub_flow_input action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>child_label=FDChangeDetails,child_name=FDChangeDetails,child_type=object,child_type_label=Object,co_type_name=FDCollection,element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,pwd2droppable=true,uiType=array.object,uiTypeLabel=Array.Object</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent/>
+        <dependent_on_field/>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>changed_fields</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_type display_value="String">string</internal_type>
+        <label>Changed Fields</label>
+        <mandatory>false</mandatory>
+        <max_length>4000</max_length>
+        <model display_value="Reservation Updated Notification">180a0a1b833d72105d6894b6feaad3e7</model>
+        <model_id>180a0a1b833d72105d6894b6feaad3e7</model_id>
+        <model_table>sys_hub_flow</model_table>
+        <name>var__m_sys_hub_flow_input_180a0a1b833d72105d6894b6feaad3e7</name>
+        <next_element/>
+        <order>100</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_flow_input</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-19 05:14:30</sys_created_on>
+        <sys_id>e41a0a5f833d72105d6894b6feaad35a</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="Velara">2945d42fc311b2104f493eec0501317a</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-19 05:14:30</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>false</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_flow_input>
+    <sys_hub_action_input_action_instance action="delete_multiple" query="action_input=e41a0a5f833d72105d6894b6feaad35a"/>
+    <sys_hub_flow_output action="delete_multiple" query="model=180a0a1b833d72105d6894b6feaad3e7"/>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=180a0a1b833d72105d6894b6feaad3e7"/>
+    <sys_hub_trigger_instance_v2 action="delete_multiple" query="flow=180a0a1b833d72105d6894b6feaad3e7^sys_idNOT IN1c1ac65f833d72105d6894b6feaad39b"/>
+    <sys_hub_trigger_instance_v2 action="INSERT_OR_UPDATE">
+        <comment/>
+        <display_text/>
+        <flow display_value="Reservation Updated Notification">180a0a1b833d72105d6894b6feaad3e7</flow>
+        <generation_source/>
+        <name>Updated</name>
+        <published_version/>
+        <remote_sys_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-19 05:14:29</sys_created_on>
+        <sys_id>1c1ac65f833d72105d6894b6feaad39b</sys_id>
+        <sys_mod_count>5</sys_mod_count>
+        <sys_scope/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-19 07:34:39</sys_updated_on>
+        <trigger_definition display_value="Updated">bb695e60c31322002841b63b12d3aea5</trigger_definition>
+        <trigger_inputs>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</trigger_inputs>
+        <trigger_outputs/>
+        <trigger_type>record_update</trigger_type>
+        <updation_source/>
+    </sys_hub_trigger_instance_v2>
+    <sys_hub_action_instance_v2 action="delete_multiple" query="flow=180a0a1b833d72105d6894b6feaad3e7^sys_idNOT IN66fd4257837d72105d6894b6feaad34e,e38f8a1b837d72105d6894b6feaad382"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Look Up Record">9d09f99587003300663ca1bb36cb0ba3</action_type>
+        <action_type_parent display_value="Look Up Record">b93f42810b30030085c083eb37673a63</action_type_parent>
+        <attributes/>
+        <comment>to find user with receptionist role but since this is demo one user is enough but for actual work it should be to lookup group</comment>
+        <compiled_snapshot>9d09f99587003300663ca1bb36cb0ba3</compiled_snapshot>
+        <display_text/>
+        <flow display_value="Reservation Updated Notification">180a0a1b833d72105d6894b6feaad3e7</flow>
+        <generation_source/>
+        <order>1</order>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-19 05:31:35</sys_created_on>
+        <sys_id>66fd4257837d72105d6894b6feaad34e</sys_id>
+        <sys_mod_count>19</sys_mod_count>
+        <sys_scope display_value="Velara">2945d42fc311b2104f493eec0501317a</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-19 09:46:48</sys_updated_on>
+        <ui_id>842363a1-87be-4b51-905f-877482f02a16</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+VY32/jKBD+Vyw/pzk7TuKkb6dWkVba20ptd1/2Vggb3KAj4AXcn+r/foPBiZW4SaxLpVb3yDDANzPfNwb/fAkZCc9DMo/mxXw+maVRlCRRNJ0mOY6zLJnmWZThcTgIBV5R8DQ44xSG95hXdqyfNKo0VWAiTJccP/3wM9+dNV8yThQV4fnPX4OwxAr2MTBz/rI1dSwQjjPKwfXWI9kCZp7K9RDVc872tb0s+OYmpCIWSjQI6aOhglDAUGCu6SBcYUGwkeppbVEUkyvBN4YlEwZ2DK3zo2bPcO4ssn4Fhahy6ubWQ+QT5MzFJTb4xqgqN5XyrvlSspxqlw9CC1xxc9G2OYer0jAp3BIXtlstebUS31w6wvUGTT3AAoVChJY2UIvch1HcLOXDdYNywUSdEz/JZY75eoSNUSyrjMXzElJOV7ARWuGyZOIOlUres3oxYFkN7zgMhgWXD3CoZndiiHMLfAh5xcMF2C9r8w+smI3iL9impkzBODAEuRJqWak6lfco55WuJxQW2u0Vvg4sBS841noTOaQc/a4sbpcHHzFySbNLcsVK8ydscU99cK+DRguTvRScbyiXS0GYRaFbglCSU/13BWvJI4pn43EyjxBBK8pQNLymOa2Lx7TZVUyfpT1ldTimRlYX7aC6AvUC27F97drACyw+mcDGUfSZJAaHfzyF9deMS8EB4cRkL8nIhk9aKoNcLlvK2RVEb54fAaHh+ZVlZpA9vYXK07xglJOu78jCTmx9R0b/z+/IhyQ5ACLIVY8JzkR9KQCg78X+yV7qZfEWz2p6ta5R1oZ1vqsBHBgZPPdWwhFwGiXcwNnBrcPTAbHp9zVltnt9Y/QCSE4mgGR0GgG8rMNcJ7Ij58090Faz8X+2/njbHyjYWhC/dgms15lx3zNHr7sCTnopuE02N3P5BudOfGF8Q5GD92wBS1jqz0NOv+iBkTtqNqc3XkSaB8z/6Zr3jENNoerw3uHyGe99/2Styycr0Aoqx0q4IyuaAzk0woqiQlaCIH873hDJVrJgShvvvNtorinoRwQShBmYJQ1q72Dt3fNDfDiOJpVfiqAJxJ+mAwgkqAMJ1oH0C7tP0xqf8HJ66qa1wIzX1YCHT9kqJ1VKqjca14FC7mHEkV3tSFDxSUH997bXJYHO9ncA66d4RZ++NeUUZ+MRnqZJHEdRHJE0mqVpPJtmxRSn42KjUYS0yKGbws4FUAW2Rw01mjpHu/3HtdS+jeYIVA0FL6Wwj+tRagILC+obNLAOA/cNJZPwRsdiq6Pcwnfij4XH7/k6+XBd5VP8U6rY7Xamnakz1+91b6jYd8F+V/SLpdiMRqNZTPKzWRqnZ+OCTM/mBE/O8DybpAmh+bg45VXg17+GHHFblRUAAA==</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=66fd4257837d72105d6894b6feaad34e"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Send Email">c1806bf4a70323008299b39f087901cb</action_type>
+        <action_type_parent display_value="Send Email">98c181d20b100300d97d8bf637673ab5</action_type_parent>
+        <attributes/>
+        <comment>send email to the receptionist</comment>
+        <compiled_snapshot>c1806bf4a70323008299b39f087901cb</compiled_snapshot>
+        <display_text/>
+        <flow display_value="Reservation Updated Notification">180a0a1b833d72105d6894b6feaad3e7</flow>
+        <generation_source/>
+        <order>2</order>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-19 05:38:28</sys_created_on>
+        <sys_id>e38f8a1b837d72105d6894b6feaad382</sys_id>
+        <sys_mod_count>44</sys_mod_count>
+        <sys_scope display_value="Velara">2945d42fc311b2104f493eec0501317a</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-19 09:46:48</sys_updated_on>
+        <ui_id>0c810eda-398d-49cb-a71a-7a50a54b1724</ui_id>
+        <updation_source/>
+        <values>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</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=e38f8a1b837d72105d6894b6feaad382"/>
+    <sys_hub_sub_flow_instance_v2 action="delete_multiple" query="flow=180a0a1b833d72105d6894b6feaad3e7"/>
+    <sys_hub_flow_logic_instance_v2 action="delete_multiple" query="flow=180a0a1b833d72105d6894b6feaad3e7"/>
+    <sys_hub_pill_compound action="delete_multiple" query="attached_to=180a0a1b833d72105d6894b6feaad3e7^sys_idNOT IN00612a5f83fd72105d6894b6feaad3fe,11c69a9783bd72105d6894b6feaad300,195dd25783fd72105d6894b6feaad30f,1dc65a9783bd72105d6894b6feaad3fe,2ec9e6538371b2105d6894b6feaad36e,51c65a9783bd72105d6894b6feaad3ff,55c69a9783bd72105d6894b6feaad300,7c46625b8331b2105d6894b6feaad320,8d1b26178371b2105d6894b6feaad358,95c65a9783bd72105d6894b6feaad3ff,99c65a9783bd72105d6894b6feaad3fd,99c69a9783bd72105d6894b6feaad300,c91b26178371b2105d6894b6feaad357,d5c65a9783bd72105d6894b6feaad3fe,d9c65a9783bd72105d6894b6feaad3ff,e6c9e6538371b2105d6894b6feaad36e"/>
+    <sys_hub_pill_compound action="INSERT_OR_UPDATE">
+        <attached_to>180a0a1b833d72105d6894b6feaad3e7</attached_to>
+        <extra_info/>
+        <order>0</order>
+        <prescription>{{flow_variable.change_summary}}</prescription>
+        <source_ui_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-19 06:56:20</sys_created_on>
+        <sys_id>00612a5f83fd72105d6894b6feaad3fe</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="Velara">2945d42fc311b2104f493eec0501317a</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-19 06:56:20</sys_updated_on>
+        <transform_compositions>[]</transform_compositions>
+        <transform_definition_id/>
+        <ui_id>1f5ccc82-6a47-471c-8a29-b59f6069e499</ui_id>
+    </sys_hub_pill_compound>
+    <sys_hub_pill_compound action="INSERT_OR_UPDATE">
+        <attached_to>180a0a1b833d72105d6894b6feaad3e7</attached_to>
+        <extra_info/>
+        <order>0</order>
+        <prescription>{{Updated_1.current.guest.name}}</prescription>
+        <source_ui_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-19 06:10:00</sys_created_on>
+        <sys_id>11c69a9783bd72105d6894b6feaad300</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="Velara">2945d42fc311b2104f493eec0501317a</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-19 06:10:00</sys_updated_on>
+        <transform_compositions>[]</transform_compositions>
+        <transform_definition_id/>
+        <ui_id>b984b56c-4173-465b-93a0-cadd14ec677f</ui_id>
+    </sys_hub_pill_compound>
+    <sys_hub_pill_compound action="INSERT_OR_UPDATE">
+        <attached_to>180a0a1b833d72105d6894b6feaad3e7</attached_to>
+        <extra_info/>
+        <order>0</order>
+        <prescription>{{Updated_1.current.reservation_number}}</prescription>
+        <source_ui_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-19 06:38:40</sys_created_on>
+        <sys_id>195dd25783fd72105d6894b6feaad30f</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="Velara">2945d42fc311b2104f493eec0501317a</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-19 06:38:40</sys_updated_on>
+        <transform_compositions>[]</transform_compositions>
+        <transform_definition_id/>
+        <ui_id>be3a3bff-63ee-4f83-88de-8179eb401d9e</ui_id>
+    </sys_hub_pill_compound>
+    <sys_hub_pill_compound action="INSERT_OR_UPDATE">
+        <attached_to>180a0a1b833d72105d6894b6feaad3e7</attached_to>
+        <extra_info/>
+        <order>0</order>
+        <prescription>{{Updated_1.current.check_in_date}}</prescription>
+        <source_ui_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-19 06:10:00</sys_created_on>
+        <sys_id>1dc65a9783bd72105d6894b6feaad3fe</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="Velara">2945d42fc311b2104f493eec0501317a</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-19 06:10:00</sys_updated_on>
+        <transform_compositions>[]</transform_compositions>
+        <transform_definition_id/>
+        <ui_id>1c078ca5-5117-4d3a-857e-b145e12f7f92</ui_id>
+    </sys_hub_pill_compound>
+    <sys_hub_pill_compound action="INSERT_OR_UPDATE">
+        <attached_to>180a0a1b833d72105d6894b6feaad3e7</attached_to>
+        <extra_info/>
+        <order>0</order>
+        <prescription>{{Updated_1.current.children}}</prescription>
+        <source_ui_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-19 07:33:05</sys_created_on>
+        <sys_id>2ec9e6538371b2105d6894b6feaad36e</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="Velara">2945d42fc311b2104f493eec0501317a</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-19 07:33:05</sys_updated_on>
+        <transform_compositions>[]</transform_compositions>
+        <transform_definition_id/>
+        <ui_id>d4ec0b0f-1d78-4cee-8fcc-1ed02999bbfa</ui_id>
+    </sys_hub_pill_compound>
+    <sys_hub_pill_compound action="INSERT_OR_UPDATE">
+        <attached_to>180a0a1b833d72105d6894b6feaad3e7</attached_to>
+        <extra_info/>
+        <order>0</order>
+        <prescription>{{Updated_1.current.number}}</prescription>
+        <source_ui_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-19 06:10:00</sys_created_on>
+        <sys_id>51c65a9783bd72105d6894b6feaad3ff</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="Velara">2945d42fc311b2104f493eec0501317a</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-19 06:10:00</sys_updated_on>
+        <transform_compositions>[]</transform_compositions>
+        <transform_definition_id/>
+        <ui_id>c7bb0979-55a7-4a91-b840-0b9d4bb8ada0</ui_id>
+    </sys_hub_pill_compound>
+    <sys_hub_pill_compound action="INSERT_OR_UPDATE">
+        <attached_to>180a0a1b833d72105d6894b6feaad3e7</attached_to>
+        <extra_info/>
+        <order>0</order>
+        <prescription>{{Updated_1.changed_fields}}</prescription>
+        <source_ui_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-19 06:10:00</sys_created_on>
+        <sys_id>55c69a9783bd72105d6894b6feaad300</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="Velara">2945d42fc311b2104f493eec0501317a</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-19 06:10:00</sys_updated_on>
+        <transform_compositions>[]</transform_compositions>
+        <transform_definition_id/>
+        <ui_id>29521d46-e008-4cf6-8c75-ccc9b6c112f3</ui_id>
+    </sys_hub_pill_compound>
+    <sys_hub_pill_compound action="INSERT_OR_UPDATE">
+        <attached_to>180a0a1b833d72105d6894b6feaad3e7</attached_to>
+        <extra_info/>
+        <order>0</order>
+        <prescription>{{Updated_1.current.reservation_number}}</prescription>
+        <source_ui_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-19 07:17:41</sys_created_on>
+        <sys_id>7c46625b8331b2105d6894b6feaad320</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="Velara">2945d42fc311b2104f493eec0501317a</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-19 07:17:41</sys_updated_on>
+        <transform_compositions>[]</transform_compositions>
+        <transform_definition_id/>
+        <ui_id>fbc68e67-9e66-4802-be60-6c127527aa24</ui_id>
+    </sys_hub_pill_compound>
+    <sys_hub_pill_compound action="INSERT_OR_UPDATE">
+        <attached_to>180a0a1b833d72105d6894b6feaad3e7</attached_to>
+        <extra_info/>
+        <order>0</order>
+        <prescription>{{Updated_1.current.adults}}</prescription>
+        <source_ui_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-19 07:38:43</sys_created_on>
+        <sys_id>8d1b26178371b2105d6894b6feaad358</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="Velara">2945d42fc311b2104f493eec0501317a</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-19 07:38:43</sys_updated_on>
+        <transform_compositions>[]</transform_compositions>
+        <transform_definition_id/>
+        <ui_id>6ac96b96-a88e-4cdf-81eb-83e198abc054</ui_id>
+    </sys_hub_pill_compound>
+    <sys_hub_pill_compound action="INSERT_OR_UPDATE">
+        <attached_to>180a0a1b833d72105d6894b6feaad3e7</attached_to>
+        <extra_info/>
+        <order>0</order>
+        <prescription>{{Updated_1.current.total_payment}}</prescription>
+        <source_ui_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-19 06:10:00</sys_created_on>
+        <sys_id>95c65a9783bd72105d6894b6feaad3ff</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="Velara">2945d42fc311b2104f493eec0501317a</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-19 06:10:00</sys_updated_on>
+        <transform_compositions>[]</transform_compositions>
+        <transform_definition_id/>
+        <ui_id>b91ab2cb-62be-482a-9b05-4497ec145f62</ui_id>
+    </sys_hub_pill_compound>
+    <sys_hub_pill_compound action="INSERT_OR_UPDATE">
+        <attached_to>180a0a1b833d72105d6894b6feaad3e7</attached_to>
+        <extra_info/>
+        <order>0</order>
+        <prescription>{{Updated_1.current.check_out_date}}</prescription>
+        <source_ui_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-19 06:10:00</sys_created_on>
+        <sys_id>99c65a9783bd72105d6894b6feaad3fd</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="Velara">2945d42fc311b2104f493eec0501317a</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-19 06:10:00</sys_updated_on>
+        <transform_compositions>[]</transform_compositions>
+        <transform_definition_id/>
+        <ui_id>e8eaeb51-6bd2-48d3-a7e9-0fcbd8a01f2f</ui_id>
+    </sys_hub_pill_compound>
+    <sys_hub_pill_compound action="INSERT_OR_UPDATE">
+        <attached_to>180a0a1b833d72105d6894b6feaad3e7</attached_to>
+        <extra_info/>
+        <order>0</order>
+        <prescription>{{Updated_1.current.activity}}</prescription>
+        <source_ui_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-19 06:10:00</sys_created_on>
+        <sys_id>99c69a9783bd72105d6894b6feaad300</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="Velara">2945d42fc311b2104f493eec0501317a</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-19 06:10:00</sys_updated_on>
+        <transform_compositions>[]</transform_compositions>
+        <transform_definition_id/>
+        <ui_id>8868fbef-8946-4980-a363-1f9d2db58b53</ui_id>
+    </sys_hub_pill_compound>
+    <sys_hub_pill_compound action="INSERT_OR_UPDATE">
+        <attached_to>180a0a1b833d72105d6894b6feaad3e7</attached_to>
+        <extra_info/>
+        <order>0</order>
+        <prescription>{{Updated_1.current.children}}</prescription>
+        <source_ui_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-19 07:38:43</sys_created_on>
+        <sys_id>c91b26178371b2105d6894b6feaad357</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="Velara">2945d42fc311b2104f493eec0501317a</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-19 07:38:43</sys_updated_on>
+        <transform_compositions>[]</transform_compositions>
+        <transform_definition_id/>
+        <ui_id>9f60133f-af4e-4c8a-84f2-ac90848154ee</ui_id>
+    </sys_hub_pill_compound>
+    <sys_hub_pill_compound action="INSERT_OR_UPDATE">
+        <attached_to>180a0a1b833d72105d6894b6feaad3e7</attached_to>
+        <extra_info/>
+        <order>0</order>
+        <prescription>{{Updated_1.current.room.name}}</prescription>
+        <source_ui_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-19 06:10:00</sys_created_on>
+        <sys_id>d5c65a9783bd72105d6894b6feaad3fe</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="Velara">2945d42fc311b2104f493eec0501317a</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-19 06:10:00</sys_updated_on>
+        <transform_compositions>[]</transform_compositions>
+        <transform_definition_id/>
+        <ui_id>23c08627-15a7-486b-b099-b22e0f755219</ui_id>
+    </sys_hub_pill_compound>
+    <sys_hub_pill_compound action="INSERT_OR_UPDATE">
+        <attached_to>180a0a1b833d72105d6894b6feaad3e7</attached_to>
+        <extra_info/>
+        <order>0</order>
+        <prescription>{{Updated_1.current.status}}</prescription>
+        <source_ui_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-19 06:10:00</sys_created_on>
+        <sys_id>d9c65a9783bd72105d6894b6feaad3ff</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="Velara">2945d42fc311b2104f493eec0501317a</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-19 06:10:00</sys_updated_on>
+        <transform_compositions>[]</transform_compositions>
+        <transform_definition_id/>
+        <ui_id>d5f1c16d-4f96-4d14-bd04-40b5c917436b</ui_id>
+    </sys_hub_pill_compound>
+    <sys_hub_pill_compound action="INSERT_OR_UPDATE">
+        <attached_to>180a0a1b833d72105d6894b6feaad3e7</attached_to>
+        <extra_info/>
+        <order>0</order>
+        <prescription>{{Updated_1.current.adults}}</prescription>
+        <source_ui_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-19 07:33:05</sys_created_on>
+        <sys_id>e6c9e6538371b2105d6894b6feaad36e</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="Velara">2945d42fc311b2104f493eec0501317a</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-19 07:33:05</sys_updated_on>
+        <transform_compositions>[]</transform_compositions>
+        <transform_definition_id/>
+        <ui_id>e4a93395-9843-421a-bedf-977b2a1f7711</ui_id>
+    </sys_hub_pill_compound>
+    <sys_hub_flow_variable action="delete_multiple" query="model=180a0a1b833d72105d6894b6feaad3e7^sys_idNOT IN26325ad7837d72105d6894b6feaad330"/>
+    <sys_hub_flow_variable action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,uiType=string,uiTypeLabel=String,uiUniqueId=cba245dc-f19c-4023-b020-e62a5f3bbe70</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent/>
+        <dependent_on_field/>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>change_summary</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_type display_value="String">string</internal_type>
+        <label>change_summary</label>
+        <mandatory>false</mandatory>
+        <max_length>8000</max_length>
+        <model display_value="Reservation Updated Notification">180a0a1b833d72105d6894b6feaad3e7</model>
+        <model_id>180a0a1b833d72105d6894b6feaad3e7</model_id>
+        <model_table>sys_hub_flow</model_table>
+        <name>var__m_sys_hub_flow_variable_180a0a1b833d72105d6894b6feaad3e7</name>
+        <next_element/>
+        <order>1</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_flow_variable</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-19 05:50:09</sys_created_on>
+        <sys_id>26325ad7837d72105d6894b6feaad330</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="Velara">2945d42fc311b2104f493eec0501317a</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-19 06:10:19</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>false</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_flow_variable>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>table_name</element>
+        <help/>
+        <hint/>
+        <label>Table Name</label>
+        <language>en</language>
+        <name>var__m_sys_hub_flow_input_180a0a1b833d72105d6894b6feaad3e7</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-19 05:14:30</sys_created_on>
+        <sys_id>141a0a5f833d72105d6894b6feaad340</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="Velara" source="x_1844390_d_mei_0">2945d42fc311b2104f493eec0501317a</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Velara">2945d42fc311b2104f493eec0501317a</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-19 05:14:30</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>current</element>
+        <help/>
+        <hint/>
+        <label>Record</label>
+        <language>en</language>
+        <name>var__m_sys_hub_flow_input_180a0a1b833d72105d6894b6feaad3e7</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-19 05:14:30</sys_created_on>
+        <sys_id>6c1a0a5f833d72105d6894b6feaad356</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="Velara" source="x_1844390_d_mei_0">2945d42fc311b2104f493eec0501317a</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Velara">2945d42fc311b2104f493eec0501317a</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-19 05:14:30</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>changed_fields</element>
+        <help/>
+        <hint/>
+        <label>Changed Fields</label>
+        <language>en</language>
+        <name>var__m_sys_hub_flow_input_180a0a1b833d72105d6894b6feaad3e7</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-19 05:14:30</sys_created_on>
+        <sys_id>ac1a0a5f833d72105d6894b6feaad361</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="Velara" source="x_1844390_d_mei_0">2945d42fc311b2104f493eec0501317a</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Velara">2945d42fc311b2104f493eec0501317a</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-19 05:14:30</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_choice action="delete_multiple" query="name=var__m_sys_hub_flow_input_180a0a1b833d72105d6894b6feaad3e7"/>
+    <sys_choice action="delete_multiple" query="name=var__m_sys_hub_flow_output_180a0a1b833d72105d6894b6feaad3e7"/>
+    <sys_hub_flow_snapshot action="INSERT_OR_UPDATE">
+        <access>public</access>
+        <acls/>
+        <active>true</active>
+        <annotation/>
+        <attributes>browserActivatedIn=chrome,integrationActivatedIn=standalone,labelCacheCleanUpExecuted=true,viewActivatedIn=naturalLanguage</attributes>
+        <authored_on_release_version>28100</authored_on_release_version>
+        <callable_by_client_api>false</callable_by_client_api>
+        <category/>
+        <copied_from/>
+        <copied_from_name/>
+        <description>Notify receptionists when important changes occur.</description>
+        <flow_priority>HIGH</flow_priority>
+        <internal_name>reservation_updated_notification</internal_name>
+        <label_cache>[{"name":"Updated_1.current.children","label":"Trigger - Record Updated➛Reservation Record➛Children","reference":"","reference_display":"Children","type":"integer","base_type":"integer","parent_table_name":"x_1844390_d_mei_0_reservation","column_name":"children","usedInstances":{"0c810eda-398d-49cb-a71a-7a50a54b1724":[null]}},{"name":"Updated_1.current.adults","label":"Trigger - Record Updated➛Reservation Record➛Adults","reference":"","reference_display":"Adults","type":"integer","base_type":"integer","parent_table_name":"x_1844390_d_mei_0_reservation","column_name":"adults","usedInstances":{"0c810eda-398d-49cb-a71a-7a50a54b1724":[null]}},{"name":"Updated_1.current","label":"Trigger - Record Updated➛Reservation Record","reference":"x_1844390_d_mei_0_reservation","reference_display":"Reservation","type":"reference","base_type":"reference","usedInstances":{"0c810eda-398d-49cb-a71a-7a50a54b1724":["record"]},"attributes":{}},{"name":"842363a1-87be-4b51-905f-877482f02a16.Record.email","label":"1➛User Record➛Email","reference":"","reference_display":"Email","type":"email","base_type":"email","parent_table_name":"sys_user","column_name":"email","usedInstances":{"0c810eda-398d-49cb-a71a-7a50a54b1724":["ah_to"]}},{"name":"Updated_1.current.reservation_number","label":"Trigger - Record Updated➛Reservation Record➛Reservation Number","reference":"","reference_display":"Reservation Number","type":"string","base_type":"string","parent_table_name":"x_1844390_d_mei_0_reservation","column_name":"reservation_number","usedInstances":{"0c810eda-398d-49cb-a71a-7a50a54b1724":[null,"ah_subject"]}},{"name":"Updated_1.changed_fields","label":"Trigger - Record Updated➛Changed Fields","type":"array.object","base_type":"array.object","usedInstances":{"9bf59673-272b-49bb-84e1-80fa9eba957e":["items"],"5715626d-68e6-4f4f-90d6-c4b7d850e699":["change_summary-0"],"0c810eda-398d-49cb-a71a-7a50a54b1724":[null]},"attributes":{"uiTypeLabel":"Array.Object","co_type_name":"FDCollection","child_label":"FDChangeDetails","child_type_label":"Object","element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper","pwd2droppable":"true","uiType":"array.object","child_type":"object","child_name":"FDChangeDetails"}},{"name":"flow_variable.change_summary","label":"Flow Variables➛change_summary","type":"string","base_type":"string","usedInstances":{"5715626d-68e6-4f4f-90d6-c4b7d850e699":["change_summary-0"],"0c810eda-398d-49cb-a71a-7a50a54b1724":[null]},"attributes":{"sourceUiUniqueId":"","sourceType":"","sourceId":"","uiUniqueId":"cba245dc-f19c-4023-b020-e62a5f3bbe70"}},{"name":"Updated_1.current.number","label":"Trigger - Record Updated➛Reservation Record➛Number","reference":"","reference_display":"Number","type":"string","base_type":"string","parent_table_name":"x_1844390_d_mei_0_reservation","column_name":"number","usedInstances":{"0c810eda-398d-49cb-a71a-7a50a54b1724":[null]}},{"name":"Updated_1.current.status","label":"Trigger - Record Updated➛Reservation Record➛Status","reference":"","reference_display":"Status","type":"choice","base_type":"choice","parent_table_name":"x_1844390_d_mei_0_reservation","column_name":"status","choices":[{"label":"-- None --","used":false,"image":"","reference":false,"rawLabel":"-- None --","selected":false,"missing":false,"value":""},{"label":"Draft","used":false,"image":"","reference":false,"rawLabel":"Draft","selected":false,"missing":false,"value":"draft","parameters":{"name":"x_1844390_d_mei_0_reservation","dependent_values":[""]}},{"label":"Confirmed","used":false,"image":"","reference":false,"rawLabel":"Confirmed","selected":false,"missing":false,"value":"confirmed","parameters":{"name":"x_1844390_d_mei_0_reservation","dependent_values":[""]}},{"label":"Cancelled","used":false,"image":"","reference":false,"rawLabel":"Cancelled","selected":false,"missing":false,"value":"cancelled","parameters":{"name":"x_1844390_d_mei_0_reservation","dependent_values":[""]}},{"label":"Completed","used":false,"image":"","reference":false,"rawLabel":"Completed","selected":false,"missing":false,"value":"completed","parameters":{"name":"x_1844390_d_mei_0_reservation","dependent_values":[""]}}],"usedInstances":{"0c810eda-398d-49cb-a71a-7a50a54b1724":[null]}},{"name":"Updated_1.current.guest.name","label":"Trigger - Record Updated➛Reservation Record➛Guest➛Name","reference":"","reference_display":"Name","type":"string","base_type":"string","parent_table_name":"sys_user","column_name":"name","usedInstances":{"0c810eda-398d-49cb-a71a-7a50a54b1724":[null]}},{"name":"Updated_1.current.room.name","label":"Trigger - Record Updated➛Reservation Record➛Room➛Name","reference":"","reference_display":"Name","type":"string","base_type":"string","parent_table_name":"x_1844390_d_mei_0_room","column_name":"name","usedInstances":{"0c810eda-398d-49cb-a71a-7a50a54b1724":[null]}},{"name":"Updated_1.current.check_in_date","label":"Trigger - Record Updated➛Reservation Record➛Check In Date","reference":"","reference_display":"Check In Date","type":"glide_date","base_type":"glide_date","parent_table_name":"x_1844390_d_mei_0_reservation","column_name":"check_in_date","usedInstances":{"0c810eda-398d-49cb-a71a-7a50a54b1724":[null]}},{"name":"Updated_1.current.check_out_date","label":"Trigger - Record Updated➛Reservation Record➛Check Out Date","reference":"","reference_display":"Check Out Date","type":"glide_date","base_type":"glide_date","parent_table_name":"x_1844390_d_mei_0_reservation","column_name":"check_out_date","usedInstances":{"0c810eda-398d-49cb-a71a-7a50a54b1724":[null]}},{"name":"Updated_1.current.activity","label":"Trigger - Record Updated➛Reservation Record➛Activity","reference":"x_1844390_d_mei_0_sports_activity","reference_display":"Sports Activity","type":"reference","base_type":"reference","parent_table_name":"x_1844390_d_mei_0_reservation","column_name":"activity","usedInstances":{"0c810eda-398d-49cb-a71a-7a50a54b1724":[null]}},{"name":"Updated_1.current.total_payment","label":"Trigger - Record Updated➛Reservation Record➛Total Payment","reference":"","reference_display":"Total Payment","type":"currency","base_type":"currency","parent_table_name":"x_1844390_d_mei_0_reservation","column_name":"total_payment","usedInstances":{"0c810eda-398d-49cb-a71a-7a50a54b1724":[null]}}]</label_cache>
+        <master>true</master>
+        <name>Reservation Updated Notification</name>
+        <natlang/>
+        <outputs/>
+        <parent_flow display_value="Reservation Updated Notification">180a0a1b833d72105d6894b6feaad3e7</parent_flow>
+        <remote_trigger_id/>
+        <run_as>system</run_as>
+        <run_with_roles/>
+        <sc_callable>false</sc_callable>
+        <status>published</status>
+        <sys_class_name>sys_hub_flow_snapshot</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-19 05:32:11</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>e71ec657837d72105d6894b6feaad306</sys_id>
+        <sys_mod_count>13</sys_mod_count>
+        <sys_name/>
+        <sys_overrides/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="Velara">2945d42fc311b2104f493eec0501317a</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-19 07:38:47</sys_updated_on>
+        <type>flow</type>
+        <version>2</version>
+    </sys_hub_flow_snapshot>
+    <sys_translated_text action="delete_multiple" query="documentkey=e71ec657837d72105d6894b6feaad306"/>
+    <sys_variable_value action="delete_multiple" query="document_key=e71ec657837d72105d6894b6feaad306"/>
+    <sys_hub_flow_stage action="delete_multiple" query="flow=e71ec657837d72105d6894b6feaad306"/>
+    <sys_flow_cat_variable_model action="delete_multiple" query="id=e71ec657837d72105d6894b6feaad306^sys_idNOT INab1ec657837d72105d6894b6feaad307"/>
+    <sys_flow_cat_variable_model action="INSERT_OR_UPDATE">
+        <id>e71ec657837d72105d6894b6feaad306</id>
+        <name>Reservation Updated Notification</name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-19 05:32:11</sys_created_on>
+        <sys_id>ab1ec657837d72105d6894b6feaad307</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-19 05:32:11</sys_updated_on>
+    </sys_flow_cat_variable_model>
+    <sys_flow_cat_variable action="delete_multiple" query="flow_catalog_model=ab1ec657837d72105d6894b6feaad307"/>
+    <sys_hub_flow_input action="delete_multiple" query="model=e71ec657837d72105d6894b6feaad306^sys_idNOT IN671ec657837d72105d6894b6feaad325,6b1ec657837d72105d6894b6feaad315,ab1ec657837d72105d6894b6feaad33c"/>
+    <sys_hub_flow_input action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>child_label=FDChangeDetails,child_name=FDChangeDetails,child_type=object,child_type_label=Object,co_type_name=FDCollection,element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,pwd2droppable=true,uiType=array.object,uiTypeLabel=Array.Object</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent/>
+        <dependent_on_field/>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>changed_fields</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_type display_value="String">string</internal_type>
+        <label>Changed Fields</label>
+        <mandatory>false</mandatory>
+        <max_length>4000</max_length>
+        <model display_value="Reservation Updated Notification">e71ec657837d72105d6894b6feaad306</model>
+        <model_id>e71ec657837d72105d6894b6feaad306</model_id>
+        <model_table>sys_hub_flow_snapshot</model_table>
+        <name>var__m_sys_hub_flow_input_e71ec657837d72105d6894b6feaad306</name>
+        <next_element/>
+        <order>100</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_flow_input</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-19 05:32:11</sys_created_on>
+        <sys_id>671ec657837d72105d6894b6feaad325</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="Velara">2945d42fc311b2104f493eec0501317a</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-19 06:10:21</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>false</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_flow_input>
+    <sys_hub_action_input_action_instance action="delete_multiple" query="action_input=671ec657837d72105d6894b6feaad325"/>
+    <sys_hub_flow_input action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,uiType=document_id</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent>table_name</dependent>
+        <dependent_on_field>table_name</dependent_on_field>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>current</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_type display_value="">document_id</internal_type>
+        <label>Record</label>
+        <mandatory>true</mandatory>
+        <max_length>200</max_length>
+        <model display_value="Reservation Updated Notification">e71ec657837d72105d6894b6feaad306</model>
+        <model_id>e71ec657837d72105d6894b6feaad306</model_id>
+        <model_table>sys_hub_flow_snapshot</model_table>
+        <name>var__m_sys_hub_flow_input_e71ec657837d72105d6894b6feaad306</name>
+        <next_element/>
+        <order>100</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_flow_input</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-19 05:32:11</sys_created_on>
+        <sys_id>6b1ec657837d72105d6894b6feaad315</sys_id>
+        <sys_mod_count>25</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="Velara">2945d42fc311b2104f493eec0501317a</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-19 07:38:46</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>true</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_flow_input>
+    <sys_hub_action_input_action_instance action="delete_multiple" query="action_input=6b1ec657837d72105d6894b6feaad315"/>
+    <sys_hub_flow_input action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,test_input_hidden=true,uiType=table_name</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent/>
+        <dependent_on_field/>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>table_name</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_type display_value="">table_name</internal_type>
+        <label>Table Name</label>
+        <mandatory>false</mandatory>
+        <max_length>200</max_length>
+        <model display_value="Reservation Updated Notification">e71ec657837d72105d6894b6feaad306</model>
+        <model_id>e71ec657837d72105d6894b6feaad306</model_id>
+        <model_table>sys_hub_flow_snapshot</model_table>
+        <name>var__m_sys_hub_flow_input_e71ec657837d72105d6894b6feaad306</name>
+        <next_element/>
+        <order>101</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_flow_input</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-19 05:32:12</sys_created_on>
+        <sys_id>ab1ec657837d72105d6894b6feaad33c</sys_id>
+        <sys_mod_count>25</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="Velara">2945d42fc311b2104f493eec0501317a</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-19 07:38:46</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>false</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_flow_input>
+    <sys_hub_action_input_action_instance action="delete_multiple" query="action_input=ab1ec657837d72105d6894b6feaad33c"/>
+    <sys_hub_flow_output action="delete_multiple" query="model=e71ec657837d72105d6894b6feaad306"/>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=e71ec657837d72105d6894b6feaad306"/>
+    <sys_hub_trigger_instance_v2 action="delete_multiple" query="flow=e71ec657837d72105d6894b6feaad306^sys_idNOT INeb1ec657837d72105d6894b6feaad351"/>
+    <sys_hub_trigger_instance_v2 action="INSERT_OR_UPDATE">
+        <comment/>
+        <display_text/>
+        <flow display_value="Reservation Updated Notification">e71ec657837d72105d6894b6feaad306</flow>
+        <generation_source/>
+        <name>Updated</name>
+        <published_version/>
+        <remote_sys_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-19 05:32:12</sys_created_on>
+        <sys_id>eb1ec657837d72105d6894b6feaad351</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_scope/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-19 07:34:41</sys_updated_on>
+        <trigger_definition display_value="Updated">bb695e60c31322002841b63b12d3aea5</trigger_definition>
+        <trigger_inputs>H4sIAAAAAAAA/9Va23LbNhD9FZZP7YzaIUVd3SfXl8YziT0jK+lDmnBAAJQwoQCFAOkomfx7F7xIFC+yLnSqvMQRAGJ3D86eXYh6/80MkEcD88KcIi+gZsdkXNGQo2C6WlIYVnrY5Wih5xaIE6REuDIvVBjRjumHYjGli2WAFCz2USBhUISEhuaF3TFjFET0cSXvCOwEzyfbZHua2TR8/uLao17PGVsucReUuZYbUknDGCkmOKwjTIKF1bts+WRrEs9ZQELKzYv3HzrmEoVgQ2n730pTTDthE4LsLrWwYzvdrmV1Rz3bGzie3SUOomgEG5YBKTmtanDZREy/KMoJJWswKpCFFJEHHqwKK75I9hX2HFl61qfgMaYpYOuPboZBOozngmH6sEwgSEZS79JJEUQLfp96rdGjPooClaMHI5GE/ehSO8rV2g//cS6eJrnBW8aTmLLJQGAUrD8hpULmRYpKDbPPAgDcTRGRIgoT7yc3Vw+Ta/efy+nVq5uJO7l5nE7urqY31+b3JC73c6R3TD3MfHHTcL6vj/yW0UAfW4EPLo8WHnjWMSUO2VJdYsXinHzfOxtCXwlOWEaSEqlxPiW3SZ0jsYvVltXIa1ywmHNbKqQi+cu/kWU5BCNANggo+bg9LLjPwgUMh0Is3l2+vnp1ef/3zePHhwmeU/zJZdwFF2nNjIhUdQppSJhabQ8SIIEsbZHmx2bw4HzyvDEiFDXk02BYyKfiedQApmqOpoj5rszKRppTq2dZ/1NyZTp5bG4tBKHB9WY7EyZnM8g2xpeR0hjluLhiSUONBzxnbk70z+zv7eThTf7/6QM894S4kq4SLiLELaCuTUAszyVpikk1U5/PyzDisIW7Ps9qdiYHsD6J10xC4O9BZ3KUky1h3n+dbTmJuCHg4OEfA0chgKyMXK/9uwWaZWfjP9KAYlUgkf9WFj+9YVIyPit4vTaaoFKxuTYHZDTykFLb8kTjH9qUpirocQnMUpE9WAkGmNg9bziwhloHbMvxfNsaWn3kE8eyxk5BCarONHqpSpRoUREO0wOZUDDYg3BlYDOXrWIO7EWeeJt5eeiaGJnsXLXjmt2Sa13tWkk+nYP0c03GdPi61PjtCK3lngaRWNdqsq8c6gV76J4fiCeQ7iM0z0P40ywUESdlEdJ7GowbmxXGrxl+v7Wof74I6W4Htleck/JtYM+Ji/iqBc3rUUyGg97AAqlzQOW8/njsYdT1/eFgSC1S0ryNG7W+nbHWPcOxuI6kTbpXS5e4jmUHKN4JDlbU72AHT9e9jI61qpfO/Rz69jSn3AVXQzfQClaRuVnACM3n2s3xiul4k9Wn5rnjj0i/PxziIdxwIM/9HvWQ3ev20Xg4cOiglOcVV3a5qWqQecF7j1zJxHyDBrxNp87rC4aXJKukSunSc3hF5tCpJs+g1EihKurDMBIpEaFxL/jvd5t1xiOFYpdcedsqzft4oQ/WeFk3PKHmld4ATP8F41umdU/ZgMrZXZpKJIm3Yz25gRg54z7xnXphGXbrhGXjTLObZ9pK7JkXcWOG1fUU+9I8rs2WxibgCOKWyFHsDna0L22BYrcOSvflQHFObpnyDGy8KR7j7E9UuJIe4pTqpW1SV/hFyb4WBkwYYMRgvpF91wgXf29lqDkFSAPojcGgoa2fqtXF2lF1Zc3gH+tI2m1XahgMG1nbdH7lqUSFdu+42B97ZOw09L795t63uU6Vps+0WB2cC3Fdau2sWIftW96ztmYViLrNgz2rUatR15ek06KuLUrPRX16udl1Q6/x4vwLiXZ6mh7DEeVDcFy6a+A2X7ZEnH2OqIvniM/SFym5oVvAmSI8N9IlRrqkzQIQPKGVNMuVCEir8yL72hkGIEN4ql9tWaYxDVeVWPWgES31S94fX3x2/IYjew8pVQhPzlaFzMvjOLDO2ON+1yEj7Nhjp/rLDLtQZ7ap2+xQY2F55ocaTYVlzpJXsAXz2fEotqCJjK3foxoLpPCcyo4BZ5i8s0hUjoVSJav/MFu8VOHiu50sM+vqTmPuxE1p16jjO9IhLidSnXDXULtMn6J077w+7QjfbiX8bhvhO8eF3zu5cmWI1JeuDL12y9URP/Ax6+vVh/8ADGvsMqEmAAA=</trigger_inputs>
+        <trigger_outputs/>
+        <trigger_type>record_update</trigger_type>
+        <updation_source/>
+    </sys_hub_trigger_instance_v2>
+    <sys_hub_action_instance_v2 action="delete_multiple" query="flow=e71ec657837d72105d6894b6feaad306^sys_idNOT IN231ec657837d72105d6894b6feaad34f,2ad6dad783bd72105d6894b6feaad352"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Look Up Record">9d09f99587003300663ca1bb36cb0ba3</action_type>
+        <action_type_parent display_value="Look Up Record">b93f42810b30030085c083eb37673a63</action_type_parent>
+        <attributes/>
+        <comment>to find user with receptionist role but since this is demo one user is enough but for actual work it should be to lookup group</comment>
+        <compiled_snapshot>9d09f99587003300663ca1bb36cb0ba3</compiled_snapshot>
+        <display_text/>
+        <flow display_value="Reservation Updated Notification">e71ec657837d72105d6894b6feaad306</flow>
+        <generation_source/>
+        <order>1</order>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-19 05:32:12</sys_created_on>
+        <sys_id>231ec657837d72105d6894b6feaad34f</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_scope display_value="Velara">2945d42fc311b2104f493eec0501317a</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-19 06:10:21</sys_updated_on>
+        <ui_id>842363a1-87be-4b51-905f-877482f02a16</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+VY32/jKBD+Vyw/pzk7TuKkb6dWkVba20ptd1/2Vggb3KAj4AXcn+r/foPBiZW4SaxLpVb3yDDANzPfNwb/fAkZCc9DMo/mxXw+maVRlCRRNJ0mOY6zLJnmWZThcTgIBV5R8DQ44xSG95hXdqyfNKo0VWAiTJccP/3wM9+dNV8yThQV4fnPX4OwxAr2MTBz/rI1dSwQjjPKwfXWI9kCZp7K9RDVc872tb0s+OYmpCIWSjQI6aOhglDAUGCu6SBcYUGwkeppbVEUkyvBN4YlEwZ2DK3zo2bPcO4ssn4Fhahy6ubWQ+QT5MzFJTb4xqgqN5XyrvlSspxqlw9CC1xxc9G2OYer0jAp3BIXtlstebUS31w6wvUGTT3AAoVChJY2UIvch1HcLOXDdYNywUSdEz/JZY75eoSNUSyrjMXzElJOV7ARWuGyZOIOlUres3oxYFkN7zgMhgWXD3CoZndiiHMLfAh5xcMF2C9r8w+smI3iL9impkzBODAEuRJqWak6lfco55WuJxQW2u0Vvg4sBS841noTOaQc/a4sbpcHHzFySbNLcsVK8ydscU99cK+DRguTvRScbyiXS0GYRaFbglCSU/13BWvJI4pn43EyjxBBK8pQNLymOa2Lx7TZVUyfpT1ldTimRlYX7aC6AvUC27F97drACyw+mcDGUfSZJAaHfzyF9deMS8EB4cRkL8nIhk9aKoNcLlvK2RVEb54fAaHh+ZVlZpA9vYXK07xglJOu78jCTmx9R0b/z+/IhyQ5ACLIVY8JzkR9KQCg78X+yV7qZfEWz2p6ta5R1oZ1vqsBHBgZPPdWwhFwGiXcwNnBrcPTAbHp9zVltnt9Y/QCSE4mgGR0GgG8rMNcJ7Ij58090Faz8X+2/njbHyjYWhC/dgms15lx3zNHr7sCTnopuE02N3P5BudOfGF8Q5GD92wBS1jqz0NOv+iBkTtqNqc3XkSaB8z/6Zr3jENNoerw3uHyGe99/2Styycr0Aoqx0q4IyuaAzk0woqiQlaCIH873hDJVrJgShvvvNtorinoRwQShBmYJQ1q72Dt3fNDfDiOJpVfiqAJxJ+mAwgkqAMJ1oH0C7tP0xqf8HJ66qa1wIzX1YCHT9kqJ1VKqjca14FC7mHEkV3tSFDxSUH997bXJYHO9ncA66d4RZ++NeUUZ+MRnqZJHEdRHJE0mqVpPJtmxRSn42KjUYS0yKGbws4FUAW2Rw01mjpHu/3HtdS+jeYIVA0FL6Wwj+tRagILC+obNLAOA/cNJZPwRsdiq6Pcwnfij4XH7/k6+XBd5VP8U6rY7Xamnakz1+91b6jYd8F+V/SLpdiMRqNZTPKzWRqnZ+OCTM/mBE/O8DybpAmh+bg45VXg17+GHHFblRUAAA==</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=231ec657837d72105d6894b6feaad34f"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Send Email">c1806bf4a70323008299b39f087901cb</action_type>
+        <action_type_parent display_value="Send Email">98c181d20b100300d97d8bf637673ab5</action_type_parent>
+        <attributes/>
+        <comment>send email to the receptionist</comment>
+        <compiled_snapshot>c1806bf4a70323008299b39f087901cb</compiled_snapshot>
+        <display_text/>
+        <flow display_value="Reservation Updated Notification">e71ec657837d72105d6894b6feaad306</flow>
+        <generation_source/>
+        <order>2</order>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-19 06:10:21</sys_created_on>
+        <sys_id>2ad6dad783bd72105d6894b6feaad352</sys_id>
+        <sys_mod_count>7</sys_mod_count>
+        <sys_scope display_value="Velara">2945d42fc311b2104f493eec0501317a</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-19 07:38:47</sys_updated_on>
+        <ui_id>0c810eda-398d-49cb-a71a-7a50a54b1724</ui_id>
+        <updation_source/>
+        <values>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</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=2ad6dad783bd72105d6894b6feaad352"/>
+    <sys_hub_sub_flow_instance_v2 action="delete_multiple" query="flow=e71ec657837d72105d6894b6feaad306"/>
+    <sys_hub_flow_logic_instance_v2 action="delete_multiple" query="flow=e71ec657837d72105d6894b6feaad306"/>
+    <sys_hub_pill_compound action="delete_multiple" query="attached_to=e71ec657837d72105d6894b6feaad306^sys_idNOT IN22d6dad783bd72105d6894b6feaad38f,26d6dad783bd72105d6894b6feaad390,3ac92a538371b2105d6894b6feaad35f,66d6dad783bd72105d6894b6feaad38f,6ad6dad783bd72105d6894b6feaad390,791ba6178371b2105d6894b6feaad31c,7ac92a538371b2105d6894b6feaad360,825dd65783fd72105d6894b6feaad380,8961ea5f83fd72105d6894b6feaad367,a6d6dad783bd72105d6894b6feaad38e,aad6dad783bd72105d6894b6feaad38f,aed6dad783bd72105d6894b6feaad390,b91ba6178371b2105d6894b6feaad31b,db466e5b8331b2105d6894b6feaad33c,ead6dad783bd72105d6894b6feaad38e,eed6dad783bd72105d6894b6feaad38f"/>
+    <sys_hub_pill_compound action="INSERT_OR_UPDATE">
+        <attached_to>e71ec657837d72105d6894b6feaad306</attached_to>
+        <extra_info/>
+        <order>0</order>
+        <prescription>{{Updated_1.current.room.name}}</prescription>
+        <source_ui_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-19 06:10:21</sys_created_on>
+        <sys_id>22d6dad783bd72105d6894b6feaad38f</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="Velara">2945d42fc311b2104f493eec0501317a</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-19 06:10:21</sys_updated_on>
+        <transform_compositions>[]</transform_compositions>
+        <transform_definition_id/>
+        <ui_id>23c08627-15a7-486b-b099-b22e0f755219</ui_id>
+    </sys_hub_pill_compound>
+    <sys_hub_pill_compound action="INSERT_OR_UPDATE">
+        <attached_to>e71ec657837d72105d6894b6feaad306</attached_to>
+        <extra_info/>
+        <order>0</order>
+        <prescription>{{Updated_1.current.guest.name}}</prescription>
+        <source_ui_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-19 06:10:21</sys_created_on>
+        <sys_id>26d6dad783bd72105d6894b6feaad390</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="Velara">2945d42fc311b2104f493eec0501317a</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-19 06:10:21</sys_updated_on>
+        <transform_compositions>[]</transform_compositions>
+        <transform_definition_id/>
+        <ui_id>b984b56c-4173-465b-93a0-cadd14ec677f</ui_id>
+    </sys_hub_pill_compound>
+    <sys_hub_pill_compound action="INSERT_OR_UPDATE">
+        <attached_to>e71ec657837d72105d6894b6feaad306</attached_to>
+        <extra_info/>
+        <order>0</order>
+        <prescription>{{Updated_1.current.children}}</prescription>
+        <source_ui_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-19 07:33:07</sys_created_on>
+        <sys_id>3ac92a538371b2105d6894b6feaad35f</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="Velara">2945d42fc311b2104f493eec0501317a</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-19 07:33:07</sys_updated_on>
+        <transform_compositions>[]</transform_compositions>
+        <transform_definition_id/>
+        <ui_id>d4ec0b0f-1d78-4cee-8fcc-1ed02999bbfa</ui_id>
+    </sys_hub_pill_compound>
+    <sys_hub_pill_compound action="INSERT_OR_UPDATE">
+        <attached_to>e71ec657837d72105d6894b6feaad306</attached_to>
+        <extra_info/>
+        <order>0</order>
+        <prescription>{{Updated_1.current.number}}</prescription>
+        <source_ui_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-19 06:10:21</sys_created_on>
+        <sys_id>66d6dad783bd72105d6894b6feaad38f</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="Velara">2945d42fc311b2104f493eec0501317a</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-19 06:10:21</sys_updated_on>
+        <transform_compositions>[]</transform_compositions>
+        <transform_definition_id/>
+        <ui_id>c7bb0979-55a7-4a91-b840-0b9d4bb8ada0</ui_id>
+    </sys_hub_pill_compound>
+    <sys_hub_pill_compound action="INSERT_OR_UPDATE">
+        <attached_to>e71ec657837d72105d6894b6feaad306</attached_to>
+        <extra_info/>
+        <order>0</order>
+        <prescription>{{Updated_1.changed_fields}}</prescription>
+        <source_ui_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-19 06:10:21</sys_created_on>
+        <sys_id>6ad6dad783bd72105d6894b6feaad390</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="Velara">2945d42fc311b2104f493eec0501317a</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-19 06:10:21</sys_updated_on>
+        <transform_compositions>[]</transform_compositions>
+        <transform_definition_id/>
+        <ui_id>29521d46-e008-4cf6-8c75-ccc9b6c112f3</ui_id>
+    </sys_hub_pill_compound>
+    <sys_hub_pill_compound action="INSERT_OR_UPDATE">
+        <attached_to>e71ec657837d72105d6894b6feaad306</attached_to>
+        <extra_info/>
+        <order>0</order>
+        <prescription>{{Updated_1.current.adults}}</prescription>
+        <source_ui_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-19 07:38:47</sys_created_on>
+        <sys_id>791ba6178371b2105d6894b6feaad31c</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="Velara">2945d42fc311b2104f493eec0501317a</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-19 07:38:47</sys_updated_on>
+        <transform_compositions>[]</transform_compositions>
+        <transform_definition_id/>
+        <ui_id>6ac96b96-a88e-4cdf-81eb-83e198abc054</ui_id>
+    </sys_hub_pill_compound>
+    <sys_hub_pill_compound action="INSERT_OR_UPDATE">
+        <attached_to>e71ec657837d72105d6894b6feaad306</attached_to>
+        <extra_info/>
+        <order>0</order>
+        <prescription>{{Updated_1.current.adults}}</prescription>
+        <source_ui_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-19 07:33:07</sys_created_on>
+        <sys_id>7ac92a538371b2105d6894b6feaad360</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="Velara">2945d42fc311b2104f493eec0501317a</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-19 07:33:07</sys_updated_on>
+        <transform_compositions>[]</transform_compositions>
+        <transform_definition_id/>
+        <ui_id>e4a93395-9843-421a-bedf-977b2a1f7711</ui_id>
+    </sys_hub_pill_compound>
+    <sys_hub_pill_compound action="INSERT_OR_UPDATE">
+        <attached_to>e71ec657837d72105d6894b6feaad306</attached_to>
+        <extra_info/>
+        <order>0</order>
+        <prescription>{{Updated_1.current.reservation_number}}</prescription>
+        <source_ui_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-19 06:38:43</sys_created_on>
+        <sys_id>825dd65783fd72105d6894b6feaad380</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="Velara">2945d42fc311b2104f493eec0501317a</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-19 06:38:43</sys_updated_on>
+        <transform_compositions>[]</transform_compositions>
+        <transform_definition_id/>
+        <ui_id>be3a3bff-63ee-4f83-88de-8179eb401d9e</ui_id>
+    </sys_hub_pill_compound>
+    <sys_hub_pill_compound action="INSERT_OR_UPDATE">
+        <attached_to>e71ec657837d72105d6894b6feaad306</attached_to>
+        <extra_info/>
+        <order>0</order>
+        <prescription>{{flow_variable.change_summary}}</prescription>
+        <source_ui_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-19 06:56:24</sys_created_on>
+        <sys_id>8961ea5f83fd72105d6894b6feaad367</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="Velara">2945d42fc311b2104f493eec0501317a</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-19 06:56:24</sys_updated_on>
+        <transform_compositions>[]</transform_compositions>
+        <transform_definition_id/>
+        <ui_id>1f5ccc82-6a47-471c-8a29-b59f6069e499</ui_id>
+    </sys_hub_pill_compound>
+    <sys_hub_pill_compound action="INSERT_OR_UPDATE">
+        <attached_to>e71ec657837d72105d6894b6feaad306</attached_to>
+        <extra_info/>
+        <order>0</order>
+        <prescription>{{Updated_1.current.check_out_date}}</prescription>
+        <source_ui_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-19 06:10:21</sys_created_on>
+        <sys_id>a6d6dad783bd72105d6894b6feaad38e</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="Velara">2945d42fc311b2104f493eec0501317a</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-19 06:10:21</sys_updated_on>
+        <transform_compositions>[]</transform_compositions>
+        <transform_definition_id/>
+        <ui_id>e8eaeb51-6bd2-48d3-a7e9-0fcbd8a01f2f</ui_id>
+    </sys_hub_pill_compound>
+    <sys_hub_pill_compound action="INSERT_OR_UPDATE">
+        <attached_to>e71ec657837d72105d6894b6feaad306</attached_to>
+        <extra_info/>
+        <order>0</order>
+        <prescription>{{Updated_1.current.total_payment}}</prescription>
+        <source_ui_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-19 06:10:21</sys_created_on>
+        <sys_id>aad6dad783bd72105d6894b6feaad38f</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="Velara">2945d42fc311b2104f493eec0501317a</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-19 06:10:21</sys_updated_on>
+        <transform_compositions>[]</transform_compositions>
+        <transform_definition_id/>
+        <ui_id>b91ab2cb-62be-482a-9b05-4497ec145f62</ui_id>
+    </sys_hub_pill_compound>
+    <sys_hub_pill_compound action="INSERT_OR_UPDATE">
+        <attached_to>e71ec657837d72105d6894b6feaad306</attached_to>
+        <extra_info/>
+        <order>0</order>
+        <prescription>{{Updated_1.current.activity}}</prescription>
+        <source_ui_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-19 06:10:21</sys_created_on>
+        <sys_id>aed6dad783bd72105d6894b6feaad390</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="Velara">2945d42fc311b2104f493eec0501317a</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-19 06:10:21</sys_updated_on>
+        <transform_compositions>[]</transform_compositions>
+        <transform_definition_id/>
+        <ui_id>8868fbef-8946-4980-a363-1f9d2db58b53</ui_id>
+    </sys_hub_pill_compound>
+    <sys_hub_pill_compound action="INSERT_OR_UPDATE">
+        <attached_to>e71ec657837d72105d6894b6feaad306</attached_to>
+        <extra_info/>
+        <order>0</order>
+        <prescription>{{Updated_1.current.children}}</prescription>
+        <source_ui_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-19 07:38:47</sys_created_on>
+        <sys_id>b91ba6178371b2105d6894b6feaad31b</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="Velara">2945d42fc311b2104f493eec0501317a</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-19 07:38:47</sys_updated_on>
+        <transform_compositions>[]</transform_compositions>
+        <transform_definition_id/>
+        <ui_id>9f60133f-af4e-4c8a-84f2-ac90848154ee</ui_id>
+    </sys_hub_pill_compound>
+    <sys_hub_pill_compound action="INSERT_OR_UPDATE">
+        <attached_to>e71ec657837d72105d6894b6feaad306</attached_to>
+        <extra_info/>
+        <order>0</order>
+        <prescription>{{Updated_1.current.reservation_number}}</prescription>
+        <source_ui_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-19 07:17:51</sys_created_on>
+        <sys_id>db466e5b8331b2105d6894b6feaad33c</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="Velara">2945d42fc311b2104f493eec0501317a</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-19 07:17:51</sys_updated_on>
+        <transform_compositions>[]</transform_compositions>
+        <transform_definition_id/>
+        <ui_id>fbc68e67-9e66-4802-be60-6c127527aa24</ui_id>
+    </sys_hub_pill_compound>
+    <sys_hub_pill_compound action="INSERT_OR_UPDATE">
+        <attached_to>e71ec657837d72105d6894b6feaad306</attached_to>
+        <extra_info/>
+        <order>0</order>
+        <prescription>{{Updated_1.current.check_in_date}}</prescription>
+        <source_ui_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-19 06:10:21</sys_created_on>
+        <sys_id>ead6dad783bd72105d6894b6feaad38e</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="Velara">2945d42fc311b2104f493eec0501317a</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-19 06:10:21</sys_updated_on>
+        <transform_compositions>[]</transform_compositions>
+        <transform_definition_id/>
+        <ui_id>1c078ca5-5117-4d3a-857e-b145e12f7f92</ui_id>
+    </sys_hub_pill_compound>
+    <sys_hub_pill_compound action="INSERT_OR_UPDATE">
+        <attached_to>e71ec657837d72105d6894b6feaad306</attached_to>
+        <extra_info/>
+        <order>0</order>
+        <prescription>{{Updated_1.current.status}}</prescription>
+        <source_ui_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-19 06:10:21</sys_created_on>
+        <sys_id>eed6dad783bd72105d6894b6feaad38f</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="Velara">2945d42fc311b2104f493eec0501317a</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-19 06:10:21</sys_updated_on>
+        <transform_compositions>[]</transform_compositions>
+        <transform_definition_id/>
+        <ui_id>d5f1c16d-4f96-4d14-bd04-40b5c917436b</ui_id>
+    </sys_hub_pill_compound>
+    <sys_hub_flow_variable action="delete_multiple" query="model=e71ec657837d72105d6894b6feaad306^sys_idNOT INaad6dad783bd72105d6894b6feaad332"/>
+    <sys_hub_flow_variable action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,uiType=string,uiTypeLabel=String,uiUniqueId=cba245dc-f19c-4023-b020-e62a5f3bbe70</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent/>
+        <dependent_on_field/>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>change_summary</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_type display_value="String">string</internal_type>
+        <label>change_summary</label>
+        <mandatory>false</mandatory>
+        <max_length>8000</max_length>
+        <model display_value="Reservation Updated Notification">e71ec657837d72105d6894b6feaad306</model>
+        <model_id>e71ec657837d72105d6894b6feaad306</model_id>
+        <model_table>sys_hub_flow_snapshot</model_table>
+        <name>var__m_sys_hub_flow_variable_e71ec657837d72105d6894b6feaad306</name>
+        <next_element/>
+        <order>1</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_flow_variable</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-19 06:10:21</sys_created_on>
+        <sys_id>aad6dad783bd72105d6894b6feaad332</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="Velara">2945d42fc311b2104f493eec0501317a</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-19 06:10:21</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>false</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_flow_variable>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>changed_fields</element>
+        <help/>
+        <hint/>
+        <label>Changed Fields</label>
+        <language>en</language>
+        <name>var__m_sys_hub_flow_input_e71ec657837d72105d6894b6feaad306</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-19 05:32:12</sys_created_on>
+        <sys_id>6b1ec657837d72105d6894b6feaad32c</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="Velara" source="x_1844390_d_mei_0">2945d42fc311b2104f493eec0501317a</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Velara">2945d42fc311b2104f493eec0501317a</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-19 05:32:12</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>table_name</element>
+        <help/>
+        <hint/>
+        <label>Table Name</label>
+        <language>en</language>
+        <name>var__m_sys_hub_flow_input_e71ec657837d72105d6894b6feaad306</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-19 05:32:12</sys_created_on>
+        <sys_id>e71ec657837d72105d6894b6feaad343</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="Velara" source="x_1844390_d_mei_0">2945d42fc311b2104f493eec0501317a</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Velara">2945d42fc311b2104f493eec0501317a</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-19 05:32:12</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>current</element>
+        <help/>
+        <hint/>
+        <label>Record</label>
+        <language>en</language>
+        <name>var__m_sys_hub_flow_input_e71ec657837d72105d6894b6feaad306</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-19 05:32:11</sys_created_on>
+        <sys_id>eb1ec657837d72105d6894b6feaad321</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="Velara" source="x_1844390_d_mei_0">2945d42fc311b2104f493eec0501317a</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Velara">2945d42fc311b2104f493eec0501317a</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-19 05:32:11</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_choice action="delete_multiple" query="name=var__m_sys_hub_flow_input_e71ec657837d72105d6894b6feaad306"/>
+    <sys_choice action="delete_multiple" query="name=var__m_sys_hub_flow_output_e71ec657837d72105d6894b6feaad306"/>
+    <sys_hub_flow action="UPDATE">
+        <sys_id>180a0a1b833d72105d6894b6feaad3e7</sys_id>
+        <latest_snapshot>e71ec657837d72105d6894b6feaad306</latest_snapshot>
+        <compiler_build>glide-zurich-07-01-2025__patch3-10-16-2025_10-24-2025_0919.zip</compiler_build>
+        <version_record/>
+    </sys_hub_flow>
+    <sys_flow_trigger_plan action="delete_multiple" query="plan_id=180a0a1b833d72105d6894b6feaad3e7^sys_idNOT INfb1ec657837d72105d6894b6feaad362"/>
+    <sys_flow_trigger_plan action="INSERT_OR_UPDATE">
+        <binding_strategy>com.snc.process_flow.engine.binding.Every</binding_strategy>
+        <plan>{"type":"PlanProxy","persistor":{"@class":".ChunkingPlanPersistor","table":"sys_flow_trigger_plan","id":"fb1ec657837d72105d6894b6feaad362","name":"plan","plan_signature":null}}</plan>
+        <plan_id>180a0a1b833d72105d6894b6feaad3e7</plan_id>
+        <snapshot>5968c3138375b2105d6894b6feaad3b0</snapshot>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-19 05:32:12</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>fb1ec657837d72105d6894b6feaad362</sys_id>
+        <sys_mod_count>13</sys_mod_count>
+        <sys_overrides/>
+        <sys_scope/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-19 07:38:47</sys_updated_on>
+        <trigger display_value="">061ba6178371b2105d6894b6feaad36b</trigger>
+    </sys_flow_trigger_plan>
+    <sys_flow_subflow_plan action="delete_multiple" query="plan_id=180a0a1b833d72105d6894b6feaad3e7"/>
+</record_update>

@@ -16,7 +16,7 @@
         <column_label>Number</column_label>
         <comments/>
         <create_roles/>
-        <default_value>javascript:global.getNextObjNumberPadded();</default_value>
+        <default_value/>
         <defaultsort/>
         <delete_roles/>
         <dependent/>
@@ -58,7 +58,7 @@
         <sys_scope display_value="Velara">2945d42fc311b2104f493eec0501317a</sys_scope>
         <sys_update_name>sys_dictionary_x_1844390_d_mei_0_reservation_number</sys_update_name>
         <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2025-12-18 20:11:29</sys_updated_on>
+        <sys_updated_on>2025-12-19 06:34:13</sys_updated_on>
         <table_reference>false</table_reference>
         <text_index>false</text_index>
         <unique>false</unique>
