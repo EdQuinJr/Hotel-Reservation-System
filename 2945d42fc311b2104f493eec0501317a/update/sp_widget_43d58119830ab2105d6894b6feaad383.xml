@@ -1,0 +1,617 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function($location, $scope, $window, spUtil) {
+  var c = this;
+  
+  // CONFIGURATION
+  c.maxPerRoom = 4; 
+  c.roomOptions = [1, 2, 3, 4, 5];
+  
+  var targetPageId = $scope.page.id || $location.search().id || 'hrs_new_reservation';
+
+  // HELPER: PARSE STRING TO LOCAL DATE
+  // This expects "YYYY-MM-DD"
+  function parseDate(dateStr) {
+    if (!dateStr) return null;
+    // Handle edge case where it might still be an ISO string from old links
+    if (dateStr.indexOf('T') > -1) dateStr = dateStr.split('T')[0];
+    
+    var parts = dateStr.split('-');
+    // Month is 0-indexed in JS Date (0 = Jan, 11 = Dec)
+    // We use parts[0], parts[1]-1, parts[2] to create a Local Date
+    // consistent with the input type="date"
+    return new Date(parts[0], parts[1] - 1, parts[2]); 
+  }
+
+  // 1. Constraints
+  var today = new Date();
+  var dd = String(today.getDate()).padStart(2, '0');
+  var mm = String(today.getMonth() + 1).padStart(2, '0');
+  var yyyy = today.getFullYear();
+  c.minDate = yyyy + '-' + mm + '-' + dd;
+  c.minCheckOut = c.minDate;
+
+  // 2. Initialize Data
+  var s = $location.search();
+  var defaultAdults = parseInt(s.adults) || parseInt(s.guests) || 1;
+  
+  c.data.form = {
+    check_in: parseDate(s.check_in),
+    check_out: parseDate(s.check_out),
+    rooms: parseInt(s.rooms) || 1,
+    adults: defaultAdults,
+    children: parseInt(s.children) || 0,
+    group_discount: (s.discount == 'true')
+  };
+
+  c.errors = {};
+  c.showGuestDropdown = false;
+
+  // --- GUEST LOGIC ---
+  c.getMaxGuests = function() { return c.data.form.rooms * c.maxPerRoom; };
+  c.toggleGuestDropdown = function() { c.showGuestDropdown = !c.showGuestDropdown; };
+  
+  $window.onclick = function(event) {
+    if (!event.target.closest('.guest-group') && c.showGuestDropdown) {
+      c.showGuestDropdown = false;
+      $scope.$apply();
+    }
+  };
+
+  c.updateGuest = function(type, delta) {
+    var val = c.data.form[type] + delta;
+    var newTotal = c.data.form.adults + c.data.form.children + delta; 
+    var dynamicMax = c.getMaxGuests();
+
+    if (type === 'adults' && val < 1) return;
+    if (type === 'children' && val < 0) return;
+    
+    if (delta > 0 && newTotal > dynamicMax) {
+      spUtil.addInfoMessage("Max guests for " + c.data.form.rooms + " room(s) is " + dynamicMax);
+      return;
+    }
+    c.data.form[type] = val;
+  };
+
+  c.getGuestSummary = function() {
+    var total = c.data.form.adults + c.data.form.children;
+    return total + (total === 1 ? " Guest" : " Guests");
+  };
+
+  $scope.$watch('c.data.form.rooms', function(newVal, oldVal) {
+    if (newVal && newVal !== oldVal) {
+      var max = newVal * c.maxPerRoom;
+      var cur = c.data.form.adults + c.data.form.children;
+      if (cur > max) spUtil.addErrorMessage("Please reduce guests to fit new room count.");
+    }
+  });
+
+  // --- DATE LOGIC ---
+  c.validateDates = function() {
+    c.errors = {};
+    var f = c.data.form;
+    
+    if (f.check_in) {
+      // Clone date to calculate min check-out (Next Day)
+      var nextDay = new Date(f.check_in.getTime()); 
+      nextDay.setDate(nextDay.getDate() + 1);
+      
+      var ndd = String(nextDay.getDate()).padStart(2, '0');
+      var nmm = String(nextDay.getMonth() + 1).padStart(2, '0');
+      var nyyyy = nextDay.getFullYear();
+      c.minCheckOut = nyyyy + '-' + nmm + '-' + ndd;
+      
+      if (f.check_out && f.check_out <= f.check_in) {
+        f.check_out = null; 
+        c.errors.check_out = "Check-out must be after check-in.";
+      }
+    }
+  };
+  
+  // Run validation on load if dates exist
+  if(c.data.form.check_in) c.validateDates();
+
+  function formatDate(dateObj) {
+    if (!dateObj) return null;
+    var d = new Date(dateObj);
+    var month = '' + (d.getMonth() + 1);
+    var day = '' + d.getDate();
+    var year = d.getFullYear();
+
+    if (month.length < 2) month = '0' + month;
+    if (day.length < 2) day = '0' + day;
+
+    return [year, month, day].join('-');
+  }
+
+  // --- SUBMIT ---
+  c.nextStep = function() {
+    var f = c.data.form;
+    
+    if (!f.check_in || !f.check_out) {
+      spUtil.addErrorMessage("Please select valid dates.");
+      return;
+    }
+    
+    var totalGuests = f.adults + f.children;
+    var maxCapacity = c.getMaxGuests();
+    
+    if (totalGuests > maxCapacity) {
+      spUtil.addErrorMessage("Guest count exceeds capacity.");
+      return;
+    }
+    
+    var d1 = formatDate(f.check_in);
+    var d2 = formatDate(f.check_out);
+
+    var preSelectedRoom = $location.search().room_id;
+    var roomIdsParam = null;
+
+    if (preSelectedRoom) {
+        roomIdsParam = preSelectedRoom;
+    }
+
+    $location.search({
+      'id': targetPageId,
+      'step': 'room',
+      'check_in': d1,
+      'check_out': d2,
+      'adults': f.adults,
+      'children': f.children,
+      'guests': totalGuests, 
+      'rooms': f.rooms,
+      'discount': f.group_discount ? 'true' : null,
+      'room_ids': roomIdsParam, 
+      'room_id': null 
+    });
+  };
+};]]></client_script>
+        <controller_as>c</controller_as>
+        <css>.hrs-booking-step1 {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: var(--space-24);
+  box-shadow: var(--shadow-level-2);
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.step-header {
+  margin-bottom: var(--space-24);
+  text-align: center;
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: var(--space-16);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-24);
+}
+
+/* Input Icons */
+.input-icon-wrapper {
+  position: relative;
+}
+
+.input-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-text-light);
+  pointer-events: none;
+}
+
+.input {
+  padding-left: 40px !important; /* Space for icon */
+}
+
+/* Info Box */
+.info-box {
+  background: var(--color-background);
+  border-radius: 8px;
+  padding: var(--space-12);
+  display: flex;
+  gap: var(--space-8);
+  align-items: flex-start;
+  margin-top: var(--space-16);
+}
+
+.info-icon {
+  color: var(--color-primary);
+  font-size: var(--icon-md);
+  margin-top: 2px;
+}
+
+.info-box p {
+  font-size: var(--size-small);
+  color: var(--color-text-secondary);
+  margin: 0;
+  line-height: 1.4;
+}
+
+/* Custom Checkbox (Reusing your standard if avail, or defining local) */
+.custom-checkbox {
+  display: flex;
+  align-items: flex-start;
+  cursor: pointer;
+  user-select: none;
+}
+
+.custom-checkbox input {
+  position: absolute;
+  opacity: 0;
+  height: 0;
+  width: 0;
+}
+
+.checkmark {
+  height: 20px;
+  width: 20px;
+  background-color: var(--color-surface);
+  border: 2px solid var(--color-border);
+  border-radius: 4px;
+  margin-right: var(--space-8);
+  flex-shrink: 0;
+  position: relative;
+  transition: all 0.2s;
+  margin-top: 2px;
+}
+
+.custom-checkbox input:checked ~ .checkmark {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.checkmark:after {
+  content: "";
+  position: absolute;
+  display: none;
+  left: 6px;
+  top: 2px;
+  width: 5px;
+  height: 10px;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.custom-checkbox input:checked ~ .checkmark:after {
+  display: block;
+}
+
+/* Utils */
+.full-width { width: 100%; justify-content: center; }
+.ml-2 { margin-left: 8px; }
+.d-block { display: block; }
+
+/* Responsive */
+@media (max-width: 768px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-12);
+  }
+}
+
+/* ... (Keep existing layout styles) ... */
+
+/* GUEST DROPDOWN STYLING */
+.guest-group {
+  position: relative;
+}
+
+.guest-trigger {
+  position: relative;
+}
+
+.arrow-icon {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  pointer-events: none;
+}
+
+.guest-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  box-shadow: var(--shadow-level-3);
+  padding: var(--space-12);
+  z-index: 50;
+  margin-top: 4px;
+}
+
+.counter-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-12);
+  padding-bottom: var(--space-12);
+  border-bottom: 1px solid var(--color-background);
+}
+
+.counter-row:last-child {
+  border-bottom: none;
+}
+
+.counter-label {
+  display: flex;
+  flex-direction: column;
+}
+
+.counter-label span {
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-primary);
+}
+
+.counter-label small {
+  color: var(--color-text-secondary);
+  font-size: var(--size-small);
+}
+
+.counter-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+}
+
+.btn-circle {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--color-border);
+  background: white;
+  color: var(--color-text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 18px;
+  line-height: 1;
+}
+
+.btn-circle:hover:not(:disabled) {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.btn-circle:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.count-val {
+  font-weight: var(--font-weight-bold);
+  min-width: 20px;
+  text-align: center;
+}
+
+.small-btn {
+  height: 32px;
+  min-height: 32px;
+  font-size: var(--size-small);
+}
+
+</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>true</has_preview>
+        <id>widget_hrs_booking_step1</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {  }]]></link>
+        <name>Widget HRS Booking Step1</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function() {
+  // Define Steps
+  var steps = [
+    { id: 'dates', label: 'Dates & Guests' },
+    { id: 'room',  label: 'Select Room' },
+    { id: 'guest', label: 'Guest Information' },
+    { id: 'review', label: 'Review & Payment' }
+  ];
+
+  // 1. GET URL PARAMS
+  var stepParam = $sp.getParameter('step') || 'dates';
+  var hasDates = $sp.getParameter('check_in') && $sp.getParameter('check_out');
+  var hasRoom = $sp.getParameter('room_id');
+  var hasGuest = $sp.getParameter('guest_id');
+
+  // 2. LOGIC: VALIDATE ACTIVE STEP
+  // If user is on 'review' but missing a room, force them back visually (or let the widget redirect)
+  // For visual consistency, we trust the param but we ensure completed states are logical.
+  
+  var currentStepIndex = 0;
+  for(var i=0; i<steps.length; i++) {
+    if(steps[i].id === stepParam) currentStepIndex = i;
+  }
+
+  // 3. BUILD STATE
+  data.steps = steps.map(function(step, index) {
+    var s = {};
+    s.label = step.label;
+    
+    // Active State
+    if (index === currentStepIndex) {
+      s.state = 'active';
+    } 
+    // Completed State (Must be numerically previous AND have data)
+    else if (index < currentStepIndex) {
+      s.state = 'completed';
+      // Optional: Add logic here if you want to un-complete steps if data is missing
+      // e.g. if(index == 0 && !hasDates) s.state = 'pending'; 
+    } 
+    // Pending State
+    else {
+      s.state = 'pending';
+    }
+    return s;
+  });
+})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-25 05:24:21</sys_created_on>
+        <sys_id>43d58119830ab2105d6894b6feaad383</sys_id>
+        <sys_mod_count>10</sys_mod_count>
+        <sys_name>Widget HRS Booking Step1</sys_name>
+        <sys_package display_value="Velara" source="x_1844390_d_mei_0">2945d42fc311b2104f493eec0501317a</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Velara">2945d42fc311b2104f493eec0501317a</sys_scope>
+        <sys_update_name>sp_widget_43d58119830ab2105d6894b6feaad383</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-31 07:10:33</sys_updated_on>
+        <template><![CDATA[<div class="hrs-booking-step1">
+  
+  <div class="step-header">
+    <h2>Select Dates & Guests</h2>
+    <p>Please confirm your stay details to proceed with room selection.</p>
+  </div>
+
+  <form name="bookingForm" ng-submit="c.nextStep()" novalidate>
+    
+    <div class="form-grid">
+      
+      <div class="form-column">
+        <div class="form-group">
+          <label class="form-label" for="check_in">Check-in Date <span class="text-error">*</span></label>
+          <div class="input-icon-wrapper">
+            <i class="fa fa-calendar input-icon"></i>
+            <input type="date" id="check_in" class="input" 
+                   ng-model="c.data.form.check_in" 
+                   min="{{c.minDate}}" ng-change="c.validateDates()" required>
+          </div>
+          <small class="form-error" ng-if="c.errors.check_in">{{c.errors.check_in}}</small>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="check_out">Check-out Date <span class="text-error">*</span></label>
+          <div class="input-icon-wrapper">
+            <i class="fa fa-calendar input-icon"></i>
+            <input type="date" id="check_out" class="input" 
+                   ng-model="c.data.form.check_out" 
+                   min="{{c.minCheckOut}}" ng-change="c.validateDates()" required>
+          </div>
+          <small class="form-error" ng-if="c.errors.check_out">{{c.errors.check_out}}</small>
+        </div>
+      </div>
+
+      <div class="form-column">
+        
+        <div class="form-group">
+          <label class="form-label" for="rooms">Number of Rooms <span class="text-error">*</span></label>
+          <div class="input-icon-wrapper">
+            <i class="fa fa-home input-icon"></i>
+            <select id="rooms" class="input" 
+                    ng-model="c.data.form.rooms"
+                    ng-options="opt for opt in c.roomOptions" required>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group guest-group" ng-click="$event.stopPropagation()">
+          <label class="form-label">Guests <span class="text-error">*</span></label>
+          
+          <div class="input-icon-wrapper guest-trigger" ng-click="c.toggleGuestDropdown()">
+            <i class="fa fa-users input-icon"></i>
+            <input type="text" class="input" readonly 
+                   value="{{c.getGuestSummary()}}" 
+                   style="cursor: pointer;">
+            <i class="fa fa-chevron-down arrow-icon"></i>
+          </div>
+
+          <div class="guest-dropdown" ng-if="c.showGuestDropdown">
+            
+                      <div class="counter-row">
+            <div class="counter-label">
+              <span>Adults</span>
+              <small>Ages 13+</small>
+            </div>
+            <div class="counter-controls">
+              <button type="button" class="btn-circle" 
+                      ng-click="c.updateGuest('adults', -1)" 
+                      ng-disabled="c.data.form.adults <= 1">-</button>
+
+              <span class="count-val">{{c.data.form.adults}}</span>
+
+              <button type="button" class="btn-circle" 
+                      ng-click="c.updateGuest('adults', 1)"
+                      ng-disabled="(c.data.form.adults + c.data.form.children) >= c.getMaxGuests()">+</button>
+            </div>
+          </div>
+
+          <div class="counter-row">
+            <div class="counter-label">
+              <span>Children</span>
+              <small>Ages 2-12</small>
+            </div>
+            <div class="counter-controls">
+              <button type="button" class="btn-circle" 
+                      ng-click="c.updateGuest('children', -1)"
+                      ng-disabled="c.data.form.children <= 0">-</button>
+
+              <span class="count-val">{{c.data.form.children}}</span>
+
+              <button type="button" class="btn-circle" 
+                      ng-click="c.updateGuest('children', 1)"
+                      ng-disabled="(c.data.form.adults + c.data.form.children) >= c.getMaxGuests()">+</button>
+            </div>
+          </div>
+            
+            <div class="dropdown-footer">
+              <button type="button" class="button button-primary full-width small-btn" 
+                      ng-click="c.toggleGuestDropdown()">Done</button>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="form-group checkbox-group" ng-if="c.data.form.rooms >= 3">
+          <label class="custom-checkbox">
+            <input type="checkbox" ng-model="c.data.form.group_discount">
+            <span class="checkmark"></span>
+            <span class="checkbox-text">
+              Apply group discount (3+ rooms)
+              <small class="d-block text-secondary">Get 15% off for group bookings</small>
+            </span>
+          </label>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="form-actions mt-8">
+      <button type="submit" class="button button-primary full-width">
+        Find Available Rooms <i class="fa fa-arrow-right ml-2"></i>
+      </button>
+    </div>
+
+  </form>
+</div>]]></template>
+    </sp_widget>
+    <sys_es_latest_script action="INSERT_OR_UPDATE">
+        <id>43d58119830ab2105d6894b6feaad383</id>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-25 05:24:21</sys_created_on>
+        <sys_id>8bd58119830ab2105d6894b6feaad388</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-25 05:24:21</sys_updated_on>
+        <table>sp_widget</table>
+        <use_es_latest>true</use_es_latest>
+    </sys_es_latest_script>
+</record_update>

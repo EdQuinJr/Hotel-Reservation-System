@@ -1,0 +1,357 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_header_footer">
+    <sp_header_footer action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function($scope, $element, $window) {
+  /* widget controller */
+  var c = this;
+  c.showProfileMenu = false;
+
+  // Function to toggle menu
+  c.toggleProfile = function(event) {
+    // Stop the click from bubbling up to the window immediately
+    if (event) event.stopPropagation();
+    c.showProfileMenu = !c.showProfileMenu;
+  };
+
+  // Window click handler
+  var handleWindowClick = function(event) {
+    // If menu is open AND click target is NOT inside this widget
+    if (c.showProfileMenu && !$element[0].contains(event.target)) {
+      c.showProfileMenu = false;
+      $scope.$apply(); // Force Angular to update the UI
+    }
+  };
+
+  // Attach the event listener to the window
+  angular.element($window).on('click', handleWindowClick);
+
+  // CLEANUP: Very important! Remove listener when user leaves page to prevent errors
+  $scope.$on('$destroy', function() {
+    angular.element($window).off('click', handleWindowClick);
+  });
+};]]></client_script>
+        <controller_as>c</controller_as>
+        <css>/* Scoped Styles consuming Velara Theme Variables */&#13;
+.hrs-header {&#13;
+  background-color: var(--color-surface);&#13;
+  border-bottom: 1px solid var(--color-border);&#13;
+  height: 80px; /* Fixed height for consistency */&#13;
+  position: sticky;&#13;
+  top: 0;&#13;
+  z-index: 1000;&#13;
+  box-shadow: var(--shadow-level-2);&#13;
+}&#13;
+&#13;
+.header-container {&#13;
+  max-width: 1400px;&#13;
+  margin: 0 auto;&#13;
+  height: 100%;&#13;
+  padding: 0 var(--space-8);&#13;
+  display: flex;&#13;
+  align-items: center;&#13;
+  justify-content: space-between;&#13;
+}&#13;
+&#13;
+/* 1. LOGO STYLES */&#13;
+/* 1. LOGO STYLES */&#13;
+.header-logo a {&#13;
+  display: flex;&#13;
+  align-items: center;&#13;
+  gap: var(--space-4); /* 8px gap between logo and text */&#13;
+  text-decoration: none;&#13;
+}&#13;
+&#13;
+/* Replaces the old .logo-icon style */&#13;
+.brand-logo {&#13;
+  height: 40px; /* Fixed height to match Previous Icon size */&#13;
+  width: auto;  /* Maintain aspect ratio */&#13;
+  object-fit: contain; /* Ensure image doesn't distort */&#13;
+  display: block;&#13;
+}&#13;
+&#13;
+.logo-text {&#13;
+  font-family: var(--font-primary);&#13;
+  font-size: var(--size-h3);&#13;
+  font-weight: var(--font-weight-bold);&#13;
+  color: var(--color-text-primary);&#13;
+  letter-spacing: var(--letter-tight-sm);&#13;
+  /* Optional: prevent wrapping on smaller desktop screens */&#13;
+  white-space: nowrap; &#13;
+}&#13;
+&#13;
+/* 2. NAV STYLES */&#13;
+.header-nav {&#13;
+  height: 100%;&#13;
+}&#13;
+&#13;
+.nav-list {&#13;
+  display: flex;&#13;
+  gap: var(--space-8);&#13;
+  list-style: none;&#13;
+  margin: 0;&#13;
+  padding: 0;&#13;
+  height: 100%;&#13;
+  align-items: center;&#13;
+}&#13;
+&#13;
+.nav-item a {&#13;
+  display: flex;&#13;
+  align-items: center;&#13;
+  gap: var(--space-2);&#13;
+  padding: var(--space-2) var(--space-4);&#13;
+  font-size: var(--size-body);&#13;
+  font-weight: var(--font-weight-medium);&#13;
+  color: var(--color-text-secondary);&#13;
+  border-radius: 6px;&#13;
+  transition: all 0.2s ease;&#13;
+  text-decoration: none;&#13;
+}&#13;
+&#13;
+.nav-item a i {&#13;
+  font-size: var(--icon-sm);&#13;
+}&#13;
+&#13;
+/* Hover &amp; Active States */&#13;
+.nav-item a:hover {&#13;
+  background-color: var(--color-background);&#13;
+  color: var(--color-primary);&#13;
+}&#13;
+&#13;
+.nav-item.active a {&#13;
+  background-color: var(--color-primary-light);&#13;
+  color: var(--color-primary-dark);&#13;
+  font-weight: var(--font-weight-semibold);&#13;
+}&#13;
+&#13;
+/* 3. PROFILE STYLES */&#13;
+.header-profile {&#13;
+  position: relative;&#13;
+}&#13;
+&#13;
+.profile-trigger {&#13;
+  display: flex;&#13;
+  align-items: center;&#13;
+  gap: var(--space-4);&#13;
+  cursor: pointer;&#13;
+  padding: var(--space-2);&#13;
+  border-radius: 24px;&#13;
+  transition: background 0.2s ease;&#13;
+}&#13;
+&#13;
+.profile-trigger:hover {&#13;
+  background-color: var(--color-background);&#13;
+}&#13;
+&#13;
+.avatar-circle {&#13;
+  width: 32px;&#13;
+  height: 32px;&#13;
+  background-color: var(--color-primary-light);&#13;
+  color: var(--color-primary-dark);&#13;
+  border-radius: 50%;&#13;
+  display: flex;&#13;
+  align-items: center;&#13;
+  justify-content: center;&#13;
+  font-weight: var(--font-weight-bold);&#13;
+  font-size: var(--size-small);&#13;
+  overflow: hidden;&#13;
+}&#13;
+&#13;
+.avatar-circle img {&#13;
+  width: 100%;&#13;
+  height: 100%;&#13;
+  object-fit: cover;&#13;
+}&#13;
+&#13;
+.user-name {&#13;
+  font-size: var(--size-body);&#13;
+  font-weight: var(--font-weight-medium);&#13;
+  color: var(--color-text-primary);&#13;
+}&#13;
+&#13;
+.fa-chevron-down {&#13;
+  font-size: 10px;&#13;
+  color: var(--color-text-secondary);&#13;
+}&#13;
+&#13;
+/* Dropdown Menu */&#13;
+.profile-dropdown {&#13;
+  position: absolute;&#13;
+  top: 120%;&#13;
+  right: 0;&#13;
+  width: 240px;&#13;
+  background: var(--color-surface);&#13;
+  border: 1px solid var(--color-border);&#13;
+  border-radius: 12px;&#13;
+  box-shadow: var(--shadow-level-4);&#13;
+  overflow: hidden;&#13;
+  animation: slideDown 0.2s ease;&#13;
+}&#13;
+&#13;
+@keyframes slideDown {&#13;
+  from { opacity: 0; transform: translateY(-10px); }&#13;
+  to { opacity: 1; transform: translateY(0); }&#13;
+}&#13;
+&#13;
+.dropdown-header {&#13;
+  padding: var(--space-6) var(--space-8);&#13;
+  background-color: var(--color-background);&#13;
+  border-bottom: 1px solid var(--color-border);&#13;
+}&#13;
+&#13;
+.dropdown-header strong {&#13;
+  display: block;&#13;
+  color: var(--color-text-primary);&#13;
+}&#13;
+&#13;
+.dropdown-header small {&#13;
+  color: var(--color-text-secondary);&#13;
+  font-size: var(--size-label);&#13;
+}&#13;
+&#13;
+.dropdown-list {&#13;
+  list-style: none;&#13;
+  padding: var(--space-4) 0;&#13;
+  margin: 0;&#13;
+}&#13;
+&#13;
+.dropdown-list li a {&#13;
+  display: flex;&#13;
+  align-items: center;&#13;
+  gap: var(--space-4);&#13;
+  padding: var(--space-4) var(--space-8);&#13;
+  color: var(--color-text-primary);&#13;
+  font-size: var(--size-body);&#13;
+  text-decoration: none;&#13;
+}&#13;
+&#13;
+.dropdown-list li a:hover {&#13;
+  background-color: var(--color-background);&#13;
+  color: var(--color-primary);&#13;
+}&#13;
+&#13;
+.divider {&#13;
+  height: 1px;&#13;
+  background-color: var(--color-border);&#13;
+  margin: var(--space-2) 0;&#13;
+}&#13;
+&#13;
+.logout-item a {&#13;
+  color: var(--color-error) !important;&#13;
+}&#13;
+&#13;
+.logout-item a:hover {&#13;
+  background-color: #FEF2F2 !important; /* Slight red tint */&#13;
+}</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>true</has_preview>
+        <id>hotel_reservation_system_header</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {
+  
+}]]></link>
+        <name>Hotel Reservation System Header</name>
+        <option_schema/>
+        <public>true</public>
+        <roles/>
+        <script><![CDATA[(function() {
+  /* Populate User Data */
+  var user = gs.getUser();
+  data.userName = user.getDisplayName();
+  data.userEmail = user.getEmail();
+  data.userInitials = data.userName.substring(0,2).toUpperCase();
+  
+  // Try to get live avatar if available, otherwise null
+  var sysUser = new GlideRecord('sys_user');
+  if(sysUser.get(user.getID()) && sysUser.photo) {
+      data.userAvatar = sysUser.photo.getDisplayValue();
+  } else {
+      data.userAvatar = null;
+  }
+  
+  // Determine Active Page ID for highlighting
+  data.activePage = $sp.getParameter('id') || 'hrs_home';
+})();]]></script>
+        <servicenow>false</servicenow>
+        <static>false</static>
+        <sys_class_name>sp_header_footer</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-20 06:18:13</sys_created_on>
+        <sys_id>0fa1a3e783f536105d6894b6feaad365</sys_id>
+        <sys_mod_count>4</sys_mod_count>
+        <sys_name>Hotel Reservation System Header</sys_name>
+        <sys_package display_value="Velara" source="x_1844390_d_mei_0">2945d42fc311b2104f493eec0501317a</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Velara">2945d42fc311b2104f493eec0501317a</sys_scope>
+        <sys_update_name>sp_header_footer_0fa1a3e783f536105d6894b6feaad365</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-20 07:40:51</sys_updated_on>
+        <template><![CDATA[<header class="hrs-header">
+  <div class="header-container">
+    
+   <div class="header-logo">
+      <a href="?id=hrs_home" aria-label="Go to Home">
+        <img ng-src="{{::portal.logo || 'x_1844390_d_mei_0.logo.png'}}" 
+             alt="Hotel Reservation System Logo" 
+             class="brand-logo"/>
+        
+        <span class="logo-text">Hotel Reservation System</span>
+      </a>
+    </div>
+
+    <nav class="header-nav" aria-label="Main Navigation">
+      <ul class="nav-list">
+        <li class="nav-item" ng-class="{'active': c.data.activePage == 'hrs_home'}">
+          <a href="?id=hrs_home">
+            <i class="fa fa-home"></i> Home
+          </a>
+        </li>
+        <li class="nav-item" ng-class="{'active': c.data.activePage == 'hrs_room_availability'}">
+          <a href="?id=hrs_room_availability">
+            <i class="fa fa-search"></i> Find Rooms
+          </a>
+        </li>
+        <li class="nav-item" ng-class="{'active': c.data.activePage == 'hrs_my_reservations'}">
+          <a href="?id=hrs_my_reservations">
+            <i class="fa fa-calendar"></i> Reservations
+          </a>
+        </li>
+        <li class="nav-item" ng-class="{'active': c.data.activePage == 'hrs_activities'}">
+          <a href="?id=hrs_activities">
+            <i class="fa fa-bolt"></i> Activities
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="header-profile">
+      <div class="profile-trigger" ng-click="c.toggleProfile($event)" tabindex="0">
+        <div class="avatar-circle">
+          <img ng-if="c.data.userAvatar" ng-src="{{c.data.userAvatar}}" alt="User Avatar"/>
+          <span ng-if="!c.data.userAvatar">{{c.data.userInitials}}</span>
+        </div>
+        <span class="user-name">{{c.data.userName}}</span>
+        <i class="fa fa-chevron-down icon-xs"></i>
+      </div>
+
+      <div class="profile-dropdown" ng-if="c.showProfileMenu">
+        <div class="dropdown-header">
+          <strong>{{c.data.userName}}</strong>
+          <small>{{c.data.userEmail}}</small>
+        </div>
+        <ul class="dropdown-list">
+          <li><a href="?id=hrs_profile"><i class="fa fa-user"></i> Profile</a></li>
+          <li><a href="?id=hrs_settings"><i class="fa fa-cog"></i> Settings</a></li>
+          <li class="divider"></li>
+          <li class="logout-item"><a href="{{::portal.logoutUrl}}"><i class="fa fa-sign-out"></i> Logout</a></li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</header>]]></template>
+    </sp_header_footer>
+</record_update>

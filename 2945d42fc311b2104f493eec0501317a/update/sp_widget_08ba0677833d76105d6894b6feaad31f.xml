@@ -1,0 +1,360 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function($scope, $interval) {
+  /* widget controller */
+  var c = this;
+  c.activeIndex = 0;
+  var timer;
+  
+  // Go to next slide
+  c.nextSlide = function() {
+    c.activeIndex = (c.activeIndex + 1) % c.data.promotions.length;
+    resetTimer();
+  };
+  
+  // Go to previous slide
+  c.prevSlide = function() {
+    c.activeIndex = (c.activeIndex - 1 + c.data.promotions.length) % c.data.promotions.length;
+    resetTimer();
+  };
+  
+  // Jump to specific slide
+  c.goToSlide = function(index) {
+    c.activeIndex = index;
+    resetTimer();
+  };
+  
+  // Auto-rotate function
+  function startTimer() {
+    timer = $interval(function() {
+      c.nextSlide();
+    }, 5000); // 5 seconds
+  }
+  
+  // Reset timer on manual interaction so it doesn't jump immediately after user clicks
+  function resetTimer() {
+    if (angular.isDefined(timer)) {
+      $interval.cancel(timer);
+      startTimer();
+    }
+  }
+  
+  // Start the rotation
+  startTimer();
+  
+  // Clean up on destroy
+  $scope.$on('$destroy', function() {
+    if (angular.isDefined(timer)) {
+      $interval.cancel(timer);
+    }
+  });
+};]]></client_script>
+        <controller_as>c</controller_as>
+        <css>/* Container */
+.hrs-carousel-container {
+  width: 100%;
+  margin-bottom: var(--space-16);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--shadow-level-2);
+  background-color: var(--color-surface);
+}
+
+.carousel-window {
+  position: relative;
+  height: 400px; /* Fixed height for consistency */
+  width: 100%;
+}
+
+/* Slide Base Styles */
+.carousel-slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0; /* Hidden by default */
+  transition: opacity 0.6s ease-in-out;
+  z-index: 1;
+  display: flex;
+  align-items: center; /* Vertical center content */
+  justify-content: center; /* Horizontal center content */
+  text-align: center;
+}
+
+/* Active Slide Visible */
+.carousel-slide.active {
+  opacity: 1;
+  z-index: 2;
+}
+
+/* BACKGROUND IMAGE */
+.slide-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  z-index: 1;
+}
+
+/* OVERLAY (Dark Gradient) */
+.slide-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    to bottom,
+    rgba(0,0,0,0.2) 0%,
+    rgba(0,0,0,0.6) 50%,
+    rgba(0,0,0,0.8) 100%
+  );
+  z-index: 2;
+}
+
+/* CONTENT LAYER */
+.slide-content {
+  position: relative;
+  z-index: 3;
+  max-width: 800px;
+  padding: var(--space-24);
+  color: #FFFFFF;
+}
+
+.slide-title {
+  font-family: var(--font-primary);
+  font-size: var(--size-display);
+  font-weight: var(--font-weight-bold);
+  margin-bottom: var(--space-4);
+  color: #FFFFFF;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+  /* Animation for text entering */
+  transform: translateY(20px);
+  opacity: 0;
+  transition: all 0.6s ease 0.3s; /* Delay text appearance */
+}
+
+.slide-desc {
+  font-family: var(--font-primary);
+  font-size: var(--size-h3);
+  margin-bottom: var(--space-16);
+  color: rgba(255, 255, 255, 0.9);
+  line-height: 1.5;
+  transform: translateY(20px);
+  opacity: 0;
+  transition: all 0.6s ease 0.4s;
+}
+
+/* Trigger Text Animation when Active */
+.carousel-slide.active .slide-title,
+.carousel-slide.active .slide-desc {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* CTA BUTTON override */
+.slide-cta {
+  box-shadow: var(--shadow-level-3);
+}
+
+.slide-cta:hover {
+  background-color: var(--color-primary-dark);
+  color: #FFFFFF !important;
+  text-decoration: none !important;
+}
+
+/* CONTROLS (Arrows) */
+.carousel-control {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  color: #FFFFFF;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+  transition: all 0.2s ease;
+  
+  /* Reset left/right to ensure no conflicts */
+  left: auto; 
+  right: auto;
+}
+
+.carousel-control:hover {
+  background: #FFFFFF;
+  color: var(--color-primary);
+}
+
+/* Specificity Fix: Chain the classes to override Bootstrap */
+.carousel-control.prev {
+  left: var(--space-8) !important;
+}
+
+.carousel-control.next {
+  right: var(--space-8) !important;
+}
+
+/* INDICATORS (Dots) */
+.carousel-indicators {
+  position: absolute;
+  bottom: var(--space-16);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  display: flex;
+  gap: var(--space-4);
+}
+
+.indicator-dot {
+  width: 10px;
+  height: 10px;
+  background-color: rgba(255, 255, 255, 0.4);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.indicator-dot.active {
+  background-color: #FFFFFF;
+  transform: scale(1.2);
+  box-shadow: 0 0 8px rgba(255,255,255,0.5);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .carousel-window {
+    height: 500px; /* Taller on mobile for stacking text */
+  }
+  .slide-title {
+    font-size: var(--size-h1);
+  }
+  .carousel-control {
+    display: none; /* Hide arrows on mobile, use swipe/dots */
+  }
+}</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>widget_hrs_promotions_carousel</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {  }]]></link>
+        <name>Widget Hrs Promotions Carousel</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function() {
+  /* Define Promotions Data */
+  data.promotions = [
+    {
+      image: "x_1844390_d_mei_0.promo_1.png",
+      altText: "Luxury spa treatment room with candles and warm lighting",
+      title: "Rejuvenate Your Senses",
+      desc: "Experience tranquility with our world-class spa treatments. Book a massage today and get 20% off.",
+      link: "?id=hrs_activities&category=spa",
+      ctaLabel: "Book Spa"
+    },
+    {
+      image: "x_1844390_d_mei_0.promo_2.png",
+      altText: "Gourmet restaurant dining with elegant plating",
+      title: "Taste the Extraordinary",
+      desc: "Indulge in fine dining at our award-winning restaurant. Perfect for romantic evenings and celebrations.",
+      link: "?id=hrs_dining",
+      ctaLabel: "Reserve Table"
+    },
+    {
+      image: "x_1844390_d_mei_0.promo_3.png",
+      altText: "Modern fitness center with natural light",
+      title: "Elevate Your Fitness",
+      desc: "Stay active in our state-of-the-art gym with panoramic views. Open 24/7 for all guests.",
+      link: "?id=hrs_activities&category=fitness",
+      ctaLabel: "Explore Gym"
+    }
+  ];
+})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-20 18:34:10</sys_created_on>
+        <sys_id>08ba0677833d76105d6894b6feaad31f</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_name>Widget Hrs Promotions Carousel</sys_name>
+        <sys_package display_value="Velara" source="x_1844390_d_mei_0">2945d42fc311b2104f493eec0501317a</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Velara">2945d42fc311b2104f493eec0501317a</sys_scope>
+        <sys_update_name>sp_widget_08ba0677833d76105d6894b6feaad31f</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-20 18:41:34</sys_updated_on>
+        <template><![CDATA[<section class="hrs-carousel-container" aria-label="Featured Promotions">
+  
+  <div class="carousel-window">
+    
+    <div class="carousel-slide" 
+         ng-repeat="promo in c.data.promotions" 
+         ng-class="{'active': c.activeIndex === $index}">
+      
+      <div class="slide-bg" 
+           ng-style="{'background-image': 'url(' + promo.image + ')'}" 
+           role="img" 
+           aria-label="{{promo.altText}}">
+      </div>
+      
+      <div class="slide-overlay"></div>
+      
+      <div class="slide-content">
+        <h2 class="slide-title">{{promo.title}}</h2>
+        <p class="slide-desc">{{promo.desc}}</p>
+        <a href="{{promo.link}}" class="button button-primary slide-cta">
+          {{promo.ctaLabel}} <i class="fa fa-arrow-right"></i>
+        </a>
+      </div>
+      
+    </div>
+    
+    <button class="carousel-control prev" ng-click="c.prevSlide()" aria-label="Previous Slide">
+      <i class="fa fa-chevron-left"></i>
+    </button>
+    <button class="carousel-control next" ng-click="c.nextSlide()" aria-label="Next Slide">
+      <i class="fa fa-chevron-right"></i>
+    </button>
+    
+    <div class="carousel-indicators">
+      <span ng-repeat="promo in c.data.promotions" 
+            class="indicator-dot" 
+            ng-class="{'active': c.activeIndex === $index}"
+            ng-click="c.goToSlide($index)"
+            role="button"
+            aria-label="Go to slide {{$index + 1}}">
+      </span>
+    </div>
+    
+  </div>
+
+</section>]]></template>
+    </sp_widget>
+    <sys_es_latest_script action="INSERT_OR_UPDATE">
+        <id>08ba0677833d76105d6894b6feaad31f</id>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-20 18:34:10</sys_created_on>
+        <sys_id>0cba0677833d76105d6894b6feaad323</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-20 18:34:10</sys_updated_on>
+        <table>sp_widget</table>
+        <use_es_latest>true</use_es_latest>
+    </sys_es_latest_script>
+</record_update>

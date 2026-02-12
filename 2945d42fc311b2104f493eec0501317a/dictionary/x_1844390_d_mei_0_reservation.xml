@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?><database>
     <element db_object_id="340d946fc351b2104f493eec0501319a" label="Reservation" max_length="40" name="x_1844390_d_mei_0_reservation" type="collection">
+        <element label="Tax" max_length="38" name="tax" type="currency"/>
         <element label="Total Payment" max_length="40" name="total_payment" type="currency"/>
         <element label="Activity" max_length="32" name="activity" reference="x_1844390_d_mei_0_sports_activity" type="reference"/>
         <element default="javascript:gs.getUserID();" dynamic_default_value="90d1921e5f510100a9ad2572f2b477fe" label="Guest" max_length="32" name="guest" reference="sys_user" type="reference" use_dynamic_default="true"/>
@@ -7,11 +8,13 @@
         <element label="Discount" max_length="38" name="discount" type="decimal"/>
         <element attributes="edge_encryption_enabled=true,ignore_filter_on_new=true" default="javascript:getNextObjNumberPadded();" display="true" dynamic_default_value="fdcb83a85f220100a9ad2572f2b4773c" label="Reservation Number" max_length="40" name="reservation_number" type="string" use_dynamic_default="true"/>
         <element label="Adults" max_length="40" name="adults" type="integer"/>
+        <element label="Total Tax" max_length="40" name="total_tax" type="currency"/>
         <element choice="1" label="Status" max_length="40" name="status" type="choice">
             <choice>
-                <element inactive_on_update="false" label="Completed" sequence="3" value="completed"/>
+                <element inactive_on_update="false" label="Completed" sequence="4" value="completed"/>
                 <element inactive_on_update="false" label="Cancelled" sequence="2" value="cancelled"/>
-                <element inactive_on_update="false" label="Confirmed" sequence="1" value="confirmed"/>
+                <element inactive_on_update="false" label="Pending" sequence="1" value="pending"/>
+                <element inactive_on_update="false" label="Confirmed" sequence="3" value="confirmed"/>
                 <element inactive_on_update="false" label="Draft" sequence="0" value="draft"/>
             </choice>
         </element>

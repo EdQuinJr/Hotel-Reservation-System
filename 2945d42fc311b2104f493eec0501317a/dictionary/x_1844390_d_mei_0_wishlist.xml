@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element db_object_id="8004eba483463e105d6894b6feaad399" label="Wishlist" max_length="40" name="x_1844390_d_mei_0_wishlist" type="collection">
+        <element label="Room" max_length="32" name="room" reference="x_1844390_d_mei_0_room" type="reference"/>
+        <element attributes="edge_encryption_enabled=true" default="javascript:global.getNextObjNumberPadded();" label="Number" max_length="40" name="number" type="string"/>
+        <element label="Guest" max_length="32" name="guest" reference="sys_user" type="reference"/>
+        <index name="index">
+            <element name="guest"/>
+        </index>
+        <index name="index2">
+            <element name="room"/>
+        </index>
+    </element>
+</database>

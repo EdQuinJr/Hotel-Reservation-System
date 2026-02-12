@@ -1,58 +1,72 @@
 <?xml version="1.0" encoding="UTF-8"?><record_update>
     <sys_ui_section caption="Billing &amp; Payment" section_id="b30a33abc31df2104f493eec05013197" sys_domain="global" table="x_1844390_d_mei_0_reservation" version="3" view="">
         <sys_ui_element action="INSERT_OR_UPDATE">
-            <element>total_payment</element>
+            <element>tax</element>
             <position>0</position>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2025-12-19 09:46:17</sys_created_on>
-            <sys_id>a948cfdf8335b2105d6894b6feaad36a</sys_id>
+            <sys_created_on>2025-12-30 05:06:13</sys_created_on>
+            <sys_id>5aa1b23a834276105d6894b6feaad336</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_ui_formatter/>
             <sys_ui_section caption="Billing &amp; Payment" display_value="Billing &amp; Payment" name="x_1844390_d_mei_0_reservation" sys_domain="global" view="Default view">b30a33abc31df2104f493eec05013197</sys_ui_section>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2025-12-19 09:46:17</sys_updated_on>
+            <sys_updated_on>2025-12-30 05:06:13</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>total_payment</element>
+            <position>1</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2025-12-30 05:06:13</sys_created_on>
+            <sys_id>d6a1b23a834276105d6894b6feaad337</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Billing &amp; Payment" display_value="Billing &amp; Payment" name="x_1844390_d_mei_0_reservation" sys_domain="global" view="Default view">b30a33abc31df2104f493eec05013197</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2025-12-30 05:06:13</sys_updated_on>
             <sys_user/>
             <type/>
         </sys_ui_element>
         <sys_ui_element action="INSERT_OR_UPDATE">
             <element>.split</element>
-            <position>1</position>
+            <position>2</position>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2025-12-19 09:46:17</sys_created_on>
-            <sys_id>2948cfdf8335b2105d6894b6feaad36b</sys_id>
+            <sys_created_on>2025-12-30 05:06:13</sys_created_on>
+            <sys_id>56a1b23a834276105d6894b6feaad338</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_ui_formatter/>
             <sys_ui_section caption="Billing &amp; Payment" display_value="Billing &amp; Payment" name="x_1844390_d_mei_0_reservation" sys_domain="global" view="Default view">b30a33abc31df2104f493eec05013197</sys_ui_section>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2025-12-19 09:46:17</sys_updated_on>
+            <sys_updated_on>2025-12-30 05:06:13</sys_updated_on>
             <sys_user/>
             <type>.split</type>
         </sys_ui_element>
         <sys_ui_element action="INSERT_OR_UPDATE">
             <element>discount</element>
-            <position>2</position>
+            <position>3</position>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2025-12-19 09:46:17</sys_created_on>
-            <sys_id>a548cfdf8335b2105d6894b6feaad36c</sys_id>
+            <sys_created_on>2025-12-30 05:06:13</sys_created_on>
+            <sys_id>d2a1b23a834276105d6894b6feaad339</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_ui_formatter/>
             <sys_ui_section caption="Billing &amp; Payment" display_value="Billing &amp; Payment" name="x_1844390_d_mei_0_reservation" sys_domain="global" view="Default view">b30a33abc31df2104f493eec05013197</sys_ui_section>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2025-12-19 09:46:17</sys_updated_on>
+            <sys_updated_on>2025-12-30 05:06:13</sys_updated_on>
             <sys_user/>
             <type/>
         </sys_ui_element>
         <sys_ui_element action="INSERT_OR_UPDATE">
             <element>days</element>
-            <position>3</position>
+            <position>4</position>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2025-12-19 09:46:17</sys_created_on>
-            <sys_id>2548cfdf8335b2105d6894b6feaad36d</sys_id>
+            <sys_created_on>2025-12-30 05:06:13</sys_created_on>
+            <sys_id>52a1b23a834276105d6894b6feaad33a</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_ui_formatter/>
             <sys_ui_section caption="Billing &amp; Payment" display_value="Billing &amp; Payment" name="x_1844390_d_mei_0_reservation" sys_domain="global" view="Default view">b30a33abc31df2104f493eec05013197</sys_ui_section>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2025-12-19 09:46:17</sys_updated_on>
+            <sys_updated_on>2025-12-30 05:06:13</sys_updated_on>
             <sys_user/>
             <type/>
         </sys_ui_element>

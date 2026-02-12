@@ -27,59 +27,82 @@
         <rest_service_text/>
         <rest_variables/>
         <role_conditions/>
-        <script><![CDATA[(function executeRule(current, previous /*null on insert*/) {
-  // need days to be computed
-  if (!current.days || !current.room) {
-    // If days is not set yet, we can calculate trivially or abort (depends on flow)
-    // we assume BR_Calc_Number_Of_Days ran before and set current.days
-  }
+        <script><![CDATA[(function executeRule(current, previous) {
 
-  var roomRate = 0;
-  var activityRate = 0;
-  var subtotal = 0;
-
-  // Get room rate
-  var roomGR = new GlideRecord('x_1844390_d_mei_0_room');
-  if (roomGR.get(current.room)) {
-    roomRate = parseFloat(roomGR.room_rate) || 0;
-  }
-
-  // Get activity rate if activity present
-  if (current.activity) {
-    var actGR = new GlideRecord('x_1844390_d_mei_0_sports_activity');
-    if (actGR.get(current.activity)) {
-      activityRate = parseFloat(actGR.activity_rate) || 0;
+    // 1. HARD STOP: Must have Room OR Activity
+    if (!current.room && !current.activity) {
+        return; // Do nothing if both missing
     }
-  }
 
-  // Calculate subtotal
-  subtotal = (roomRate * parseInt(current.days, 10)) + activityRate;
+    // 2. AUTO-CALCULATE DAYS (If missing)
+    // Activities often don't set 'days', so we calculate it from dates to be safe
+    var days = parseInt(current.days) || 0;
+    if (days <= 0 && current.check_in_date && current.check_out_date) {
+        var gdt1 = new GlideDateTime(current.check_in_date + ' 00:00:00');
+        var gdt2 = new GlideDateTime(current.check_out_date + ' 00:00:00');
+        var diff = GlideDateTime.subtract(gdt1, gdt2);
+        days = diff.getDayPart();
+        if (days < 1) days = 1; // Minimum 1 day
+        current.days = days; 
+    }
 
-  // Apply discount if you have one (assuming field 'u_discount' percent value, optional)
-  if (current.discount) {
-    var discountPercent = parseFloat(current.discount) || 0; // e.g., 10 for 10%
-    var discountAmount = subtotal * (discountPercent / 100.0);
-    subtotal = subtotal - discountAmount;
-  }
+    // 3. INITIALIZE VARIABLES
+    var subtotal = 0;
+    var TAX_RATE = 0.10; 
 
-  current.total_payment = subtotal;
-})(current, previous);
-]]></script>
+    // 4. CALCULATE SUBTOTAL (Polymorphic Logic)
+    
+    // --- SCENARIO A: ROOM BOOKING ---
+    if (current.room) {
+        var roomGR = new GlideRecord('x_1844390_d_mei_0_room');
+        if (roomGR.get(current.room)) {
+            var rRate = parseFloat(roomGR.getValue('room_rate')) || 0;
+            subtotal = rRate * days;
+        }
+    } 
+    // --- SCENARIO B: ACTIVITY BOOKING ---
+    else if (current.activity) {
+        var actGR = new GlideRecord('x_1844390_d_mei_0_sports_activity');
+        if (actGR.get(current.activity)) {
+            var rawRate = actGR.getValue('activity_rate');
+            var aRate = 0;
+            // Handle "USD;120.00" string format
+            if (rawRate) {
+                aRate = (rawRate.indexOf(';') > -1) ? parseFloat(rawRate.split(';')[1]) : parseFloat(rawRate);
+            }
+            subtotal = aRate; // Activities are flat rate (per session), not per day
+        }
+    }
+
+    // 5. DISCOUNT LOGIC (Shared)
+    if (current.discount) {
+        var discountPercent = parseFloat(current.discount) || 0;
+        if (discountPercent > 0 && discountPercent <= 100) {
+            subtotal -= (subtotal * (discountPercent / 100));
+        }
+    }
+
+    // 6. FINALIZE
+    var taxAmount = subtotal * TAX_RATE;
+    current.tax = taxAmount;
+    current.total_payment = subtotal + taxAmount;
+
+})(current, previous);]]></script>
         <sys_class_name>sys_script</sys_class_name>
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2025-11-25 12:18:29</sys_created_on>
         <sys_domain>global</sys_domain>
         <sys_domain_path>/</sys_domain_path>
         <sys_id>6fc34cfbc35df2104f493eec050131b9</sys_id>
-        <sys_mod_count>1</sys_mod_count>
+        <sys_mod_count>3</sys_mod_count>
         <sys_name>Calculate Total Payment</sys_name>
         <sys_overrides/>
-        <sys_package display_value="D'Mei Residence Inn" source="x_1844390_d_mei_0">2945d42fc311b2104f493eec0501317a</sys_package>
+        <sys_package display_value="Velara" source="x_1844390_d_mei_0">2945d42fc311b2104f493eec0501317a</sys_package>
         <sys_policy/>
-        <sys_scope display_value="D'Mei Residence Inn">2945d42fc311b2104f493eec0501317a</sys_scope>
+        <sys_scope display_value="Velara">2945d42fc311b2104f493eec0501317a</sys_scope>
         <sys_update_name>sys_script_6fc34cfbc35df2104f493eec050131b9</sys_update_name>
         <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2025-11-25 12:22:34</sys_updated_on>
+        <sys_updated_on>2026-01-26 08:39:44</sys_updated_on>
         <template/>
         <when>before</when>
     </sys_script>

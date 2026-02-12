@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller=function() {  /* widget controller */  var c = this;};]]></client_script>
+        <controller_as>c</controller_as>
+        <css>/* Container Layout */
+.hrs-quick-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* Requirement: 2 columns */
+  gap: var(--space-8); /* 16px gap */
+  margin-bottom: var(--space-16);
+}
+
+/* Card Base Styles */
+.action-card {
+  position: relative;
+  height: 320px; /* Fixed height for consistent alignment */
+  border-radius: 12px;
+  overflow: hidden; /* Clips the zoomed image on hover */
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-level-2);
+  transition: box-shadow 0.3s ease;
+  border: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end; /* Pushes content to bottom */
+}
+
+/* Hover Effect: Deepen Shadow */
+.action-card:hover {
+  box-shadow: var(--shadow-level-3);
+}
+
+/* BACKGROUND IMAGE LAYER */
+.card-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  transition: transform 0.5s ease; /* Smooth zoom effect */
+  z-index: 1;
+}
+
+/* Hover Effect: Subtle Zoom on Image */
+.action-card:hover .card-bg {
+  transform: scale(1.05);
+}
+
+/* OVERLAY LAYER */
+.card-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  /* Gradient: Transparent top -&gt; Dark bottom to make text readable */
+  background: linear-gradient(
+    to bottom,
+    rgba(30, 41, 59, 0.1) 0%,
+    rgba(30, 41, 59, 0.8) 60%,
+    rgba(15, 23, 42, 0.95) 100%
+  );
+  z-index: 2;
+}
+
+/* CONTENT LAYER */
+.action-content {
+  position: relative;
+  z-index: 3;
+  padding: var(--space-12); /* 24px padding */
+  color: #FFFFFF; /* Force white text for contrast */
+}
+
+/* Icon Wrapper */
+.action-icon-wrapper {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.2); /* Glassy background */
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--space-6);
+  color: #FFFFFF;
+  font-size: var(--icon-md);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* Typography */
+.action-title {
+  font-family: var(--font-primary);
+  font-size: var(--size-h3);
+  font-weight: var(--font-weight-bold);
+  color: #FFFFFF; /* Override global text color */
+  margin-bottom: var(--space-2);
+}
+
+.action-desc {
+  font-family: var(--font-primary);
+  font-size: var(--size-body);
+  color: rgba(255, 255, 255, 0.9); /* Slight transparency */
+  margin-bottom: var(--space-8);
+  line-height: 1.5;
+}
+
+/* Footer / Button Area */
+.action-footer {
+  margin-top: auto;
+}
+
+/* Button Override for this Context */
+.action-btn {
+  width: 100%;
+  justify-content: center; /* Center text in button */
+}
+
+/* Hover fix for button inside card (ensure text stays white) */
+.action-btn:hover {
+  color: #FFFFFF !important;
+  text-decoration: none !important;
+  background-color: var(--color-primary-dark);
+}
+
+/* Responsive: Stack on mobile */
+@media (max-width: 768px) {
+  .hrs-quick-actions {
+    grid-template-columns: 1fr;
+  }
+}</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>true</has_preview>
+        <id>widget_hrs_quick_actions</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {  }]]></link>
+        <name>Widget HRS Quick Actions</name>
+        <option_schema/>
+        <public>true</public>
+        <roles/>
+        <script><![CDATA[(function() {  /* populate the 'data' object */  /* e.g., data.table = $sp.getValue('table'); */})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-20 17:54:42</sys_created_on>
+        <sys_id>c6a1ceb383f976105d6894b6feaad326</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>Widget HRS Quick Actions</sys_name>
+        <sys_package display_value="Velara" source="x_1844390_d_mei_0">2945d42fc311b2104f493eec0501317a</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Velara">2945d42fc311b2104f493eec0501317a</sys_scope>
+        <sys_update_name>sp_widget_c6a1ceb383f976105d6894b6feaad326</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-20 17:55:46</sys_updated_on>
+        <template><![CDATA[<section class="hrs-quick-actions" aria-label="Quick Actions">
+  
+  <div class="action-card">
+    <div class="card-bg" style="background-image: url('x_1844390_d_mei_0.quick_action_1.png');" role="img" aria-label="Luxury hotel room interior with king bed"></div>
+    <div class="card-overlay"></div>
+    
+    <div class="action-content">
+      <div class="action-icon-wrapper">
+        <i class="fa fa-plus"></i>
+      </div>
+      <h3 class="action-title">New Booking</h3>
+      <p class="action-desc">Create a new reservation for your next stay.</p>
+      
+      <div class="action-footer">
+        <a href="?id=hrs_new_reservation" class="button button-primary action-btn">
+          Create Reservation <i class="fa fa-arrow-right"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="action-card">
+    <div class="card-bg" style="background-image: url('x_1844390_d_mei_0.quick_action_2.png');" role="img" aria-label="Aerial view of hotel property with pool"></div>
+    <div class="card-overlay"></div>
+    
+    <div class="action-content">
+      <div class="action-icon-wrapper">
+        <i class="fa fa-search"></i>
+      </div>
+      <h3 class="action-title">Explore Rooms</h3>
+      <p class="action-desc">Browse all available rooms, suites, and amenities.</p>
+      
+      <div class="action-footer">
+        <a href="?id=hrs_room_availability" class="button button-primary action-btn">
+          Browse Rooms <i class="fa fa-arrow-right"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+
+</section>]]></template>
+    </sp_widget>
+    <sys_es_latest_script action="INSERT_OR_UPDATE">
+        <id>c6a1ceb383f976105d6894b6feaad326</id>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-20 17:54:42</sys_created_on>
+        <sys_id>caa1ceb383f976105d6894b6feaad32a</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-20 17:54:42</sys_updated_on>
+        <table>sp_widget</table>
+        <use_es_latest>true</use_es_latest>
+    </sys_es_latest_script>
+</record_update>

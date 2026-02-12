@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_uib_screen_test_values">
+    <sys_uib_screen_test_values action="DELETE">
+        <macroponent/>
+        <macroponent_config/>
+        <screen display_value="Safety Landing Page Safety Admins">cb0ab5a683eab2105d6894b6feaad3a6</screen>
+        <sys_class_name>sys_uib_screen_test_values</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-01-23 02:56:10</sys_created_on>
+        <sys_id>8b0ab5a683eab2105d6894b6feaad3c9</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="Velara" source="x_1844390_d_mei_0">2945d42fc311b2104f493eec0501317a</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Velara">2945d42fc311b2104f493eec0501317a</sys_scope>
+        <sys_update_name>sys_uib_screen_test_values_8b0ab5a683eab2105d6894b6feaad3c9</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-01-23 02:56:10</sys_updated_on>
+    </sys_uib_screen_test_values>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="Velara">2945d42fc311b2104f493eec0501317a</application>
+        <file_path/>
+        <instance_id>70a900d01b96fdd439a54089bd4bcb0f</instance_id>
+        <instance_name>dev198543</instance_name>
+        <name>sys_uib_screen_test_values_8b0ab5a683eab2105d6894b6feaad3c9</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_uib_screen_test_values"><sys_uib_screen_test_values action="INSERT_OR_UPDATE"><macroponent/><macroponent_config/><screen display_value="Safety Landing Page Safety Admins">cb0ab5a683eab2105d6894b6feaad3a6</screen><sys_class_name>sys_uib_screen_test_values</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-01-23 02:56:10</sys_created_on><sys_id>8b0ab5a683eab2105d6894b6feaad3c9</sys_id><sys_mod_count>0</sys_mod_count><sys_name/><sys_package display_value="Velara" source="x_1844390_d_mei_0">2945d42fc311b2104f493eec0501317a</sys_package><sys_policy/><sys_scope display_value="Velara">2945d42fc311b2104f493eec0501317a</sys_scope><sys_update_name>sys_uib_screen_test_values_8b0ab5a683eab2105d6894b6feaad3c9</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-01-23 02:56:10</sys_updated_on></sys_uib_screen_test_values></record_update>]]></payload>
+        <payload_hash>-730052955</payload_hash>
+        <record_name/>
+        <reverted_from/>
+        <source>7edd971d83657a105d6894b6feaad36e</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-01-23 02:56:10</sys_created_on>
+        <sys_id>830ab5a683eab2105d6894b6feaad3cd</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>19be8c7db6d0000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-01-23 02:56:10</sys_updated_on>
+        <type>UIB Test Values</type>
+        <update_guid>030ab5a6d2eab210b26a9d1eb9be6ecc</update_guid>
+        <update_guid_history>030ab5a6d2eab210b26a9d1eb9be6ecc:-730052955</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-01-23 02:56:53</sys_created_on>
+        <sys_db_object display_value="" name="sys_uib_screen_test_values">sys_uib_screen_test_values</sys_db_object>
+        <sys_id>15771d25d3444588b90b667bd1022c11</sys_id>
+        <sys_metadata>8b0ab5a683eab2105d6894b6feaad3c9</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="Velara" source="x_1844390_d_mei_0">2945d42fc311b2104f493eec0501317a</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="Velara">2945d42fc311b2104f493eec0501317a</sys_scope>
+        <sys_scope_delete display_value="">48be9a5439be4eecab6af9449829bba1</sys_scope_delete>
+        <sys_update_name>sys_uib_screen_test_values_8b0ab5a683eab2105d6894b6feaad3c9</sys_update_name>
+        <sys_update_version display_value="sys_uib_screen_test_values_8b0ab5a683eab2105d6894b6feaad3c9">830ab5a683eab2105d6894b6feaad3cd</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-01-23 02:56:53</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

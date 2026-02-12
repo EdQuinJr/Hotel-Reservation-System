@@ -1,0 +1,512 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function($location, $scope) {
+  /* widget controller */
+  var c = this;
+  
+  // Initialize Filter State
+  c.filters = {
+    minPrice: parseInt($location.search().min_price) || 50,
+    maxPrice: parseInt($location.search().max_price) || 250,
+    availability: $location.search().availability || '',
+  };
+  
+  // --- SLIDER LOGIC ---
+  
+  // Ensure Min doesn't exceed Max
+  c.validateMin = function() {
+    if (c.filters.minPrice > c.filters.maxPrice - 10) {
+      c.filters.minPrice = c.filters.maxPrice - 10;
+    }
+  };
+  
+  // Ensure Max doesn't go below Min
+  c.validateMax = function() {
+    if (c.filters.maxPrice < c.filters.minPrice + 10) {
+      c.filters.maxPrice = c.filters.minPrice + 10;
+    }
+  };
+  
+  // Calculate style for the colored track between thumbs
+  c.getRangeStyle = function() {
+    // Assuming min 0 max 600
+    var minPercent = (c.filters.minPrice / 600) * 100;
+    var maxPercent = (c.filters.maxPrice / 600) * 100;
+    
+    return {
+      'left': minPercent + '%',
+      'width': (maxPercent - minPercent) + '%'
+    };
+  };
+  
+  // --- ACTION LOGIC ---
+  
+  c.applyFilters = function() {
+    // 1. Collect Selected Room Types
+    var selectedTypes = c.data.roomTypes
+      .filter(function(t) { return t.selected; })
+      .map(function(t) { return t.value; });
+      
+    // 2. Update URL Parameters
+    // The Room Grid widget will watch these and update automatically
+    $location.search('min_price', c.filters.minPrice);
+    $location.search('max_price', c.filters.maxPrice);
+    $location.search('availability', c.filters.availability);
+    
+    if (selectedTypes.length > 0) {
+      $location.search('types', selectedTypes.join(','));
+    } else {
+      $location.search('types', null); // Clear if none
+    }
+  };
+  
+  c.resetFilters = function() {
+    // Reset local state
+    c.filters.minPrice = 0;
+    c.filters.maxPrice = 600;
+    c.filters.availability = '';
+    
+    c.data.roomTypes.forEach(function(t) {
+      t.selected = false;
+    });
+    
+    // Clear URL
+    $location.search('min_price', null);
+    $location.search('max_price', null);
+    $location.search('availability', null);
+    $location.search('types', null);
+  };
+};]]></client_script>
+        <controller_as>c</controller_as>
+        <css>/* Sidebar Container */
+.hrs-filters-sidebar {
+  width: 300px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: var(--space-24);
+  box-shadow: var(--shadow-level-2);
+  /* Sticky behavior for desktop */
+  position: sticky;
+  top: 100px; /* Below the search header */
+  height: fit-content;
+}
+
+.filters-header h3 {
+  margin-top: 0;
+  margin-bottom: var(--space-16);
+  font-size: var(--size-h3);
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: var(--space-8);
+}
+
+.filter-group {
+  margin-bottom: var(--space-24);
+}
+
+.filter-label {
+  display: block;
+  font-size: var(--size-body);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+  margin-bottom: var(--space-8);
+}
+
+/* --- DUAL RANGE SLIDER --- */
+.price-display {
+  font-size: var(--size-small);
+  color: var(--color-primary-dark);
+  font-weight: var(--font-weight-bold);
+  margin-bottom: var(--space-8);
+}
+
+.range-slider-container {
+  position: relative;
+  width: 100%;
+  height: 24px; /* Increased slightly to contain the thumbs without cutting off shadows */
+}
+
+/* Gray Background Track */
+.slider-track {
+  position: absolute;
+  width: 100%;
+  height: 6px;
+  background-color: var(--color-border);
+  border-radius: 3px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1;
+}
+
+/* Teal Active Range Bar */
+.slider-range {
+  position: absolute;
+  height: 6px;
+  background-color: var(--color-primary);
+  border-radius: 3px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+}
+
+/* --- THE INVISIBLE INPUTS --- */
+.thumb {
+  position: absolute;
+  width: 100%;
+  height: 0; /* Key: Remove height so they don't block clicks on other elements */
+  top: 50%;  /* Center vertically */
+  left: 0;
+  margin: 0;
+  
+  /* Strip native styling */
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent; /* Fixes the "Two Lines" issue */
+  border: none;
+  outline: none; /* Fixes the "Disappearing Line/Focus Ring" issue */
+  
+  /* Interaction Logic */
+  pointer-events: none; /* Allows click-through to the track below */
+  z-index: 3;
+}
+
+/* --- THE THUMB HANDLES (Chrome/Safari/Edge) --- */
+.thumb::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  pointer-events: all; /* Re-enable clicking ONLY on the thumb */
+  
+  /* Sizing */
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  
+  /* Styling */
+  background-color: #FFFFFF;
+  border: 2px solid var(--color-primary);
+  box-shadow: var(--shadow-level-1);
+  cursor: pointer;
+  
+  /* Alignment Fix: Chrome needs negative margin to center on the 0px height input */
+  /* Logic: -(ThumbHeight / 2) */
+  margin-top: -10px; 
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+/* Hover Effect for Better UX */
+.thumb::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+  box-shadow: var(--shadow-level-2);
+}
+
+/* --- THE THUMB HANDLES (Firefox) --- */
+.thumb::-moz-range-thumb {
+  pointer-events: all;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: #FFFFFF;
+  border: 2px solid var(--color-primary);
+  box-shadow: var(--shadow-level-1);
+  cursor: pointer;
+  
+  /* Firefox centers automatically, no margin needed usually, but remove border */
+  border: 2px solid var(--color-primary);
+  transform: translateZ(0); /* Hardware accel fix */
+}
+
+.thumb::-moz-range-thumb:hover {
+  transform: scale(1.1);
+  box-shadow: var(--shadow-level-2);
+}
+
+/* Firefox Track Reset */
+.thumb::-moz-range-track {
+    background: transparent;
+    border: none;
+}
+
+/* --- CUSTOM CHECKBOXES --- */
+.checkbox-list, .radio-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.custom-checkbox {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  font-size: var(--size-body);
+  user-select: none;
+}
+
+.custom-checkbox input {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+  height: 0;
+  width: 0;
+}
+
+.checkmark {
+  height: 18px;
+  width: 18px;
+  background-color: var(--color-surface);
+  border: 2px solid var(--color-border);
+  border-radius: 4px;
+  margin-right: var(--space-8);
+  position: relative;
+  transition: all 0.2s ease;
+}
+
+.custom-checkbox:hover .checkmark {
+  border-color: var(--color-primary);
+}
+
+.custom-checkbox input:checked ~ .checkmark {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.checkmark:after {
+  content: "";
+  position: absolute;
+  display: none;
+  left: 5px;
+  top: 1px;
+  width: 5px;
+  height: 10px;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.custom-checkbox input:checked ~ .checkmark:after {
+  display: block;
+}
+
+.count {
+  color: var(--color-text-light);
+  font-size: var(--size-small);
+  margin-left: 4px;
+}
+
+/* --- CUSTOM RADIOS --- */
+.custom-radio {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  font-size: var(--size-body);
+}
+
+.custom-radio input {
+  position: absolute;
+  opacity: 0;
+}
+
+.radio-mark {
+  height: 18px;
+  width: 18px;
+  background-color: var(--color-surface);
+  border: 2px solid var(--color-border);
+  border-radius: 50%;
+  margin-right: var(--space-8);
+  position: relative;
+}
+
+.custom-radio input:checked ~ .radio-mark {
+  border-color: var(--color-primary);
+}
+
+.radio-mark:after {
+  content: "";
+  position: absolute;
+  display: none;
+  top: 3px;
+  left: 3px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-primary);
+}
+
+.custom-radio input:checked ~ .radio-mark:after {
+  display: block;
+}
+
+/* UTILS */
+.full-width {
+  width: 100%;
+  justify-content: center;
+}
+
+.mb-4 {
+  margin-bottom: var(--space-4);
+}</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>true</has_preview>
+        <id>widget_hrs_room_filters</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {  }]]></link>
+        <name>Widget HRS Room Filters</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function() {
+  /* Data Initialization */
+  data.roomTypes = [];
+  
+  // 1. Fetch Room Counts
+  // We aggregate by 'type' to get specific counts for the checkboxes
+  var ga = new GlideAggregate('x_1844390_d_mei_0_room');
+  ga.addAggregate('COUNT', 'type');
+  ga.orderBy('type');
+  ga.query();
+  
+  while(ga.next()) {
+    var typeLabel = ga.getDisplayValue('type');
+    var typeValue = ga.getValue('type');
+    var count = ga.getAggregate('COUNT', 'type');
+    
+    // Only add if count > 0
+    if (parseInt(count) > 0) {
+      data.roomTypes.push({
+        label: typeLabel,
+        value: typeValue,
+        count: count,
+        selected: false // Default state
+      });
+    }
+  }
+  
+  // 2. Initialize Filter Defaults
+  // If we had URL params, we would read them here to set 'selected: true'
+  var typeParam = $sp.getParameter('types');
+  if (typeParam) {
+    var selectedArr = typeParam.split(',');
+    data.roomTypes.forEach(function(rt) {
+      if (selectedArr.indexOf(rt.value) > -1) {
+        rt.selected = true;
+      }
+    });
+  }
+  
+})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-22 16:35:27</sys_created_on>
+        <sys_id>24b244a8834aba105d6894b6feaad35f</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_name>Widget HRS Room Filters</sys_name>
+        <sys_package display_value="Velara" source="x_1844390_d_mei_0">2945d42fc311b2104f493eec0501317a</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Velara">2945d42fc311b2104f493eec0501317a</sys_scope>
+        <sys_update_name>sp_widget_24b244a8834aba105d6894b6feaad35f</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-22 16:58:41</sys_updated_on>
+        <template><![CDATA[<aside class="hrs-filters-sidebar" aria-label="Room Filters">
+  
+  <div class="filters-header">
+    <h3>Filter Results</h3>
+  </div>
+
+  <form class="filters-form" ng-submit="c.applyFilters()">
+
+   <div class="filter-group">
+  <label class="filter-label">Price per Night</label>
+  <div class="price-display">
+    ${{c.filters.minPrice}} - ${{c.filters.maxPrice}}
+  </div>
+  
+  <div class="range-slider-container">
+    <div class="slider-track"></div>
+    <div class="slider-range" ng-style="c.getRangeStyle()"></div>
+    
+    <input type="range" 
+           min="0" max="600" step="10" 
+           ng-model="c.filters.minPrice" 
+           ng-change="c.validateMin()"
+           class="thumb thumb-left"
+           aria-label="Minimum Price">
+           
+    <input type="range" 
+           min="0" max="600" step="10" 
+           ng-model="c.filters.maxPrice" 
+           ng-change="c.validateMax()"
+           class="thumb thumb-right"
+           aria-label="Maximum Price">
+  </div>
+</div>
+
+    <div class="filter-group">
+      <label class="filter-label">Room Type</label>
+      <div class="checkbox-list">
+        <div class="checkbox-item" ng-repeat="type in c.data.roomTypes">
+          <label class="custom-checkbox">
+            <input type="checkbox" 
+                   ng-model="type.selected"
+                   ng-change="c.updateTypeSelection()">
+            <span class="checkmark"></span>
+            <span class="checkbox-text">
+              {{type.label}} <span class="count">({{type.count}})</span>
+            </span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div class="filter-group">
+      <label class="filter-label">Availability</label>
+      <div class="radio-list">
+        
+        <label class="custom-radio">
+          <input type="radio" name="availability" value="now" ng-model="c.filters.availability">
+          <span class="radio-mark"></span>
+          <span class="radio-text">Available Now</span>
+        </label>
+        
+        <label class="custom-radio">
+          <input type="radio" name="availability" value="tomorrow" ng-model="c.filters.availability">
+          <span class="radio-mark"></span>
+          <span class="radio-text">Check-in Tomorrow</span>
+        </label>
+        
+        <label class="custom-radio">
+          <input type="radio" name="availability" value="next_week" ng-model="c.filters.availability">
+          <span class="radio-mark"></span>
+          <span class="radio-text">Check-in Next Week</span>
+        </label>
+        
+      </div>
+    </div>
+
+    <div class="filter-actions">
+      <button type="submit" class="button button-primary full-width mb-4">
+        Apply Filters
+      </button>
+      <button type="button" class="button button-tertiary full-width" ng-click="c.resetFilters()">
+        Reset Filters
+      </button>
+    </div>
+
+  </form>
+</aside>]]></template>
+    </sp_widget>
+    <sys_es_latest_script action="INSERT_OR_UPDATE">
+        <id>24b244a8834aba105d6894b6feaad35f</id>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-22 16:35:27</sys_created_on>
+        <sys_id>6cb244a8834aba105d6894b6feaad364</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-22 16:35:27</sys_updated_on>
+        <table>sp_widget</table>
+        <use_es_latest>true</use_es_latest>
+    </sys_es_latest_script>
+</record_update>

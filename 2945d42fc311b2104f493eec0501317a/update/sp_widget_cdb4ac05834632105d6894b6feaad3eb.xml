@@ -1,0 +1,244 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function() {
+  /* widget controller */
+  var c = this;
+  // Logic handled in Server Script for robustness
+};]]></client_script>
+        <controller_as>c</controller_as>
+        <css>/* Container styling */
+.hrs-progress-container {
+  width: 100%;
+  padding: var(--space-12) 0;
+  margin-bottom: var(--space-16);
+  background: transparent; /* Seamless integration */
+}
+
+.progress-wrapper {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  position: relative;
+  max-width: 800px;
+  margin: 0 auto; /* Center the whole bar */
+}
+
+/* --- STEP ITEM --- */
+.step-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1; /* Distribute space evenly */
+  z-index: 2; /* Sit above lines */
+}
+
+/* Connector Line Logic */
+.step-connector {
+  position: absolute;
+  top: 14px; /* Vertically center with circle (30px/2 approx) */
+  left: 50%;
+  width: 100%; /* Span to the next item */
+  height: 2px;
+  background-color: var(--color-border);
+  z-index: -1; /* Behind circles */
+}
+
+.step-connector.filled {
+  background-color: var(--color-primary);
+  transition: background-color 0.3s ease;
+}
+
+/* Last item shouldn't act like a connector parent visually */
+.step-item:last-child {
+  flex: 0 0 auto; /* Don't grow, just fit content */
+}
+
+/* --- CIRCLE INDICATOR --- */
+.step-indicator {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: var(--color-background);
+  border: 2px solid var(--color-border);
+  color: var(--color-text-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: var(--font-weight-bold);
+  font-size: var(--size-small);
+  margin-bottom: var(--space-8);
+  transition: all 0.3s ease;
+  z-index: 2;
+}
+
+/* State: Completed */
+.step-item.completed .step-indicator {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: white;
+}
+
+/* State: Active */
+.step-item.active .step-indicator {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: white;
+  box-shadow: 0 0 0 4px var(--color-primary-light); /* Glow effect */
+  transform: scale(1.1); /* Slight pop */
+}
+
+/* --- LABELS --- */
+.step-label {
+  font-family: var(--font-primary);
+  font-size: var(--size-small);
+  color: var(--color-text-light);
+  font-weight: var(--font-weight-medium);
+  text-align: center;
+  transition: color 0.3s ease;
+}
+
+.step-item.completed .step-label {
+  color: var(--color-primary);
+  font-weight: var(--font-weight-bold);
+}
+
+.step-item.active .step-label {
+  color: var(--color-text-primary);
+  font-weight: var(--font-weight-bold);
+}
+
+/* --- RESPONSIVE MOBILE --- */
+@media (max-width: 768px) {
+  /* Hide text for non-active steps to save space */
+  .step-label {
+    display: none;
+  }
+  
+  /* Show text only for active step */
+  .step-item.active .step-label {
+    display: block;
+    white-space: nowrap;
+    position: absolute;
+    top: 40px; /* Push below circle */
+  }
+  
+  .step-indicator {
+    width: 24px;
+    height: 24px;
+    font-size: 10px;
+  }
+  
+  .step-connector {
+    top: 11px; /* Adjust for smaller circle */
+  }
+}</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>true</has_preview>
+        <id>widget_hrs_booking_progress</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {  }]]></link>
+        <name>Widget HRS Booking Progress</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function() {
+  // Define Steps
+  var steps = [
+    { id: 'dates', label: 'Dates & Guests' },
+    { id: 'room',  label: 'Select Room' },
+    { id: 'guest', label: 'Guest Information' },
+    { id: 'review', label: 'Review & Payment' }
+  ];
+
+  // 1. GET URL PARAMS
+  var stepParam = $sp.getParameter('step') || 'dates';
+  var hasDates = $sp.getParameter('check_in') && $sp.getParameter('check_out');
+  var hasRoom = $sp.getParameter('room_id');
+  var hasGuest = $sp.getParameter('guest_id');
+
+  // 2. LOGIC: VALIDATE ACTIVE STEP
+  // If user is on 'review' but missing a room, force them back visually (or let the widget redirect)
+  // For visual consistency, we trust the param but we ensure completed states are logical.
+  
+  var currentStepIndex = 0;
+  for(var i=0; i<steps.length; i++) {
+    if(steps[i].id === stepParam) currentStepIndex = i;
+  }
+
+  // 3. BUILD STATE
+  data.steps = steps.map(function(step, index) {
+    var s = {};
+    s.label = step.label;
+    
+    // Active State
+    if (index === currentStepIndex) {
+      s.state = 'active';
+    } 
+    // Completed State (Must be numerically previous AND have data)
+    else if (index < currentStepIndex) {
+      s.state = 'completed';
+      // Optional: Add logic here if you want to un-complete steps if data is missing
+      // e.g. if(index == 0 && !hasDates) s.state = 'pending'; 
+    } 
+    // Pending State
+    else {
+      s.state = 'pending';
+    }
+    return s;
+  });
+})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-24 08:21:00</sys_created_on>
+        <sys_id>cdb4ac05834632105d6894b6feaad3eb</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_name>Widget HRS Booking Progress</sys_name>
+        <sys_package display_value="Velara" source="x_1844390_d_mei_0">2945d42fc311b2104f493eec0501317a</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Velara">2945d42fc311b2104f493eec0501317a</sys_scope>
+        <sys_update_name>sp_widget_cdb4ac05834632105d6894b6feaad3eb</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-29 02:08:59</sys_updated_on>
+        <template><![CDATA[<div class="hrs-progress-container">
+  <div class="progress-wrapper">
+    
+    <div class="step-item" 
+         ng-repeat="step in c.data.steps" 
+         ng-class="step.state">
+      
+      <div class="step-indicator">
+        <i class="fa fa-check" ng-if="step.state == 'completed'"></i>
+        <span ng-if="step.state != 'completed'">{{$index + 1}}</span>
+      </div>
+      
+      <span class="step-label">{{step.label}}</span>
+      
+      <div class="step-connector" 
+           ng-if="!$last"
+           ng-class="{'filled': step.state == 'completed'}">
+      </div>
+      
+    </div>
+    
+  </div>
+</div>]]></template>
+    </sp_widget>
+    <sys_es_latest_script action="INSERT_OR_UPDATE">
+        <id>cdb4ac05834632105d6894b6feaad3eb</id>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-24 08:21:00</sys_created_on>
+        <sys_id>0db4ac05834632105d6894b6feaad3f0</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-24 08:21:00</sys_updated_on>
+        <table>sp_widget</table>
+        <use_es_latest>true</use_es_latest>
+    </sys_es_latest_script>
+</record_update>

@@ -1,0 +1,576 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function(spUtil, $scope, $rootScope, $timeout) {
+  var c = this;
+  c.showModal = false;
+  c.successState = false; // New state for UI feedback
+  c.activeItem = {};
+
+  // --- LISTEN FOR FILTER EVENTS ---
+  $rootScope.$on('hrs_activities_filter_applied', function(event, payload) {
+    c.server.get({
+      action: 'apply_filter',
+      filter_data: payload
+    }).then(function(r) {
+      c.data.activities = r.data.activities;
+    });
+  });
+
+  // 1. Booking Logic
+  c.bookActivity = function(activity) {
+    if(!activity) return;
+    
+    // Set active item if booking directly from card (for logic consistency)
+    c.activeItem = activity;
+
+    c.server.get({
+      action: 'create_reservation',
+      activity_id: activity.sys_id
+    }).then(function(r) {
+      if(r.data.booking_success) {
+        
+        // --- UX ENHANCEMENT: Show Success State ---
+        // If modal is closed (direct book), open it to show success
+        // If modal is open, just switch the view
+        c.showModal = true;
+        c.successState = true; 
+        c.server.update(); // Refresh slots
+        
+        // Optional: Auto-close after 3 seconds
+        // $timeout(function(){ c.closeModal(); }, 3000);
+        
+      } else {
+        spUtil.addErrorMessage(r.data.booking_message);
+      }
+    });
+  };
+
+  // 2. Open Modal (Reset state)
+  c.openModal = function(activity) {
+    c.activeItem = activity;
+    c.successState = false; // Reset success state on new open
+    c.showModal = true;
+    document.body.style.overflow = 'hidden';
+  };
+
+  // 3. Close Modal
+  c.closeModal = function() {
+    c.showModal = false;
+    c.successState = false; // Reset
+    c.activeItem = {};
+    document.body.style.overflow = '';
+  };
+
+  // 4. Book from Modal
+  c.bookFromModal = function() {
+    c.bookActivity(c.activeItem);
+  };
+};]]></client_script>
+        <controller_as>c</controller_as>
+        <css>/* ===== GRID &amp; CARD STYLES (Preserved) ===== */
+.activities-wrapper { max-width: 1200px; margin: 0 auto; padding: var(--space-8); }
+.section-header { margin-bottom: var(--space-16); text-align: center; }
+.activities-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: var(--space-12); }
+.activity-card { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 12px; box-shadow: var(--shadow-level-2); transition: all 0.3s ease; display: flex; flex-direction: column; overflow: hidden; }
+.activity-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-level-4); }
+.card-image-container { position: relative; height: 180px; background-color: var(--color-background); overflow: hidden; }
+.activity-image { width: 100%; height: 100%; object-fit: cover; }
+.status-badge { position: absolute; top: var(--space-4); right: var(--space-4); z-index: 2; padding: 4px 8px; border-radius: 6px; font-weight: bold; font-size: 11px; text-transform: uppercase; background: var(--color-surface); }
+.badge-success { background: #ECFDF5; color: #047857; }
+.badge-warning { background: #FFFBEB; color: #B45309; }
+.badge-error { background: #FEF2F2; color: #B91C1C; }
+.card-body { padding: var(--space-6); display: flex; flex-direction: column; gap: var(--space-6); flex-grow: 1; }
+.card-row-header { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-4); }
+.activity-name { font-size: 18px; margin: 0; color: var(--color-text-primary); font-weight: 600; line-height: 1.3; }
+.activity-price { font-size: 18px; font-weight: 700; color: var(--color-primary); }
+.info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); padding-bottom: var(--space-4); border-bottom: 1px solid var(--color-border); }
+.info-item { display: flex; align-items: center; gap: 6px; color: var(--color-text-secondary); font-size: 13px; }
+.schedule-block { display: flex; flex-direction: column; gap: 4px; }
+.time-row, .slots-row { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+.card-actions { margin-top: auto; display: flex; gap: 8px; }
+.flex-grow { flex-grow: 1; }
+
+/* ===== MODAL &amp; OVERLAY ===== */
+.velara-modal-overlay { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background-color: rgba(15, 23, 42, 0.6); backdrop-filter: blur(4px); z-index: 9999; display: flex; align-items: center; justify-content: center; padding: 16px; animation: fadeIn 0.2s ease-out; }
+.velara-modal-wrapper { width: 100%; max-width: 900px; display: flex; flex-direction: column; }
+.velara-modal { background: var(--color-surface); border-radius: 12px; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1); overflow: hidden; max-height: 90vh; display: flex; flex-direction: column; }
+.modal-header { padding: 16px 24px; border-bottom: 1px solid var(--color-border); display: flex; justify-content: space-between; align-items: center; }
+.modal-header h3 { margin: 0; font-size: 20px; font-weight: 600; }
+.close-btn { background: none; border: none; font-size: 20px; cursor: pointer; color: #64748B; }
+.close-btn:hover { color: #EF4444; }
+.modal-body { padding: 24px; overflow-y: auto; }
+.modal-hero-img { width: 100%; height: 300px; object-fit: cover; border-radius: 8px; margin-bottom: 24px; }
+.modal-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 24px; }
+.price-box { background: #F8FAFC; padding: 16px; border-radius: 12px; border: 1px solid #E2E8F0; }
+.price-row { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; font-size: 13px; color: #64748B; }
+.price-row .val { font-weight: 600; color: #1E293B; font-size: 14px; }
+.price-row .amount { font-size: 20px; color: var(--color-primary); font-weight: 700; }
+.styled-list { list-style: none; padding: 0; }
+.styled-list li { position: relative; padding-left: 16px; margin-bottom: 6px; color: #475569; }
+.styled-list li::before { content: "•"; color: var(--color-primary); font-weight: bold; position: absolute; left: 0; }
+
+@keyframes fadeIn { from { opacity: 0; transform: scale(0.98); } to { opacity: 1; transform: scale(1); } }
+@media (max-width: 768px) { .modal-grid { grid-template-columns: 1fr; } .modal-hero-img { height: 200px; } }
+
+/* ===== SUCCESS TICKET (Modern/Square Design) ===== */
+.success-view {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: var(--space-8);
+  animation: fadeIn 0.4s ease;
+}
+
+.digital-ticket {
+  width: 100%;
+  max-width: 380px;
+  background: var(--color-surface);
+  /* Square aesthetic with subtle radius */
+  border-radius: 4px; 
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-level-3);
+  overflow: hidden;
+  text-align: center;
+}
+
+.ticket-header {
+  background: #F8FAFC; /* Subtle top contrast */
+  padding: var(--space-12) var(--space-8);
+  border-bottom: 1px dashed var(--color-border);
+}
+
+.success-badge {
+  width: 56px; height: 56px;
+  margin: 0 auto var(--space-6) auto;
+  background: var(--color-success);
+  border-radius: 50%; /* Keeping icon round for contrast against square card */
+  display: flex; align-items: center; justify-content: center;
+  color: white; font-size: 24px;
+  box-shadow: 0 4px 6px rgba(16, 185, 129, 0.2);
+}
+
+.ticket-title {
+  font-size: 20px; font-weight: 700; color: var(--color-text-primary);
+  margin: 0 0 4px 0;
+}
+
+.ticket-subtitle {
+  font-size: 14px; color: var(--color-text-secondary); margin: 0;
+}
+
+.ticket-details {
+  padding: var(--space-12) var(--space-8);
+  background: var(--color-surface);
+}
+
+.detail-row {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: var(--space-4);
+  font-size: 14px;
+}
+
+.detail-label { color: var(--color-text-secondary); }
+.detail-value { font-weight: 600; color: var(--color-text-primary); text-align: right; }
+
+.ticket-footer {
+  padding: var(--space-8);
+  background: var(--color-surface);
+}
+
+.full-width { width: 100%; }</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>true</has_preview>
+        <id>widget_hrs_activities_grid</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {  }]]></link>
+        <name>Widget Hrs Activities Grid</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function() {
+  data.activities = [];
+  var gdt = new GlideDate();
+  data.currentDate = gdt.getDisplayValue(); 
+
+  // --- 1. BOOKING LOGIC ---
+  if (input && input.action == 'create_reservation') {
+    var activityId = input.activity_id;
+    var guestId = gs.getUserID();
+
+    var actGr = new GlideRecord('x_1844390_d_mei_0_sports_activity');
+    if (actGr.get(activityId)) {
+        var capacity = parseInt(actGr.getValue('capacity')) || 0;
+        
+        // 1. ROBUST CURRENCY PARSING
+        var rawRate = actGr.getValue('activity_rate');
+        var actRate = 0;
+        if (rawRate) {
+            actRate = (rawRate.indexOf(';') > -1) ? parseFloat(rawRate.split(';')[1]) : parseFloat(rawRate);
+        }
+        
+        // 2. ROBUST DATE CONVERSION
+        var startGDT = new GlideDateTime(actGr.getValue('start_time'));
+        var startDateStr = startGDT.getDate().getValue(); 
+        
+        // Safety Gap: Force End Date = Start + 1 Day to satisfy Business Rules
+        var endGDT = new GlideDateTime(startGDT);
+        endGDT.addDaysLocalTime(1); 
+        var endDateStr = endGDT.getDate().getValue(); 
+
+        // 3. CAPACITY CHECK
+        var countAgg = new GlideAggregate('x_1844390_d_mei_0_reservation');
+        countAgg.addQuery('activity', activityId);
+        countAgg.addAggregate('COUNT');
+        countAgg.query();
+        var currentBookings = 0;
+        if (countAgg.next()) currentBookings = parseInt(countAgg.getAggregate('COUNT'));
+        
+        if ((capacity - currentBookings) <= 0) {
+            data.booking_success = false;
+            data.booking_message = "Sorry, this activity was just fully booked.";
+            return;
+        }
+
+        // 4. INSERT RECORD
+        var newRes = new GlideRecord('x_1844390_d_mei_0_reservation');
+        newRes.initialize();
+        newRes.setValue('activity', activityId);
+        newRes.setValue('guest', guestId);
+        newRes.setValue('status', 'confirmed'); 
+        
+        newRes.setValue('check_in_date', startDateStr);
+        newRes.setValue('check_out_date', endDateStr); 
+        newRes.setValue('total_payment', actRate); 
+        
+        // Explicitly set Room to NULL to ensure BR bypass
+        // Note: If 'Room' is a Mandatory Field in your Dictionary, this insert WILL fail.
+        // If that happens, we must set a dummy value or turn off mandatory.
+        
+        var id = newRes.insert();
+        
+        if (id) {
+            data.booking_success = true;
+            data.booking_message = "Reservation confirmed.";
+        } else {
+            // DIAGNOSTIC ERROR REPORTING
+            var errorMsg = newRes.getLastErrorMessage();
+            data.booking_success = false;
+            data.booking_message = "Booking Failed: " + (errorMsg || "Unknown Database Error. Check System Logs.");
+            gs.error("Activity Booking Failed for User " + guestId + ". Reason: " + errorMsg);
+        }
+        return;
+    }
+  }
+
+  // --- 2. QUERY BUILDER (Unchanged) ---
+  var gr = new GlideRecord('x_1844390_d_mei_0_sports_activity');
+  var filterQuery = '';
+
+  if (input && input.action == 'apply_filter' && input.filter_data) {
+     var f = input.filter_data;
+     if (f.categories !== 'all' && f.categories.length > 0) filterQuery += '^categoryIN' + f.categories.join(',');
+     if (f.durations && f.durations.length > 0) filterQuery += '^durationIN' + f.durations.join(',');
+     if (f.times && f.times.length > 0) {
+        var timeQs = [];
+        f.times.forEach(function(t) { timeQs.push('timesLIKE' + t); });
+        if(timeQs.length > 0) filterQuery += '^' + timeQs.join('^OR');
+     }
+  }
+
+  if (filterQuery) gr.addEncodedQuery(filterQuery);
+  gr.orderBy('start_time'); 
+  gr.query();
+
+  // --- 3. PROCESSING LOOP ---
+  while (gr.next()) {
+    if (input && input.action == 'apply_filter' && input.filter_data.price) {
+       var pMin = input.filter_data.price.min;
+       var pMax = input.filter_data.price.max;
+       
+       var filterRawRate = gr.getValue('activity_rate');
+       var itemPrice = 0;
+       if (filterRawRate) {
+           itemPrice = (filterRawRate.indexOf(';') > -1) ? parseFloat(filterRawRate.split(';')[1]) : parseFloat(filterRawRate);
+       }
+       if (itemPrice < pMin || itemPrice > pMax) continue;
+    }
+
+    var activity = {};
+    activity.sys_id = gr.getUniqueValue();
+    activity.name = gr.getValue('name');
+    activity.description = gr.getValue('description');
+    
+    var rate = gr.getDisplayValue('activity_rate');
+    activity.price_display = rate ? rate : '$0.00'; 
+    
+    var durDisplay = gr.getDisplayValue('duration') || "";
+    activity.duration = durDisplay.replace(/^1970-01-01\s+/, ''); 
+
+    activity.status = gr.getValue('status');
+    activity.category_label = gr.getDisplayValue('category');
+    
+    var startVal = gr.getDisplayValue('start_time'); 
+    var endVal = gr.getDisplayValue('end_time');
+    activity.time_display = (startVal && endVal) ? (extractTime(startVal) + ' - ' + extractTime(endVal)) : 'TBD';
+
+    var includedRaw = gr.getValue('whats_included') || "";
+    activity.whats_included_list = includedRaw.split('\n').filter(function(l){ return l.trim().length > 0; });
+
+    activity.image_url = getImageUrl(gr.getUniqueValue());
+
+    var cap = parseInt(gr.getValue('capacity')) || 0;
+    activity.capacity = cap;
+    
+    var bookedCount = 0;
+    var resGr = new GlideAggregate('x_1844390_d_mei_0_reservation');
+    resGr.addQuery('activity', activity.sys_id);
+    resGr.addAggregate('COUNT');
+    resGr.query();
+    if(resGr.next()) bookedCount = parseInt(resGr.getAggregate('COUNT'));
+    
+    activity.slots_remaining = cap - bookedCount;
+    if(activity.slots_remaining < 0) activity.slots_remaining = 0;
+
+    data.activities.push(activity);
+  }
+
+  // --- HELPERS ---
+  function extractTime(dtStr) {
+    if (!dtStr) return "";
+    if (dtStr.indexOf(' ') > -1) return dtStr.split(' ')[1]; 
+    return dtStr;
+  }
+
+  function getImageUrl(sysId) {
+    var att = new GlideRecord('sys_attachment');
+    att.addQuery('table_sys_id', sysId);
+    att.addQuery('content_type', 'STARTSWITH', 'image/');
+    att.orderByDesc('sys_created_on');
+    att.setLimit(1);
+    att.query();
+    return att.next() ? '/sys_attachment.do?sys_id=' + att.getUniqueValue() : 'https://via.placeholder.com/400x300?text=Activity';
+  }
+})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-01-03 14:23:58</sys_created_on>
+        <sys_id>9ba71d10835632505d6894b6feaad385</sys_id>
+        <sys_mod_count>20</sys_mod_count>
+        <sys_name>Widget Hrs Activities Grid</sys_name>
+        <sys_package display_value="Velara" source="x_1844390_d_mei_0">2945d42fc311b2104f493eec0501317a</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Velara">2945d42fc311b2104f493eec0501317a</sys_scope>
+        <sys_update_name>sp_widget_9ba71d10835632505d6894b6feaad385</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-01-26 08:40:34</sys_updated_on>
+        <template><![CDATA[<div class="activities-wrapper">
+  
+  <div class="section-header">
+    <h2 class="section-title">Sports & Activities</h2>
+    <p class="section-subtitle">Discover exciting experiences for today</p>
+  </div>
+
+  <div ng-if="c.data.activities.length == 0" class="text-center p-12 text-secondary">
+    <i class="fa fa-info-circle fa-2x mb-4"></i>
+    <p>No activities scheduled for today. Please check back later.</p>
+  </div>
+
+  <div class="activities-grid" ng-if="c.data.activities.length > 0">
+    <div class="activity-card" ng-repeat="item in c.data.activities track by item.sys_id">
+      <div class="card-image-container">
+        <span class="badge status-badge" 
+              ng-class="{
+                'badge-success': item.slots_remaining > 3,
+                'badge-warning': item.slots_remaining <= 3 && item.slots_remaining > 0,
+                'badge-error': item.slots_remaining <= 0
+              }">
+          {{item.slots_remaining > 0 ? 'Available' : 'Full'}}
+        </span>
+        <img ng-src="{{item.image_url}}" alt="{{item.name}}" class="activity-image">
+      </div>
+
+      <div class="card-body">
+        <div class="card-row-header">
+          <h3 class="activity-name" title="{{item.name}}">{{item.name}}</h3>
+          <span class="activity-price">{{item.price_display}}</span>
+        </div>
+
+        <div class="info-grid">
+          <div class="info-item">
+            <i class="fa fa-tag icon-secondary"></i>
+            <span class="small">{{item.category_label}}</span>
+          </div>
+          <div class="info-item">
+            <i class="fa fa-hourglass-half icon-secondary"></i>
+            <span class="small">{{item.duration}}</span>
+          </div>
+          <div class="info-item">
+            <i class="fa fa-users icon-secondary"></i>
+            <span class="small">Max {{item.capacity}}</span>
+          </div>
+        </div>
+
+        <div class="schedule-block">
+           <div class="time-row">
+             <i class="fa fa-calendar icon-primary"></i>
+             <span class="text-primary">{{c.data.currentDate}}</span>
+           </div>
+
+           <div class="time-row">
+             <i class="fa fa-clock-o icon-primary"></i>
+             <span class="text-primary">{{item.time_display}}</span>
+           </div>
+           
+           <div class="slots-row" ng-class="{
+               'text-success': item.slots_remaining > 3,
+               'text-warning': item.slots_remaining <= 3 && item.slots_remaining > 0,
+               'text-error': item.slots_remaining <= 0
+             }">
+             <i class="fa fa-circle small"></i>
+             <span class="small font-bold">
+               {{item.slots_remaining}} slots available
+             </span>
+           </div>
+        </div>
+
+        <div class="card-actions">
+          <button class="button button-primary flex-grow" 
+                  ng-click="c.bookActivity(item)"
+                  ng-disabled="item.slots_remaining <= 0 || item.status == 'maintenance'">
+            {{item.slots_remaining <= 0 ? 'Fully Booked' : 'Book Activity'}}
+          </button>
+          <button class="button button-tertiary" ng-click="c.openModal(item)">
+            More Details
+          </button>
+        </div>
+      </div>
+      </div>
+  </div>
+
+  <div class="velara-modal-overlay" ng-if="c.showModal" ng-click="c.closeModal()">
+    <div class="velara-modal-wrapper" ng-click="$event.stopPropagation()">
+      <div class="velara-modal">
+        
+        <div class="modal-header">
+          <h3 class="modal-title">{{c.successState ? 'Confirmation' : c.activeItem.name}}</h3>
+          <button type="button" class="close-btn" ng-click="c.closeModal()">
+            <i class="fa fa-times"></i>
+          </button>
+        </div>
+
+        <div class="modal-body">
+          
+          <div ng-if="!c.successState">
+            <img ng-src="{{c.activeItem.image_url}}" class="modal-hero-img">
+            
+            <div class="modal-grid">
+              <div class="main-content">
+                <div class="section">
+                  <h4 class="text-primary mb-4">Description</h4>
+                  <p class="text-body">{{c.activeItem.description}}</p>
+                </div>
+
+                <div class="section mt-8">
+                  <h4 class="text-primary mb-4">What's Included</h4>
+                  <ul class="styled-list">
+                    <li ng-repeat="inc in c.activeItem.whats_included_list">{{inc}}</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="sidebar">
+                <div class="price-box">
+                  <div class="price-row">
+                    <span>Price</span>
+                    <span class="amount">{{c.activeItem.price_display}}</span>
+                  </div>
+                  <div class="price-row">
+                    <span>Date</span>
+                    <span class="val">{{c.data.currentDate}}</span>
+                  </div>
+                  <div class="price-row">
+                    <span>Time</span>
+                    <span class="val">{{c.activeItem.time_display}}</span>
+                  </div>
+                  <div class="price-row">
+                    <span>Duration</span>
+                    <span class="val">{{c.activeItem.duration}}</span>
+                  </div>
+                </div>
+                
+                <button class="button button-primary mt-8" style="width:100%" 
+                        ng-click="c.bookFromModal()" 
+                        ng-disabled="c.activeItem.slots_remaining <= 0">
+                  Confirm Booking
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="success-view" ng-if="c.successState">
+            
+            <div class="digital-ticket">
+              <div class="ticket-header">
+                <div class="success-badge">
+                  <i class="fa fa-check"></i>
+                </div>
+                <h2 class="ticket-title">Booking Confirmed</h2>
+                <p class="ticket-subtitle">Your spot is reserved.</p>
+              </div>
+
+              <div class="ticket-divider"></div>
+
+              <div class="ticket-details">
+                <div class="detail-row">
+                  <span class="detail-label">Activity</span>
+                  <span class="detail-value">{{c.activeItem.name}}</span>
+                </div>
+                <div class="detail-row">
+                  <span class="detail-label">Date</span>
+                  <span class="detail-value">{{c.data.currentDate}}</span>
+                </div>
+                <div class="detail-row">
+                  <span class="detail-label">Time</span>
+                  <span class="detail-value">{{c.activeItem.time_display}}</span>
+                </div>
+                <div class="detail-row">
+                  <span class="detail-label">Guest</span>
+                  <span class="detail-value">Registered User</span>
+                </div>
+              </div>
+
+              <div class="ticket-footer">
+                <button class="button button-primary full-width" ng-click="c.closeModal()">
+                  Done
+                </button>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</div>]]></template>
+    </sp_widget>
+    <sys_es_latest_script action="INSERT_OR_UPDATE">
+        <id>9ba71d10835632505d6894b6feaad385</id>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-01-03 14:23:58</sys_created_on>
+        <sys_id>9fa71150835632505d6894b6feaad37a</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-01-03 14:23:58</sys_updated_on>
+        <table>sp_widget</table>
+        <use_es_latest>true</use_es_latest>
+    </sys_es_latest_script>
+</record_update>

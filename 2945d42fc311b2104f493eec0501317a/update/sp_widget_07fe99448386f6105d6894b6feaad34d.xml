@@ -1,0 +1,470 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function($location, $scope, spUtil) {
+  var c = this;
+  c.searching = false;
+
+  // 1. Calculate Today for Min Date
+  var today = new Date();
+  var dd = String(today.getDate()).padStart(2, '0');
+  var mm = String(today.getMonth() + 1).padStart(2, '0'); 
+  var yyyy = today.getFullYear();
+  c.minDate = yyyy + '-' + mm + '-' + dd;
+
+  // 2. Initialize Models (Handle incoming strings vs Date objects)
+  // We need to convert URL strings back to Date objects for the input[type=date] to work
+  function initDate(val) {
+    if (!val) return '';
+    // If it's already a date object, return it
+    if (val instanceof Date) return val;
+    // If string YYYY-MM-DD
+    var parts = val.split('-');
+    if (parts.length === 3) {
+      return new Date(parts[0], parts[1] - 1, parts[2]);
+    }
+    return '';
+  }
+
+  c.data.search.check_in = initDate($location.search().check_in);
+  c.data.search.check_out = initDate($location.search().check_out);
+  c.data.search.guests = $location.search().guests || '1';
+  
+  // Helper: Format Date Object to YYYY-MM-DD String for URL
+  function formatDate(dateObj) {
+    if (!dateObj || !(dateObj instanceof Date)) return null;
+    var d = new Date(dateObj);
+    var month = '' + (d.getMonth() + 1);
+    var day = '' + d.getDate();
+    var year = d.getFullYear();
+
+    if (month.length < 2) month = '0' + month;
+    if (day.length < 2) day = '0' + day;
+
+    return [year, month, day].join('-');
+  }
+
+  // Helper: Clear a specific field
+  c.clearField = function(field) {
+    c.data.search[field] = '';
+  };
+  
+  // Helper: Check if we have valid dates
+  c.hasDates = function() {
+    return c.data.search.check_in && c.data.search.check_out;
+  };
+
+  // Helper: Reset Mode
+  c.isResetMode = function() {
+    var hasUrlParams = $location.search().check_in || $location.search().check_out;
+    var missingForm = !c.data.search.check_in || !c.data.search.check_out;
+    return (hasUrlParams && missingForm); 
+  };
+
+  c.applySearch = function() {
+    c.searching = true;
+    var s = c.data.search;
+    
+    // SCENARIO A: EXPLICIT RESET
+    if (c.isResetMode() || (!s.check_in && !s.check_out)) {
+      c.data.search.check_in = '';
+      c.data.search.check_out = '';
+      c.data.search.guests = '1'; 
+      
+      $location.search('check_in', null);
+      $location.search('check_out', null);
+      $location.search('guests', null);
+      $location.search('adults', null);
+      $location.search('children', null);
+      
+      c.finishAction();
+      return;
+    }
+
+    // SCENARIO B: PARTIAL DATA
+    if ((!s.check_in && s.check_out) || (s.check_in && !s.check_out)) {
+      spUtil.addErrorMessage("Please select both dates to search range.");
+      c.searching = false;
+      return;
+    }
+    
+    // SCENARIO C: VALID SEARCH
+    if (s.check_in && s.check_out) {
+        // Ensure they are Date objects before comparison
+        var d1 = new Date(s.check_in);
+        var d2 = new Date(s.check_out);
+        
+        if (d1 >= d2) {
+          spUtil.addErrorMessage("Check-out date must be after check-in date.");
+          c.searching = false;
+          return;
+        }
+    }
+    
+    // --- ARCHITECT FIX: STRINGIFY DATES BEFORE URL ---
+    var strIn = formatDate(s.check_in);
+    var strOut = formatDate(s.check_out);
+
+    $location.search('check_in', strIn);
+    $location.search('check_out', strOut);
+    $location.search('guests', s.guests);
+    
+    // Reset advanced breakdown on new broad search
+    $location.search('adults', null);
+    $location.search('children', null);
+    $location.search('p', 1); 
+    
+    c.finishAction();
+  };
+  
+  c.finishAction = function() {
+    setTimeout(function(){
+      c.searching = false;
+      $scope.$apply();
+    }, 300);
+  };
+};]]></client_script>
+        <controller_as>c</controller_as>
+        <css>/* Container */
+.hrs-room-header {
+  position: relative;
+  width: 100%;
+  margin-bottom: var(--space-24);
+}
+
+/* 1. HERO SECTION */
+.header-hero {
+  position: relative;
+  height: 300px; 
+  width: 100%;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0 0 12px 12px;
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(
+    180deg, 
+    rgba(15, 118, 110, 0.7) 0%, 
+    rgba(19, 78, 74, 0.9) 100%
+  );
+  border-radius: 0 0 12px 12px;
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  color: #FFFFFF;
+  padding: 0 var(--space-16);
+}
+
+.hero-content h1 {
+  color: #FFFFFF;
+  margin-bottom: var(--space-4);
+  text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.hero-sub {
+  font-size: var(--size-h3);
+  color: rgba(255, 255, 255, 0.9);
+  font-weight: var(--font-weight-light);
+}
+
+/* 2. STICKY SEARCH BAR */
+.sticky-search-container {
+  position: sticky;
+  top: 80px; 
+  z-index: 100;
+  margin-top: -40px; 
+  padding: 0 var(--space-16);
+}
+
+.search-bar-wrapper {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: var(--space-12);
+  box-shadow: var(--shadow-level-3);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.search-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr auto;
+  gap: var(--space-16);
+  align-items: end;
+}
+
+.search-label {
+  display: block;
+  font-size: var(--size-label);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-4);
+  text-transform: uppercase;
+  letter-spacing: var(--letter-loose);
+}
+
+/* Input Styling with Icons */
+.input-icon-wrapper {
+  position: relative;
+}
+
+.input-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-primary);
+  font-size: var(--icon-sm);
+  z-index: 2;
+}
+
+/* --- CLEAR BUTTON STYLE (New) --- */
+.clear-icon {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-text-light);
+  font-size: var(--icon-sm);
+  z-index: 10; /* Above input */
+  cursor: pointer;
+  padding: 4px; /* Hit area */
+}
+
+.clear-icon:hover {
+  color: var(--color-error);
+}
+
+.search-input {
+  padding-left: 40px !important; 
+  padding-right: 32px !important; /* Space for clear icon */
+  height: 48px;
+  cursor: pointer;
+}
+
+input[type="date"]::-webkit-inner-spin-button,
+input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(0.4); 
+    cursor: pointer;
+}
+
+.search-btn {
+  height: 48px;
+  padding: 0 var(--space-24);
+  font-size: var(--size-body);
+  width: 100%;
+}
+
+@media (max-width: 992px) {
+  .sticky-search-container {
+    position: relative; 
+    top: 0;
+    margin-top: var(--space-8);
+  }
+  
+  .search-form {
+    grid-template-columns: 1fr; 
+    gap: var(--space-12);
+  }
+  
+  .search-btn {
+    margin-top: var(--space-8);
+  }
+}
+
+/* Add this if you want the Clear button to look different, 
+   otherwise it defaults to your primary green style which is also fine. */
+/* --- CLEAR BUTTON STYLE (Fixed) --- */
+.clear-icon {
+  position: absolute;
+  right: 10px; /* Adjusted for better alignment */
+  top: 50%;
+  transform: translateY(-50%);
+  
+  /* Visual formatting */
+  width: 24px;
+  height: 24px;
+  background-color: var(--color-background); /* Hides input text behind it */
+  border: 1px solid var(--color-border);     /* The "Border" you asked for */
+  border-radius: 50%;                        /* Circle shape */
+  
+  /* Centering the X */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  
+  font-size: 10px;
+  color: var(--color-text-secondary);
+  z-index: 10;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.clear-icon:hover {
+  background-color: var(--color-error);
+  border-color: var(--color-error);
+  color: white;
+}
+
+/* Ensure text doesn't hit the button */
+.search-input {
+  padding-right: 40px !important; 
+}
+
+.button-secondary {
+  background: transparent !important;
+  color: var(--color-primary) !important;
+  border: 1px solid var(--color-primary) !important;
+  box-shadow: none !important;
+}
+
+.button-secondary:hover {
+  background: var(--color-background) !important;
+}</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>true</has_preview>
+        <id>widget_hrs_room_header</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {  }]]></link>
+        <name>Widget HRS Room Header</name>
+        <option_schema/>
+        <public>true</public>
+        <roles/>
+        <script><![CDATA[(function() {
+  data.guestOptions = [];
+  var maxCapacity = 4; // Fallback
+  
+  // 1. DYNAMIC CAPACITY CHECK
+  var grRoom = new GlideRecord('x_1844390_d_mei_0_room');
+  grRoom.orderByDesc('capacity');
+  grRoom.setLimit(1);
+  grRoom.query();
+  
+  if (grRoom.next()) {
+    var cap = parseInt(grRoom.getValue('capacity'), 10);
+    if (!isNaN(cap) && cap > 0) {
+      maxCapacity = cap;
+    }
+  }
+  
+  // 2. Build Guest Dropdown
+  for (var i = 1; i <= maxCapacity; i++) {
+    data.guestOptions.push({
+      label: i + (i === 1 ? " Guest" : " Guests"),
+      value: i.toString()
+    });
+  }
+
+  // 3. Data Bucket
+  data.search = {};
+  // URL params are grabbed in Client Script for inputs, but we init object here
+})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-21 10:01:43</sys_created_on>
+        <sys_id>07fe99448386f6105d6894b6feaad34d</sys_id>
+        <sys_mod_count>12</sys_mod_count>
+        <sys_name>Widget HRS Room Header</sys_name>
+        <sys_package display_value="Velara" source="x_1844390_d_mei_0">2945d42fc311b2104f493eec0501317a</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Velara">2945d42fc311b2104f493eec0501317a</sys_scope>
+        <sys_update_name>sp_widget_07fe99448386f6105d6894b6feaad34d</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-31 07:10:37</sys_updated_on>
+        <template><![CDATA[<div class="hrs-room-header">
+  
+  <div class="header-hero" style="background-image: url('x_1844390_d_mei_0.page_hero.png');">
+    <div class="hero-overlay"></div>
+    <div class="hero-content text-center">
+      <h1>Find Your Perfect Room</h1>
+      <p class="hero-sub">Browse our selection of comfortable and luxurious accommodations.</p>
+    </div>
+  </div>
+
+  <div class="sticky-search-container">
+    <div class="search-bar-wrapper">
+      <form class="search-form" ng-submit="c.applySearch()">
+        
+        <div class="search-group">
+          <label for="check_in" class="search-label">Check-in</label>
+          <div class="input-icon-wrapper">
+            <i class="fa fa-calendar input-icon"></i>
+            <input type="date" id="check_in" class="input search-input" 
+                   ng-model="c.data.search.check_in" min="{{c.minDate}}">
+            <i class="fa fa-times clear-icon" 
+               ng-if="c.data.search.check_in" 
+               ng-click="c.clearField('check_in')"
+               title="Clear Date"></i>
+          </div>
+        </div>
+
+        <div class="search-group">
+          <label for="check_out" class="search-label">Check-out</label>
+          <div class="input-icon-wrapper">
+            <i class="fa fa-calendar input-icon"></i>
+            <input type="date" id="check_out" class="input search-input" 
+                   ng-model="c.data.search.check_out" min="{{c.minDate}}">
+            <i class="fa fa-times clear-icon" 
+               ng-if="c.data.search.check_out" 
+               ng-click="c.clearField('check_out')"
+               title="Clear Date"></i>
+          </div>
+        </div>
+
+        <div class="search-group">
+          <label for="guests" class="search-label">Guests</label>
+          <div class="input-icon-wrapper">
+            <i class="fa fa-user input-icon"></i>
+            <select id="guests" class="input search-input" 
+                    ng-model="c.data.search.guests"
+                    ng-options="opt.value as opt.label for opt in c.data.guestOptions">
+            </select>
+          </div>
+        </div>
+
+        <div class="search-action">
+          <button type="submit" class="button button-primary search-btn"
+                  ng-class="{'button-secondary': c.isResetMode()}">
+            
+            <span ng-if="c.searching"><i class="fa fa-spinner fa-spin"></i> Processing...</span>
+            
+            <span ng-if="!c.searching">
+              <span ng-if="c.isResetMode()">Clear Filters</span>
+              <span ng-if="c.hasDates()">Update Search</span>
+              <span ng-if="!c.hasDates() && !c.isResetMode()">Search Availability</span>
+            </span>
+            
+          </button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+</div>]]></template>
+    </sp_widget>
+    <sys_es_latest_script action="INSERT_OR_UPDATE">
+        <id>07fe99448386f6105d6894b6feaad34d</id>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-21 10:01:43</sys_created_on>
+        <sys_id>43fe99448386f6105d6894b6feaad352</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-21 10:01:43</sys_updated_on>
+        <table>sp_widget</table>
+        <use_es_latest>true</use_es_latest>
+    </sys_es_latest_script>
+</record_update>

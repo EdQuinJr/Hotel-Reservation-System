@@ -1,0 +1,298 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function() {
+  /* widget controller */
+  var c = this;
+  
+  // No complex client logic needed for read-only stats
+};]]></client_script>
+        <controller_as>c</controller_as>
+        <css>/* Widget Container */
+.hrs-stats-container {
+  display: grid;
+  /* Requirement: 4 columns on desktop */
+  grid-template-columns: repeat(4, 1fr); 
+  gap: var(--space-8); /* 16px gap */
+  margin-bottom: var(--space-16);
+}
+
+/* Card Design */
+.stat-card {
+  background-color: var(--color-surface);
+  padding: var(--space-8); /* 16px padding */
+  border-radius: 12px;
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-level-2);
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-6); /* 12px gap between icon and text */
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-level-3);
+}
+
+/* Icon Styling (48x48px wrapper) */
+.stat-icon-wrapper {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--icon-md); /* 24px icon inside */
+}
+
+/* Semantic Icon Colors */
+.icon-primary {
+  background-color: var(--color-primary-light);
+  color: var(--color-primary);
+}
+
+.icon-success {
+  background-color: rgba(16, 185, 129, 0.1);
+  color: var(--color-success);
+}
+
+.icon-warning {
+  background-color: rgba(255, 193, 7, 0.15);
+  color: var(--color-warning);
+}
+
+/* Typography */
+.stat-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-label {
+  font-family: var(--font-primary);
+  font-size: var(--size-small);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: var(--letter-loose);
+  margin: 0 0 var(--space-2) 0;
+}
+
+.stat-value {
+  font-family: var(--font-primary);
+  font-size: var(--size-h2); /* Large display text */
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+  line-height: 1.2;
+}
+
+/* Adjustment for text-heavy values (like Dates or Room Names) */
+.value-text {
+  font-size: clamp(16px, 1.5vw, 20px); /* Slightly smaller to fit */
+  margin-top: 2px;
+}
+
+.stat-trend {
+  margin-top: var(--space-2);
+  font-size: var(--size-label);
+  color: var(--color-text-light);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Responsive Fallback (Optional, keeps it strictly 4-col on wide, stacks on very small) */
+@media (max-width: 992px) {
+  .hrs-stats-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>true</has_preview>
+        <id>widget_hrs_quick_stats</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {  }]]></link>
+        <name>Widget Hrs Quick Stats</name>
+        <option_schema/>
+        <public>true</public>
+        <roles/>
+        <script><![CDATA[(function() {
+  /* Data Initialization */
+  data.activeBookings = 0;
+  data.totalSpent = "$0.00";
+  data.nextCheckIn = "None";
+  data.nextCheckInDate = null;
+  data.daysUntil = 0;
+  data.roomPreference = "N/A";
+  
+  var userId = gs.getUserID();
+  var table = 'x_1844390_d_mei_0_reservation';
+  
+  /* 1. Active Bookings Count */
+  // WHERE guest = me AND status = 'confirmed'
+  var gaCount = new GlideAggregate(table);
+  gaCount.addQuery('guest', userId);
+  gaCount.addQuery('status', 'confirmed');
+  gaCount.addAggregate('COUNT');
+  gaCount.query();
+  if (gaCount.next()) {
+    data.activeBookings = gaCount.getAggregate('COUNT');
+  }
+
+  /* 2. Total Spent (Confirmed + Completed) */
+  // SUM total_payment WHERE guest = me AND status IN ('confirmed', 'completed')
+  var gaSum = new GlideAggregate(table);
+  gaSum.addQuery('guest', userId);
+  
+  // LOGIC CHANGE: Use 'IN' to check for both statuses
+  gaSum.addQuery('status', 'IN', 'confirmed,completed'); 
+  
+  gaSum.addAggregate('SUM', 'total_payment');
+  gaSum.setGroup(false); 
+  gaSum.query();
+  
+  if (gaSum.next()) {
+    var sum = gaSum.getAggregate('SUM', 'total_payment');
+    // If sum is 0 or null, default to 0
+    var numericSum = parseFloat(sum) || 0;
+    
+    // Format: $1,234.56
+    data.totalSpent = "$" + numericSum.toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,');
+  }
+
+  /* 3. Next Check-in */
+  // WHERE guest = me AND check_in_date >= today ORDER BY ASC LIMIT 1
+  var grNext = new GlideRecord(table);
+  grNext.addQuery('guest', userId);
+  grNext.addQuery('status', 'confirmed');
+  grNext.addQuery('check_in_date', '>=', new GlideDate());
+  grNext.orderBy('check_in_date');
+  grNext.setLimit(1);
+  grNext.query();
+  if (grNext.next()) {
+    // Get formatted date
+    var gdt = new GlideDateTime(grNext.check_in_date);
+    data.nextCheckIn = gdt.getDate().getByFormat('MMM dd, YYYY'); 
+    data.nextCheckInDate = gdt.getDate();
+    
+    // Calculate Days Until
+    var now = new GlideDateTime();
+    var dur = GlideDateTime.subtract(now, gdt);
+    data.daysUntil = dur.getDayPart();
+  }
+
+  /* 4. Room Preference (Most Booked) */
+  // GROUP BY room, COUNT DESC LIMIT 1
+  var gaPref = new GlideAggregate(table);
+  gaPref.addQuery('guest', userId);
+  gaPref.addAggregate('COUNT', 'room');
+  gaPref.groupBy('room');
+  gaPref.orderByAggregate('COUNT', 'room'); // Sort by count descending
+  gaPref.query();
+  
+  if (gaPref.next()) {
+    // Get the Room Name from the reference
+    // .room is the sys_id, .room.name works if we getDisplayValue
+    var roomSysId = gaPref.getValue('room');
+    
+    // Fetch room name details
+    var grRoom = new GlideRecord('x_1844390_d_mei_0_room');
+    if (grRoom.get(roomSysId)) {
+       // Prefer Room Type if available, else Name
+       data.roomPreference = grRoom.getValue('type') || grRoom.getValue('name');
+    }
+  }
+
+})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-20 16:44:55</sys_created_on>
+        <sys_id>a3a13db3837976105d6894b6feaad393</sys_id>
+        <sys_mod_count>9</sys_mod_count>
+        <sys_name>Widget Hrs Quick Stats</sys_name>
+        <sys_package display_value="Velara" source="x_1844390_d_mei_0">2945d42fc311b2104f493eec0501317a</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Velara">2945d42fc311b2104f493eec0501317a</sys_scope>
+        <sys_update_name>sp_widget_a3a13db3837976105d6894b6feaad393</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-20 17:14:54</sys_updated_on>
+        <template><![CDATA[<div class="hrs-stats-container">
+  
+  <div class="stat-card">
+    <div class="stat-icon-wrapper icon-primary">
+      <i class="fa fa-bookmark"></i>
+    </div>
+    <div class="stat-content">
+      <h3 class="stat-label">Active Bookings</h3>
+      <div class="stat-value">{{c.data.activeBookings}}</div>
+      <div class="stat-trend text-secondary">
+        <span ng-if="c.data.activeBookings > 0" class="text-success">
+          <i class="fa fa-check-circle"></i> Current
+        </span>
+        <span ng-if="c.data.activeBookings == 0">No active stays</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="stat-card">
+    <div class="stat-icon-wrapper icon-primary">
+      <i class="fa fa-credit-card"></i>
+    </div>
+    <div class="stat-content">
+      <h3 class="stat-label">Total Spent</h3>
+      <div class="stat-value">{{c.data.totalSpent}}</div>
+      <div class="stat-trend text-secondary">
+        Lifetime value
+      </div>
+    </div>
+  </div>
+
+  <div class="stat-card">
+    <div class="stat-icon-wrapper icon-primary">
+      <i class="fa fa-calendar"></i>
+    </div>
+    <div class="stat-content">
+      <h3 class="stat-label">Next Check-in</h3>
+      <div class="stat-value value-text">{{c.data.nextCheckIn}}</div>
+      <div class="stat-trend text-secondary" ng-if="c.data.nextCheckInDate">
+        <i class="fa fa-clock-o"></i> {{c.data.daysUntil}} days away
+      </div>
+       <div class="stat-trend text-secondary" ng-if="!c.data.nextCheckInDate">
+        Plan a trip
+      </div>
+    </div>
+  </div>
+
+  <div class="stat-card">
+    <div class="stat-icon-wrapper icon-primary">
+      <i class="fa fa-bed"></i>
+    </div>
+    <div class="stat-content">
+      <h3 class="stat-label">Favorite Room</h3>
+      <div class="stat-value value-text">{{c.data.roomPreference}}</div>
+      <div class="stat-trend text-secondary">
+        Most booked type
+      </div>
+    </div>
+  </div>
+
+</div>]]></template>
+    </sp_widget>
+    <sys_es_latest_script action="INSERT_OR_UPDATE">
+        <id>a3a13db3837976105d6894b6feaad393</id>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-20 16:44:55</sys_created_on>
+        <sys_id>6ba1b5f3837976105d6894b6feaad3cc</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-20 16:44:55</sys_updated_on>
+        <table>sp_widget</table>
+        <use_es_latest>true</use_es_latest>
+    </sys_es_latest_script>
+</record_update>

@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_header_footer">
+    <sp_header_footer action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller=function() {
+  /* No client logic needed for static footer */
+  var c = this;
+};]]></client_script>
+        <controller_as>c</controller_as>
+        <css>/* Velara Theme Footer */&#13;
+.hrs-footer {&#13;
+  /* Using Surface color for light mode look, matching Apple/Stripe clean aesthetic */&#13;
+  background-color: var(--color-surface); &#13;
+  border-top: 1px solid var(--color-border);&#13;
+  padding-top: var(--space-32);&#13;
+  margin-top: auto; /* Pushes footer to bottom if content is short */&#13;
+}&#13;
+&#13;
+.footer-container {&#13;
+  max-width: 1400px;&#13;
+  margin: 0 auto;&#13;
+  padding: 0 var(--space-8);&#13;
+}&#13;
+&#13;
+/* GRID LAYOUT */&#13;
+.footer-grid {&#13;
+  display: grid;&#13;
+  grid-template-columns: repeat(4, 1fr);&#13;
+  gap: var(--space-16);&#13;
+  padding-bottom: var(--space-32);&#13;
+}&#13;
+&#13;
+/* Column Typography */&#13;
+.footer-col h3 {&#13;
+  font-family: var(--font-primary);&#13;
+  font-size: var(--size-body); /* Subtle headers */&#13;
+  font-weight: var(--font-weight-bold);&#13;
+  color: var(--color-text-primary);&#13;
+  margin-bottom: var(--space-6);&#13;
+  text-transform: uppercase;&#13;
+  letter-spacing: var(--letter-loose);&#13;
+}&#13;
+&#13;
+.footer-col ul {&#13;
+  list-style: none;&#13;
+  padding: 0;&#13;
+  margin: 0;&#13;
+}&#13;
+&#13;
+.footer-col ul li {&#13;
+  margin-bottom: var(--space-4);&#13;
+}&#13;
+&#13;
+.footer-col ul li a {&#13;
+  font-size: var(--size-body);&#13;
+  color: var(--color-text-secondary);&#13;
+  text-decoration: none;&#13;
+  transition: color 0.2s ease;&#13;
+}&#13;
+&#13;
+.footer-col ul li a:hover {&#13;
+  color: var(--color-primary);&#13;
+  text-decoration: none;&#13;
+}&#13;
+&#13;
+/* Social Icons specific spacing */&#13;
+.social-links li a i {&#13;
+  margin-right: var(--space-2);&#13;
+  width: 16px;&#13;
+  text-align: center;&#13;
+}&#13;
+&#13;
+/* BOTTOM BAR */&#13;
+.footer-bottom {&#13;
+  border-top: 1px solid var(--color-border);&#13;
+  padding: var(--space-12) 0;&#13;
+  display: flex;&#13;
+  justify-content: space-between;&#13;
+  align-items: center;&#13;
+}&#13;
+&#13;
+.copyright {&#13;
+  font-size: var(--size-small);&#13;
+  color: var(--color-text-light);&#13;
+}&#13;
+&#13;
+.legal-links {&#13;
+  display: flex;&#13;
+  align-items: center;&#13;
+  gap: var(--space-4);&#13;
+}&#13;
+&#13;
+.legal-links a {&#13;
+  font-size: var(--size-small);&#13;
+  color: var(--color-text-secondary);&#13;
+  text-decoration: none;&#13;
+}&#13;
+&#13;
+.legal-links a:hover {&#13;
+  color: var(--color-primary);&#13;
+}&#13;
+&#13;
+.separator {&#13;
+  color: var(--color-border);&#13;
+  font-size: var(--size-small);&#13;
+}&#13;
+&#13;
+.admin-link {&#13;
+  font-weight: var(--font-weight-bold);&#13;
+  color: var(--color-text-primary) !important;&#13;
+}</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>true</has_preview>
+        <id>hotel_reservation_system_footer</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {
+  
+}]]></link>
+        <name>Hotel Reservation System Footer</name>
+        <option_schema/>
+        <public>true</public>
+        <roles/>
+        <script><![CDATA[(function() {
+  data.year = new Date().getFullYear();
+})();]]></script>
+        <servicenow>false</servicenow>
+        <static>false</static>
+        <sys_class_name>sp_header_footer</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-20 06:31:58</sys_created_on>
+        <sys_id>db252bef83b536105d6894b6feaad3a8</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>Hotel Reservation System Footer</sys_name>
+        <sys_package display_value="Velara" source="x_1844390_d_mei_0">2945d42fc311b2104f493eec0501317a</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Velara">2945d42fc311b2104f493eec0501317a</sys_scope>
+        <sys_update_name>sp_header_footer_db252bef83b536105d6894b6feaad3a8</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-20 07:22:09</sys_updated_on>
+        <template><![CDATA[<footer class="hrs-footer">
+  <div class="footer-container">
+    
+    <div class="footer-grid">
+      
+      <div class="footer-col">
+        <h3>Company</h3>
+        <ul>
+          <li><a href="?id=hrs_about">About Us</a></li>
+          <li><a href="?id=hrs_contact">Contact</a></li>
+          <li><a href="?id=hrs_careers">Careers</a></li>
+          <li><a href="?id=hrs_press">Press</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Support</h3>
+        <ul>
+          <li><a href="?id=hrs_faq">FAQ</a></li>
+          <li><a href="?id=hrs_contact_us">Contact Us</a></li>
+          <li><a href="?id=hrs_feedback">Feedback</a></li>
+          <li><a href="?id=hrs_terms">Terms & Conditions</a></li>
+          <li><a href="?id=hrs_privacy">Privacy Policy</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Connect</h3>
+        <ul class="social-links">
+          <li><a href="#"><i class="fa fa-facebook-square"></i> Facebook</a></li>
+          <li><a href="#"><i class="fa fa-instagram"></i> Instagram</a></li>
+          <li><a href="#"><i class="fa fa-twitter"></i> Twitter</a></li>
+          <li><a href="#"><i class="fa fa-linkedin"></i> LinkedIn</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Booking</h3>
+        <ul>
+          <li><a href="?id=hrs_tips">Booking Tips</a></li>
+          <li><a href="?id=hrs_cancellation">Cancellation Policy</a></li>
+          <li><a href="?id=hrs_loyalty">Loyalty Program</a></li>
+          <li><a href="?id=hrs_insurance">Travel Insurance</a></li>
+        </ul>
+      </div>
+      
+    </div>
+
+    <div class="footer-bottom">
+      <div class="copyright">
+        &copy; {{c.data.year}} Hotel Group. All rights reserved.
+      </div>
+      <div class="legal-links">
+        <a href="?id=hrs_privacy">Privacy</a>
+        <span class="separator">|</span>
+        <a href="?id=hrs_terms">Terms</a>
+        <span class="separator">|</span>
+        <a href="?id=hrs_accessibility">Accessibility</a>
+        <span class="separator">|</span>
+        <a href="?id=hrs_sitemap">Sitemap</a>
+        <span class="separator">|</span>
+        <a href="/nav_to.do" target="_blank" class="admin-link">Admin Login</a>
+      </div>
+    </div>
+
+  </div>
+</footer>]]></template>
+    </sp_header_footer>
+</record_update>

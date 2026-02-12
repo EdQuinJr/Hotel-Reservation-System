@@ -16,7 +16,7 @@
                 <element inactive_on_update="false" label="Single" sequence="0" value="single"/>
             </choice>
         </element>
-        <element label="Description" max_length="400" name="description" type="string"/>
+        <element label="Description" max_length="1000" name="description" type="string"/>
         <element choice="1" label="Room Status" max_length="40" name="room_status" type="choice">
             <choice>
                 <element inactive_on_update="false" label="Maintenance" sequence="2" value="maintenance"/>
@@ -24,6 +24,9 @@
                 <element inactive_on_update="false" label="Occupied" sequence="1" value="occupied"/>
             </choice>
         </element>
+        <element label="Short Description" max_length="500" name="short_description" type="string"/>
+        <element label="Bed Configuration" max_length="100" name="bed_configuration" type="string"/>
         <element label="Name" max_length="40" name="name" type="string"/>
+        <element label="Key Amenities" max_length="1000" name="key_amenities" type="string"/>
     </element>
 </database>

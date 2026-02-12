@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_column">
+    <sp_column action="DELETE">
+        <class_name/>
+        <order>1</order>
+        <semantic_tag/>
+        <size>12</size>
+        <size_lg/>
+        <size_sm/>
+        <size_xs/>
+        <sp_row display_value="2">65cd53008396fe105d6894b6feaad3e3</sp_row>
+        <sys_class_name>sp_column</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-01-03 05:31:21</sys_created_on>
+        <sys_id>6dcd53008396fe105d6894b6feaad3e7</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>1</sys_name>
+        <sys_package display_value="Velara" source="x_1844390_d_mei_0">2945d42fc311b2104f493eec0501317a</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Velara">2945d42fc311b2104f493eec0501317a</sys_scope>
+        <sys_update_name>sp_column_6dcd53008396fe105d6894b6feaad3e7</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-01-03 05:31:21</sys_updated_on>
+    </sp_column>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="Velara">2945d42fc311b2104f493eec0501317a</application>
+        <file_path/>
+        <instance_id>70a900d01b96fdd439a54089bd4bcb0f</instance_id>
+        <instance_name>dev198543</instance_name>
+        <name>sp_column_6dcd53008396fe105d6894b6feaad3e7</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_column"><sp_column action="INSERT_OR_UPDATE"><class_name/><order>1</order><semantic_tag/><size>12</size><size_lg/><size_sm/><size_xs/><sp_row display_value="2">65cd53008396fe105d6894b6feaad3e3</sp_row><sys_class_name>sp_column</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-01-03 05:31:21</sys_created_on><sys_id>6dcd53008396fe105d6894b6feaad3e7</sys_id><sys_mod_count>0</sys_mod_count><sys_name>1</sys_name><sys_package display_value="Velara" source="x_1844390_d_mei_0">2945d42fc311b2104f493eec0501317a</sys_package><sys_policy/><sys_scope display_value="Velara">2945d42fc311b2104f493eec0501317a</sys_scope><sys_update_name>sp_column_6dcd53008396fe105d6894b6feaad3e7</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-01-03 05:31:21</sys_updated_on></sp_column></record_update>]]></payload>
+        <payload_hash>-139587113</payload_hash>
+        <record_name>1</record_name>
+        <reverted_from/>
+        <source>7edd971d83657a105d6894b6feaad36e</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-01-03 05:31:21</sys_created_on>
+        <sys_id>2dcd93008396fe105d6894b6feaad3be</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>19b8256bfa70000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-01-03 05:31:21</sys_updated_on>
+        <type>Column</type>
+        <update_guid>e9cd93007e96fe100338f29c53e5e2bd</update_guid>
+        <update_guid_history>e9cd93007e96fe100338f29c53e5e2bd:-139587113</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete display_value="1">aecd93008396fe105d6894b6feaad3c3</sys_audit_delete>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-01-03 05:31:26</sys_created_on>
+        <sys_db_object display_value="" name="sp_column">sp_column</sys_db_object>
+        <sys_id>1d45554111ef4f2da5d0719286118f09</sys_id>
+        <sys_metadata>6dcd53008396fe105d6894b6feaad3e7</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>1</sys_name>
+        <sys_package display_value="Velara" source="x_1844390_d_mei_0">2945d42fc311b2104f493eec0501317a</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="Velara">2945d42fc311b2104f493eec0501317a</sys_scope>
+        <sys_scope_delete display_value="">48be9a5439be4eecab6af9449829bba1</sys_scope_delete>
+        <sys_update_name>sp_column_6dcd53008396fe105d6894b6feaad3e7</sys_update_name>
+        <sys_update_version display_value="sp_column_6dcd53008396fe105d6894b6feaad3e7">2dcd93008396fe105d6894b6feaad3be</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-01-03 05:31:26</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

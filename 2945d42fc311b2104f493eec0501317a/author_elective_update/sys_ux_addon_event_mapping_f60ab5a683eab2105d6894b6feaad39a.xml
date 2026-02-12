@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_ux_addon_event_mapping">
+    <sys_ux_addon_event_mapping action="DELETE">
+        <active>true</active>
+        <controller/>
+        <description/>
+        <name>Popular articles event mapping</name>
+        <parent_macroponent display_value="Landing Page">e60a75a683eab2105d6894b6feaad3e7</parent_macroponent>
+        <source_component/>
+        <source_da display_value="navigation">d46f400473211010c342d5fdbdf6a7cf</source_da>
+        <source_element_id>data_row_3</source_element_id>
+        <sys_class_name>sys_ux_addon_event_mapping</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-01-23 02:56:09</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>f60ab5a683eab2105d6894b6feaad39a</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Popular articles event mapping</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="Velara" source="x_1844390_d_mei_0">2945d42fc311b2104f493eec0501317a</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Velara">2945d42fc311b2104f493eec0501317a</sys_scope>
+        <sys_update_name>sys_ux_addon_event_mapping_f60ab5a683eab2105d6894b6feaad39a</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-01-23 02:56:09</sys_updated_on>
+        <target_event display_value="Popular articles">81dd7e8a1a3c72107ee610efa2c2c7f3</target_event>
+        <target_payload_mapping>{
+    "container": {
+        "sysId": {
+            "binding": {
+                "address": [
+                    "sysId"
+                ]
+            },
+            "type": "EVENT_PAYLOAD_BINDING"
+        },
+        "table": {
+            "binding": {
+                "address": [
+                    "table"
+                ]
+            },
+            "type": "EVENT_PAYLOAD_BINDING"
+        }
+    },
+    "type": "MAP_CONTAINER"
+}</target_payload_mapping>
+    </sys_ux_addon_event_mapping>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="Velara">2945d42fc311b2104f493eec0501317a</application>
+        <file_path/>
+        <instance_id>70a900d01b96fdd439a54089bd4bcb0f</instance_id>
+        <instance_name>dev198543</instance_name>
+        <name>sys_ux_addon_event_mapping_f60ab5a683eab2105d6894b6feaad39a</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_ux_addon_event_mapping"><sys_ux_addon_event_mapping action="INSERT_OR_UPDATE"><active>true</active><controller/><description/><name>Popular articles event mapping</name><parent_macroponent display_value="Landing Page">e60a75a683eab2105d6894b6feaad3e7</parent_macroponent><source_component/><source_da display_value="navigation">d46f400473211010c342d5fdbdf6a7cf</source_da><source_element_id>data_row_3</source_element_id><sys_class_name>sys_ux_addon_event_mapping</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-01-23 02:56:09</sys_created_on><sys_domain>global</sys_domain><sys_domain_path>/</sys_domain_path><sys_id>f60ab5a683eab2105d6894b6feaad39a</sys_id><sys_mod_count>0</sys_mod_count><sys_name>Popular articles event mapping</sys_name><sys_overrides/><sys_package display_value="Velara" source="x_1844390_d_mei_0">2945d42fc311b2104f493eec0501317a</sys_package><sys_policy/><sys_scope display_value="Velara">2945d42fc311b2104f493eec0501317a</sys_scope><sys_update_name>sys_ux_addon_event_mapping_f60ab5a683eab2105d6894b6feaad39a</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-01-23 02:56:09</sys_updated_on><target_event display_value="Popular articles">81dd7e8a1a3c72107ee610efa2c2c7f3</target_event><target_payload_mapping>{
+    "container": {
+        "sysId": {
+            "binding": {
+                "address": [
+                    "sysId"
+                ]
+            },
+            "type": "EVENT_PAYLOAD_BINDING"
+        },
+        "table": {
+            "binding": {
+                "address": [
+                    "table"
+                ]
+            },
+            "type": "EVENT_PAYLOAD_BINDING"
+        }
+    },
+    "type": "MAP_CONTAINER"
+}</target_payload_mapping></sys_ux_addon_event_mapping></record_update>]]></payload>
+        <payload_hash>1794886300</payload_hash>
+        <record_name>Popular articles event mapping</record_name>
+        <reverted_from/>
+        <source>7edd971d83657a105d6894b6feaad36e</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-01-23 02:56:09</sys_created_on>
+        <sys_id>7e0ab5a683eab2105d6894b6feaad39d</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>19be8c7d70c0000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-01-23 02:56:09</sys_updated_on>
+        <type>UX Add-on Event Mapping</type>
+        <update_guid>3e0ab5a69eeab2102bd606321cc68e9c</update_guid>
+        <update_guid_history>3e0ab5a69eeab2102bd606321cc68e9c:1794886300</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-01-23 02:56:56</sys_created_on>
+        <sys_db_object display_value="" name="sys_ux_addon_event_mapping">sys_ux_addon_event_mapping</sys_db_object>
+        <sys_id>01afee4f171f476082d7e3f0d54302e4</sys_id>
+        <sys_metadata>f60ab5a683eab2105d6894b6feaad39a</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Popular articles event mapping</sys_name>
+        <sys_package display_value="Velara" source="x_1844390_d_mei_0">2945d42fc311b2104f493eec0501317a</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="Velara">2945d42fc311b2104f493eec0501317a</sys_scope>
+        <sys_scope_delete display_value="">48be9a5439be4eecab6af9449829bba1</sys_scope_delete>
+        <sys_update_name>sys_ux_addon_event_mapping_f60ab5a683eab2105d6894b6feaad39a</sys_update_name>
+        <sys_update_version display_value="sys_ux_addon_event_mapping_f60ab5a683eab2105d6894b6feaad39a">7e0ab5a683eab2105d6894b6feaad39d</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-01-23 02:56:56</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

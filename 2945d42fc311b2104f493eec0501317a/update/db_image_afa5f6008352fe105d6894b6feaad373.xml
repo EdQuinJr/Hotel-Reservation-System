@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="db_image">
+    <db_image action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <category/>
+        <format/>
+        <height/>
+        <image/>
+        <name>x_1844390_d_mei_0.swimming_lessongs.png</name>
+        <size_bytes/>
+        <sys_class_name>db_image</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-01-03 02:37:18</sys_created_on>
+        <sys_id>afa5f6008352fe105d6894b6feaad373</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>x_1844390_d_mei_0.swimming_lessongs.png</sys_name>
+        <sys_package display_value="Velara" source="x_1844390_d_mei_0">2945d42fc311b2104f493eec0501317a</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Velara">2945d42fc311b2104f493eec0501317a</sys_scope>
+        <sys_update_name>db_image_afa5f6008352fe105d6894b6feaad373</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-01-03 02:37:18</sys_updated_on>
+        <thumbnail/>
+        <width/>
+    </db_image>
+</record_update>

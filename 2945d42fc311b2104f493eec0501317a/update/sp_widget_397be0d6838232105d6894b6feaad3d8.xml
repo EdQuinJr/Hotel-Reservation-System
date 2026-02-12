@@ -1,0 +1,502 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function($location, $scope) {
+  var c = this;
+  c.submitting = false;
+  
+  // 1. Init Data
+  c.data.form = c.data.form || {};
+  c.data.form.guest_id = $location.search().guest_id || ""; // Keep ID if exists
+
+  c.flags = { dietary: false, accessibility: false };
+
+  c.options = {
+    dietary: [
+      { label: 'Vegetarian', selected: false },
+      { label: 'Vegan', selected: false },
+      { label: 'Gluten-Free', selected: false },
+      { label: 'Nut Allergy', selected: false },
+      { label: 'Shellfish Allergy', selected: false }
+    ],
+    accessibility: [
+      { label: 'Wheelchair Access', selected: false },
+      { label: 'Visual Impairment Support', selected: false },
+      { label: 'Hearing Impairment Support', selected: false },
+      { label: 'Mobility Assistance', selected: false },
+      { label: 'Service Animal', selected: false }
+    ]
+  };
+
+  // --- REHYDRATION LOGIC ---
+  function rehydrateCheckboxes(optionsArray, savedString) {
+    if (!savedString) return false;
+    var hasSelection = false;
+    optionsArray.forEach(function(opt) {
+      if (savedString.indexOf(opt.label) !== -1) {
+        opt.selected = true;
+        hasSelection = true;
+      }
+    });
+    return hasSelection;
+  }
+
+  // Run on Init
+  if (c.data.form.dietary_str) {
+    c.flags.dietary = rehydrateCheckboxes(c.options.dietary, c.data.form.dietary_str);
+    var parts = c.data.form.dietary_str.split(". Notes: ");
+    if (parts.length > 1) c.data.form.dietary_notes = parts[1];
+  }
+  
+  if (c.data.form.accessibility_str) {
+    c.flags.accessibility = rehydrateCheckboxes(c.options.accessibility, c.data.form.accessibility_str);
+  }
+
+  // --- HELPER: COMPILE ---
+  function compileSelection(optionsArray, extraNotes) {
+    var selected = optionsArray
+      .filter(function(i) { return i.selected; })
+      .map(function(i) { return i.label; });
+    
+    var finalStr = selected.join(', ');
+    if (extraNotes && extraNotes.trim()) {
+      finalStr += (finalStr ? ". Notes: " : "") + extraNotes.trim();
+    }
+    return finalStr;
+  }
+
+  // --- SUBMIT ---
+  c.submitGuest = function() {
+    c.serverError = null;
+    c.submitting = true;
+
+    var payload = {
+      guest_id: c.data.form.guest_id,
+      first_name: c.data.form.first_name,
+      last_name: c.data.form.last_name,
+      email: c.data.form.email,
+      mobile_phone: c.data.form.mobile_phone,
+      special_requests: c.data.form.special_requests,
+      dietary_str: compileSelection(c.options.dietary, c.data.form.dietary_notes),
+      accessibility_str: compileSelection(c.options.accessibility, null)
+    };
+
+    c.server.get({
+      action: 'save_guest',
+      form: payload
+    }).then(function(r) {
+      c.submitting = false;
+      if (r.data.error) {
+        c.serverError = r.data.error;
+      } else if (r.data.guest_id) {
+        
+        // --- ARCHITECT FIX START ---
+        // Ensure we capture the 'room_ids' from the current URL
+        // Step 2 sets 'room_ids', so we must preserve it.
+        var currentParams = $location.search();
+        
+        $location.search({
+          'id': currentParams.id, 
+          'step': 'review',
+          'check_in': currentParams.check_in,
+          'check_out': currentParams.check_out,
+          'guests': currentParams.guests,
+          'adults': currentParams.adults,
+          'children': currentParams.children,
+          'rooms': currentParams.rooms,
+          'discount': currentParams.discount,
+          
+          // CRITICAL FIX: Pass the plural list, fallback to singular if needed
+          'room_ids': currentParams.room_ids, 
+          'room_id': currentParams.room_id, 
+          
+          'guest_id': r.data.guest_id
+        });
+        // --- ARCHITECT FIX END ---
+      }
+    });
+  };
+};]]></client_script>
+        <controller_as>c</controller_as>
+        <css>.hrs-booking-step3 {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.step-header {
+  text-align: center;
+  margin-bottom: var(--space-24, 48px);
+}
+
+.section-card {
+  background: var(--color-surface, #ffffff);
+  border: 1px solid var(--color-border, #e2e8f0);
+  border-radius: 12px;
+  padding: var(--space-16, 32px);
+  box-shadow: var(--shadow-level-2, 0 1px 2px rgba(0,0,0,0.1));
+}
+
+.card-title {
+  margin-top: 0;
+  border-bottom: 1px solid var(--color-border, #e2e8f0);
+  padding-bottom: var(--space-8, 16px);
+  margin-bottom: var(--space-16, 24px);
+  color: var(--color-primary, #14b8a6);
+}
+
+/* FORM GRID (2 Col) */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-16, 32px);
+}
+
+@media (max-width: 768px) {
+  .form-grid { grid-template-columns: 1fr; }
+}
+
+.textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.char-counter {
+  font-size: 11px;
+  color: var(--color-text-light, #94a3b8);
+  margin-top: 4px;
+  text-align: right;
+}
+
+/* EXPANDABLE SECTIONS */
+.expandable-section {
+  border: 1px solid var(--color-border, #e2e8f0);
+  border-radius: 8px;
+  padding: var(--space-12, 24px);
+  background: var(--color-background, #f1f5f9);
+  transition: all 0.25s ease;
+  border-left: 4px solid transparent;
+}
+
+.expandable-section.expanded {
+  background: var(--color-surface, #ffffff);
+  border-left-color: var(--color-primary, #14b8a6); /* Visual indicator */
+  box-shadow: var(--shadow-level-2, 0 2px 4px rgba(0,0,0,0.1));
+}
+
+.expanded-content {
+  margin-top: var(--space-12, 24px);
+  padding-top: var(--space-12, 24px);
+  border-top: 1px dashed var(--color-border, #e2e8f0);
+  animation: slideDown 0.3s ease-out;
+}
+
+/* CHECKBOX STYLES */
+.custom-checkbox {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  margin-bottom: var(--space-4, 8px);
+}
+
+.custom-checkbox input {
+  display: none; 
+}
+
+.checkmark {
+  height: 18px;
+  width: 18px;
+  background-color: var(--color-surface, #ffffff);
+  border: 1px solid var(--color-text-secondary, #64748b);
+  border-radius: 4px;
+  margin-right: 12px;
+  position: relative;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+
+.custom-checkbox input:checked ~ .checkmark {
+  background-color: var(--color-primary, #14b8a6);
+  border-color: var(--color-primary, #14b8a6);
+}
+
+.checkmark:after {
+  content: "";
+  position: absolute;
+  display: none;
+  left: 5px;
+  top: 1px;
+  width: 5px;
+  height: 10px;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.custom-checkbox input:checked ~ .checkmark:after {
+  display: block;
+}
+
+.checkbox-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 8px;
+}
+
+.font-medium { font-weight: 500; color: var(--color-text-primary, #1e293b); }
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-5px); }
+  to { opacity: 1; transform: translateY(0); }
+}</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>true</has_preview>
+        <id>widget_hrs_booking_step3</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {  }]]></link>
+        <name>Widget HRS Booking Step3</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function() {
+  // --- ARCHITECT FIX: GLOBAL SCOPE ---
+  // Define userId here so it is available to BOTH the init block and the save block.
+  var userId = gs.getUserID(); 
+  
+  /* 1. INITIAL LOAD: PRE-POPULATE */
+  if (!input) {
+    data.form = {};
+    
+    // PRIORITY 1: Check URL for Guest ID (Draft State)
+    var urlGuestId = $sp.getParameter('guest_id');
+    var guestGR = new GlideRecord('x_1844390_d_mei_0_hotel_user');
+    
+    // Determine which record to load
+    var foundRecord = false;
+    
+    if (urlGuestId) {
+      if (guestGR.get(urlGuestId)) {
+        foundRecord = true;
+      }
+    } else if (userId) {
+      // Fallback: Check if logged-in user has a profile
+      guestGR.addQuery('sys_user', userId);
+      guestGR.setLimit(1);
+      guestGR.query();
+      if (guestGR.next()) {
+        foundRecord = true;
+      } else {
+        // Fallback: Pre-fill from Sys User table
+        var userGR = new GlideRecord('sys_user');
+        if (userGR.get(userId)) {
+          data.form.first_name = userGR.getValue('first_name');
+          data.form.last_name = userGR.getValue('last_name');
+          data.form.email = userGR.getValue('email');
+          data.form.mobile_phone = userGR.getValue('mobile_phone');
+        }
+      }
+    }
+
+    // MAP DATA TO FORM (Rehydration)
+    if (foundRecord) {
+      data.form.first_name = guestGR.getValue('first_name');
+      data.form.last_name = guestGR.getValue('last_name');
+      data.form.email = guestGR.getValue('email');
+      data.form.mobile_phone = guestGR.getValue('mobile_phone');
+      
+      // Preferences
+      data.form.special_requests = guestGR.getValue('special_requests');
+      data.form.dietary_str = guestGR.getValue('special_dietary_requirements') || "";
+      data.form.accessibility_str = guestGR.getValue('accessibility_features') || "";
+    }
+  }
+
+  /* 2. SUBMIT HANDLER (Upsert) */
+  if (input && input.action === 'save_guest') {
+    var f = input.form;
+    
+    if (!f.first_name || !f.last_name || !f.email) {
+      data.error = "Missing required fields.";
+      return;
+    }
+
+    var targetGuest = new GlideRecord('x_1844390_d_mei_0_hotel_user');
+    
+    // Security/Logic Check: Use ID if provided, otherwise check Email
+    if (f.guest_id && targetGuest.get(f.guest_id)) {
+        // UPDATE specific record
+    } else {
+        // Check by Email to prevent duplicates
+        targetGuest.addQuery('email', f.email);
+        targetGuest.setLimit(1);
+        targetGuest.query();
+        if (!targetGuest.next()) {
+            targetGuest.initialize(); // Insert new if not found
+        }
+    }
+
+    targetGuest.first_name = f.first_name;
+    targetGuest.last_name = f.last_name;
+    targetGuest.email = f.email;
+    targetGuest.mobile_phone = f.mobile_phone;
+    targetGuest.special_requests = f.special_requests;
+    targetGuest.special_dietary_requirements = f.dietary_str;
+    targetGuest.accessibility_features = f.accessibility_str;
+    
+    // --- NOW WORKING: Link Sys User if logged in ---
+    if (userId) {
+        targetGuest.sys_user = userId; 
+    }
+
+    if (targetGuest.isNewRecord()) {
+        data.guest_id = targetGuest.insert();
+    } else {
+        targetGuest.update();
+        data.guest_id = targetGuest.getUniqueValue();
+    }
+  }
+
+})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-28 06:02:58</sys_created_on>
+        <sys_id>397be0d6838232105d6894b6feaad3d8</sys_id>
+        <sys_mod_count>4</sys_mod_count>
+        <sys_name>Widget HRS Booking Step3</sys_name>
+        <sys_package display_value="Velara" source="x_1844390_d_mei_0">2945d42fc311b2104f493eec0501317a</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Velara">2945d42fc311b2104f493eec0501317a</sys_scope>
+        <sys_update_name>sp_widget_397be0d6838232105d6894b6feaad3d8</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-29 09:44:30</sys_updated_on>
+        <template><![CDATA[<div class="hrs-booking-step3">
+  
+  <div class="step-header">
+    <h2>Guest Information</h2>
+    <p>Who is the primary guest for this reservation?</p>
+  </div>
+
+  <form name="guestForm" ng-submit="c.submitGuest()" novalidate>
+    
+    <div class="section-card">
+      <h3 class="card-title">Primary Guest</h3>
+      
+      <div class="form-grid">
+        <div class="form-group">
+          <label class="form-label">First Name <span class="text-error">*</span></label>
+          <input type="text" class="input" 
+                 ng-model="c.data.form.first_name" 
+                 placeholder="John" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Last Name <span class="text-error">*</span></label>
+          <input type="text" class="input" 
+                 ng-model="c.data.form.last_name" 
+                 placeholder="Doe" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Email Address <span class="text-error">*</span></label>
+          <input type="email" class="input" 
+                 ng-model="c.data.form.email" 
+                 placeholder="john@example.com" required>
+          <small class="form-hint">Confirmation will be sent to this address</small>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Phone Number <span class="text-error">*</span></label>
+          <input type="tel" class="input" 
+                 ng-model="c.data.form.mobile_phone" 
+                 placeholder="+63 (555) 123-4567" required>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-card mt-8">
+      <h3 class="card-title">Preferences & Requests</h3>
+
+      <div class="form-group">
+        <label class="form-label">Special Requests (Optional)</label>
+        <textarea class="input textarea" 
+                  ng-model="c.data.form.special_requests" 
+                  maxlength="500"
+                  placeholder="E.g., early check-in, high floor, crib for baby, etc."></textarea>
+        <div class="char-counter text-right">
+          {{c.data.form.special_requests.length || 0}} / 500
+        </div>
+      </div>
+
+      <div class="expandable-section" ng-class="{'expanded': c.flags.dietary}">
+        <label class="custom-checkbox trigger-checkbox">
+          <input type="checkbox" ng-model="c.flags.dietary">
+          <span class="checkmark"></span>
+          <span class="checkbox-text font-medium">I have special dietary requirements</span>
+        </label>
+
+        <div class="expanded-content" ng-show="c.flags.dietary">
+          <p class="form-label mt-4">Select all that apply:</p>
+          <div class="checkbox-grid">
+            <label class="custom-checkbox" ng-repeat="opt in c.options.dietary">
+              <input type="checkbox" ng-model="opt.selected">
+              <span class="checkmark"></span>
+              <span class="checkbox-text">{{opt.label}}</span>
+            </label>
+          </div>
+          <div class="form-group mt-4">
+            <textarea class="input" ng-model="c.data.form.dietary_notes" 
+                      placeholder="Describe specific requirements..."></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="expandable-section mt-4" ng-class="{'expanded': c.flags.accessibility}">
+        <label class="custom-checkbox trigger-checkbox">
+          <input type="checkbox" ng-model="c.flags.accessibility">
+          <span class="checkmark"></span>
+          <span class="checkbox-text font-medium">I need special accessibility features</span>
+        </label>
+
+        <div class="expanded-content" ng-show="c.flags.accessibility">
+          <div class="checkbox-grid mt-4">
+            <label class="custom-checkbox" ng-repeat="opt in c.options.accessibility">
+              <input type="checkbox" ng-model="opt.selected">
+              <span class="checkmark"></span>
+              <span class="checkbox-text">{{opt.label}}</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="form-actions mt-8">
+      <div ng-if="c.serverError" class="alert alert-danger mb-4">
+        {{c.serverError}}
+      </div>
+
+      <button type="submit" class="button button-primary full-width" ng-disabled="c.submitting">
+        <span ng-if="!c.submitting">Continue to Review <i class="fa fa-arrow-right ml-2"></i></span>
+        <span ng-if="c.submitting"><i class="fa fa-spinner fa-spin"></i> Saving...</span>
+      </button>
+    </div>
+
+  </form>
+</div>]]></template>
+    </sp_widget>
+    <sys_es_latest_script action="INSERT_OR_UPDATE">
+        <id>397be0d6838232105d6894b6feaad3d8</id>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-28 06:02:58</sys_created_on>
+        <sys_id>b57ba8d6838232105d6894b6feaad33c</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-28 06:02:58</sys_updated_on>
+        <table>sp_widget</table>
+        <use_es_latest>true</use_es_latest>
+    </sys_es_latest_script>
+</record_update>

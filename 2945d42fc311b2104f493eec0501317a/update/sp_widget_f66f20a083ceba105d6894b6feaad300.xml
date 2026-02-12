@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function($location, $scope, $rootScope) {
+  var c = this;
+
+  // 1. INITIALIZE FROM URL (Fixes the "Double Click" / State issue)
+  c.data.viewMode = $location.search().view || 'grid';
+  c.data.sortBy = $location.search().sort || 'match';
+  
+  // Placeholders
+  c.data.start = 0;
+  c.data.end = 0;
+  c.data.totalCount = 0;
+
+  // 2. Handle Sort
+  c.updateSort = function() {
+    $location.search('sort', c.data.sortBy);
+  };
+
+  // 3. Handle View Toggle
+  c.setView = function(mode) {
+    if (c.data.viewMode === mode) return; // Prevent duplicate clicks
+    
+    c.data.viewMode = mode;
+    $location.search('view', mode);
+    
+    // Broadcast change to Grid immediately
+    $rootScope.$broadcast('hrs.view.updated', mode);
+  };
+  
+  // ... (Keep the rest of your updateCounts/Event listeners) ...
+  // === HELPER: Update Local State ===
+  function updateCounts(counts) {
+    if (counts && counts.start !== undefined) {
+      c.data.start = counts.start;
+      c.data.end = counts.end;
+      c.data.totalCount = counts.total;
+    }
+  }
+
+  $rootScope.$on('hrs.results.count', function(event, counts) {
+    $scope.$evalAsync(function() { updateCounts(counts); });
+  });
+  
+  if ($rootScope.hrsData) { updateCounts($rootScope.hrsData); }
+};]]></client_script>
+        <controller_as>c</controller_as>
+        <css>/* Toolbar Container */
+.hrs-toolbar-container {
+  background-color: var(--color-background);
+  padding: var(--space-8) var(--space-16);
+  border-bottom: 1px solid var(--color-border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap; /* Allow wrapping on small screens */
+  gap: var(--space-12);
+  border-radius: 8px 8px 0 0; /* Optional: smooth top corners if placed above grid */
+}
+
+/* 1. Results Count */
+.results-text {
+  font-family: var(--font-primary);
+  font-size: var(--size-body);
+  color: var(--color-text-secondary);
+}
+
+.results-text strong {
+  color: var(--color-text-primary);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* 2. Controls Group (Sort + View) */
+.toolbar-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-16);
+}
+
+/* Custom Select Styling */
+.select-container {
+  position: relative;
+  min-width: 180px;
+}
+
+.sort-select {
+  appearance: none; /* Remove native arrow */
+  -webkit-appearance: none;
+  padding-right: 32px; /* Space for custom arrow */
+  background-color: var(--color-surface);
+  height: 40px; /* Consistent height with buttons */
+  font-size: var(--size-small);
+  cursor: pointer;
+}
+
+.select-icon {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 10px;
+  color: var(--color-text-secondary);
+  pointer-events: none;
+}
+
+/* View Toggles */
+/* View Toggles - Tweaked for correct density */
+.view-toggle {
+  display: flex;
+  align-items: center; /* Critical for vertical centering */
+  gap: 4px; /* Reduced gap for cohesive grouping */
+  background-color: var(--color-surface);
+  padding: 4px; /* INCREASED from 2px to 4px for better visual balance */
+  border-radius: 8px;
+  border: 1px solid var(--color-border);
+  height: auto; /* Let content dictate height + padding */
+}
+
+.toggle-btn {
+  width: 36px; 
+  height: 36px;
+  border: none !important;
+  box-shadow: none !important;
+  color: var(--color-text-secondary);
+  border-radius: 6px; /* Smooth corners inside the container */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  padding: 0;
+}
+
+.toggle-btn:hover {
+  background-color: var(--color-background);
+  color: var(--color-primary);
+}
+
+.toggle-btn.active {
+  background-color: var(--color-primary-light);
+  color: var(--color-primary-dark);
+  font-weight: 600;
+}
+
+/* Responsive: Stack on Mobile */
+@media (max-width: 768px) {
+  .hrs-toolbar-container {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .toolbar-controls {
+    width: 100%;
+    justify-content: space-between;
+  }
+  
+  .select-container {
+    flex-grow: 1; /* Dropdown takes available space */
+  }
+}</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>true</has_preview>
+        <id>widget_hrs_room_toolbar</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {  }]]></link>
+        <name>Widget HRS Room Toolbar</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function() {
+  /* Initial State */
+  
+  // Get initial Sort from URL or default
+  data.sortBy = $sp.getParameter('sort') || 'match';
+  
+  // Get initial View from URL or default
+  data.viewMode = $sp.getParameter('view') || 'grid';
+  
+  // Placeholder counts (The Grid widget typically broadcasts the actual numbers)
+  // For now, we can fetch total room count from DB to show "of Y rooms"
+  var ga = new GlideAggregate('x_1844390_d_mei_0_room');
+  ga.addAggregate('COUNT');
+  ga.query();
+  var total = 0;
+  if (ga.next()) {
+    total = ga.getAggregate('COUNT');
+  }
+  
+  data.totalCount = total;
+  data.resultCount = total; // Initially showing all until filtered
+})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-22 19:50:51</sys_created_on>
+        <sys_id>f66f20a083ceba105d6894b6feaad300</sys_id>
+        <sys_mod_count>5</sys_mod_count>
+        <sys_name>Widget HRS Room Toolbar</sys_name>
+        <sys_package display_value="Velara" source="x_1844390_d_mei_0">2945d42fc311b2104f493eec0501317a</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Velara">2945d42fc311b2104f493eec0501317a</sys_scope>
+        <sys_update_name>sp_widget_f66f20a083ceba105d6894b6feaad300</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-23 14:15:28</sys_updated_on>
+        <template><![CDATA[<div class="hrs-toolbar-container">
+  
+  <div class="toolbar-results">
+    <span class="results-text">
+      Showing <strong>{{c.data.start}} - {{c.data.end}}</strong> of <strong>{{c.data.totalCount}}</strong> rooms
+    </span>
+  </div>
+
+  <div class="toolbar-controls">
+    
+    <div class="sort-wrapper">
+      <label for="sort_by" class="sr-only">Sort By</label>
+      <div class="select-container">
+        <select id="sort_by" 
+                class="input sort-select" 
+                ng-model="c.data.sortBy" 
+                ng-change="c.updateSort()">
+          <option value="newest">Newest</option>
+          <option value="price_asc">Price: Low to High</option>
+          <option value="price_desc">Price: High to Low</option>
+          <option value="match">Best Match</option>
+        </select>
+        <i class="fa fa-chevron-down select-icon"></i>
+      </div>
+    </div>
+
+    <div class="view-toggle">
+      <button type="button" 
+              class="button button-icon-secondary toggle-btn" 
+              ng-class="{'active': c.data.viewMode === 'grid'}"
+              ng-click="c.setView('grid')"
+              aria-label="Grid View">
+        <i class="fa fa-th-large"></i>
+      </button>
+      <button type="button" 
+              class="button button-icon-secondary toggle-btn" 
+              ng-class="{'active': c.data.viewMode === 'list'}"
+              ng-click="c.setView('list')"
+              aria-label="List View">
+        <i class="fa fa-list"></i>
+      </button>
+    </div>
+    
+  </div>
+
+</div>]]></template>
+    </sp_widget>
+    <sys_es_latest_script action="INSERT_OR_UPDATE">
+        <id>f66f20a083ceba105d6894b6feaad300</id>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-22 19:50:51</sys_created_on>
+        <sys_id>b66f20a083ceba105d6894b6feaad306</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-22 19:50:51</sys_updated_on>
+        <table>sp_widget</table>
+        <use_es_latest>true</use_es_latest>
+    </sys_es_latest_script>
+</record_update>

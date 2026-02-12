@@ -1,0 +1,787 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function($location, $scope, $window, spUtil) {
+  var c = this;
+  c.submitting = false;
+
+  // 1. Navigation Helper
+  c.editStep = function(target) {
+    var p = c.data.params;
+    var idsString = (p.room_ids && Array.isArray(p.room_ids)) ? p.room_ids.join(',') : (p.room_ids || '');
+
+    $location.search({
+      id: $location.search().id, 
+      step: target,
+      check_in: p.check_in,
+      check_out: p.check_out,
+      guests: p.guests,
+      adults: p.adults,
+      children: p.children,
+      rooms: p.rooms,
+      room_ids: idsString, 
+      guest_id: p.guest_id,
+      discount: p.discount
+    });
+  };
+
+  // 2. Start Over Action
+  c.goHome = function() {
+    $location.search({ 
+      id: $location.search().id,
+      step: 'dates'
+    });
+  };
+
+  // 3. Confirm Booking
+  c.confirmBooking = function() {
+    if(!c.agreed) return; 
+
+    c.submitting = true;
+    
+    // ACTION: Send the ROBUST data.params back to the server
+    c.server.get({
+      action: 'confirm_booking',
+      params: c.data.params,
+      pricing: c.data.pricing
+    }).then(function(r) {
+      if (r.data.success) {
+        // Redirect to Success Page with ALL IDs
+        $window.location.href = "?id=hrs_booking_success&sys_ids=" + r.data.all_ids;
+      } else {
+        c.submitting = false;
+        alert("We couldn't process your booking. Please ensure your dates and room selection are valid.");
+      }
+    });
+  };
+};]]></client_script>
+        <controller_as>c</controller_as>
+        <css>/* --- GLOBAL SCOPE ENFORCEMENT --- */
+.hrs-booking-step4 {
+  max-width: 1000px;
+  margin: 0 auto;
+  width: 100%;
+  font-family: var(--font-primary); 
+  color: var(--color-text-primary);
+}
+
+.step-header {
+  text-align: center;
+  margin-bottom: var(--space-32);
+}
+
+.step-header h2 { margin-bottom: var(--space-4); }
+.step-header p { color: var(--color-text-secondary); margin: 0; }
+
+/* --- EMPTY STATE (Theme Aligned) --- */
+.state-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 400px;
+}
+
+.empty-card {
+  text-align: center;
+  background: var(--color-surface);
+  padding: var(--space-32);
+  border-radius: 12px;
+  box-shadow: var(--shadow-level-2);
+  max-width: 480px;
+  border: 1px solid var(--color-border);
+}
+
+/* Updated Icon Circle to be Cleaner */
+.icon-circle {
+  width: 80px; height: 80px;
+  background: var(--color-background);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto var(--space-16);
+  color: var(--color-text-light);
+  font-size: 32px;
+}
+
+/* --- NEW: GRAYED OUT / NEUTRAL STATE --- */
+.icon-circle.icon-circle-gray {
+  background: #F3F4F6;       /* Neutral Gray Background */
+  color: #9CA3AF;            /* Muted Gray Icon */
+  border: 1px solid #E5E7EB; /* Subtle Border */
+}
+
+/* Warning Variant (Kept in case needed later, but not used in empty state now) */
+.icon-circle.icon-circle-warning {
+  background: rgba(255, 193, 7, 0.1); 
+  color: var(--color-warning);
+}
+
+.empty-card h3 { 
+  margin-bottom: var(--space-8);
+  font-size: var(--size-h2);
+  font-weight: var(--font-weight-semibold);
+}
+
+.empty-card p { 
+  color: var(--color-text-secondary); 
+  line-height: var(--line-body); 
+  margin-bottom: 0; 
+  font-size: var(--size-body);
+}
+
+/* --- GRID LAYOUT --- */
+.review-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: var(--space-24);
+}
+
+@media (max-width: 900px) {
+  .review-grid { grid-template-columns: 1fr; }
+}
+
+/* --- CARDS --- */
+.section-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: var(--space-20);
+  box-shadow: var(--shadow-level-1);
+}
+
+.card-header-flex {
+  display: flex; justify-content: space-between; align-items: center;
+  padding-bottom: var(--space-12);
+  border-bottom: 1px solid var(--color-border);
+  margin-bottom: var(--space-16);
+}
+
+.card-title-sm {
+  margin: 0;
+  font-size: var(--size-h3);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-primary);
+}
+
+.btn-link {
+  background: none; border: none; padding: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--size-small);
+  text-decoration: underline; cursor: pointer;
+  font-family: var(--font-primary);
+  transition: color 0.2s;
+}
+.btn-link:hover { color: var(--color-primary); }
+
+/* --- DETAILS --- */
+.room-highlight {
+  font-family: var(--font-primary);
+  font-size: var(--size-h3);
+  font-weight: var(--font-weight-semibold);
+  margin: 0 0 var(--space-4) 0;
+  color: var(--color-primary-dark);
+}
+
+.room-highlight-item {
+  margin-bottom: var(--space-4);
+  padding-bottom: var(--space-4);
+}
+
+.detail-row {
+  display: flex; justify-content: space-between;
+  margin-bottom: var(--space-8);
+  font-size: var(--size-body);
+}
+.detail-row .label { color: var(--color-text-secondary); }
+.detail-row .value { font-weight: var(--font-weight-medium); color: var(--color-text-primary); text-align: right; }
+
+.guest-name { 
+  font-weight: var(--font-weight-bold); 
+  margin-bottom: var(--space-4); 
+  font-size: var(--size-h3);
+}
+
+.contact-item { 
+  font-size: var(--size-body); 
+  color: var(--color-text-secondary); 
+  margin-bottom: var(--space-2); 
+  display: flex; align-items: center; gap: var(--space-4);
+}
+
+.request-list {
+  margin: 0; padding-left: 20px;
+  font-size: var(--size-small);
+  color: var(--color-text-secondary);
+  line-height: var(--line-body);
+}
+
+/* --- PRICE CARD --- */
+.price-card { background: #F8FAFC; }
+
+.price-row {
+  display: flex; justify-content: space-between;
+  margin-bottom: var(--space-8);
+  font-size: var(--size-body);
+  color: var(--color-text-primary);
+}
+
+.price-row.discount { color: var(--color-success); }
+
+.divider { height: 1px; background: var(--color-border); margin: var(--space-16) 0; }
+
+.price-total {
+  display: flex; justify-content: space-between; align-items: center;
+  font-weight: var(--font-weight-bold);
+  font-size: var(--size-h2);
+  color: var(--color-primary);
+}
+
+.price-note {
+  text-align: right; font-size: var(--size-small);
+  color: var(--color-text-secondary); margin-top: 4px;
+}
+
+/* --- POLICY CARD --- */
+.policy-card {
+  background: rgba(255, 193, 7, 0.08); 
+  border: 1px solid rgba(255, 193, 7, 0.3);
+  border-radius: 12px; 
+  padding: var(--space-8); 
+  display: flex;
+  gap: var(--space-6);
+  align-items: flex-start;
+}
+
+.policy-icon-wrapper {
+  width: var(--icon-lg);
+  height: var(--icon-lg);
+  background: rgba(255, 193, 7, 0.2);
+  border-radius: 50%;
+  color: #B45309;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  font-size: var(--icon-sm);
+}
+
+.policy-text { display: flex; flex-direction: column; gap: var(--space-2); }
+.policy-text strong { 
+  display: block; 
+  color: #92400E; 
+  font-size: var(--size-body); 
+  font-weight: var(--font-weight-semibold);
+}
+.policy-text p { 
+  margin: 0; 
+  font-size: var(--size-small); 
+  color: #B45309; 
+}
+
+/* Non-Refundable */
+.policy-card.policy-warning {
+  background: rgba(239, 68, 68, 0.08);
+  border-color: rgba(239, 68, 68, 0.3);
+}
+.policy-card.policy-warning .policy-icon-wrapper {
+  background: rgba(239, 68, 68, 0.15);
+  color: var(--color-error);
+}
+.policy-card.policy-warning strong,
+.policy-card.policy-warning strong.text-danger { color: var(--color-error); }
+.policy-card.policy-warning p { color: var(--color-text-secondary); }
+
+/* --- FOOTER --- */
+.footer-section {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: var(--space-24);
+  margin-top: var(--space-32);
+}
+
+.action-buttons {
+  display: flex; gap: var(--space-16); margin-top: var(--space-24);
+}
+.btn-back { flex: 3; }
+.btn-confirm { flex: 7; }
+
+/* UTILS */
+.mt-3 { margin-top: var(--space-6); } 
+.mt-4 { margin-top: var(--space-8); }
+.mt-6 { margin-top: var(--space-12); }
+.mt-8 { margin-top: var(--space-16); }
+
+/* Custom Checkbox */
+.custom-checkbox { display: flex; align-items: flex-start; cursor: pointer; }
+.custom-checkbox input { display: none; }
+.checkmark { 
+  height: 20px; width: 20px; 
+  border: 1px solid var(--color-border); 
+  border-radius: 4px; 
+  margin-right: 12px; 
+  display: inline-block; 
+  flex-shrink: 0;
+  position: relative;
+  background: white;
+  transition: all 0.2s;
+}
+.custom-checkbox input:checked ~ .checkmark { 
+  background: var(--color-primary); 
+  border-color: var(--color-primary); 
+}
+.checkmark:after {
+  content: ""; position: absolute; display: none;
+  left: 6px; top: 2px; width: 5px; height: 10px;
+  border: solid white; border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.custom-checkbox input:checked ~ .checkmark:after { display: block; }</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>true</has_preview>
+        <id>widget_hrs_booking_step4</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {  }]]></link>
+        <name>Widget HRS Booking Step4</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function() {
+  // --- ARCHITECT: SAFE INITIALIZATION ---
+  data.valid = true;
+  data.loading = false;
+  
+  data.room_list = []; 
+  data.guest = {};
+  data.dates = {};
+  data.pricing = {};
+  data.params = {};
+
+  // HELPER: Robust Integer Parsing
+  function getSafeInt(val, def) {
+    if (val === undefined || val === null || val === '') return def;
+    var parsed = parseInt(val, 10);
+    return isNaN(parsed) ? def : parsed;
+  }
+
+  try {
+    /* 1. INPUT PARSING (ROBUST) */
+    var inputP = (input && input.params) ? input.params : {};
+    
+    var p_check_in = inputP.check_in || $sp.getParameter('check_in');
+    var p_check_out = inputP.check_out || $sp.getParameter('check_out');
+    var p_guest_id = inputP.guest_id || $sp.getParameter('guest_id');
+    var p_rooms_count = inputP.rooms || $sp.getParameter('rooms');
+    
+    // --- Room IDs Parsing ---
+    var p_room_ids_raw = inputP.room_ids || $sp.getParameter('room_ids');
+    var roomIDArray = [];
+    if (p_room_ids_raw) {
+       if (Array.isArray(p_room_ids_raw)) {
+           roomIDArray = p_room_ids_raw;
+       } else if (typeof p_room_ids_raw === 'string') {
+           roomIDArray = p_room_ids_raw.split(',');
+       } else {
+           roomIDArray.push(p_room_ids_raw.toString());
+       }
+    } else {
+       var p_room_id_single = inputP.room_id || $sp.getParameter('room_id');
+       if (p_room_id_single) roomIDArray.push(p_room_id_single);
+    }
+
+    // --- Strict parsing for Adults/Children ---
+    var raw_adults = (inputP.adults !== undefined && inputP.adults !== null) ? inputP.adults : $sp.getParameter('adults');
+    var raw_children = (inputP.children !== undefined && inputP.children !== null) ? inputP.children : $sp.getParameter('children');
+    var raw_guests = (inputP.guests !== undefined && inputP.guests !== null) ? inputP.guests : $sp.getParameter('guests');
+
+    data.params = {
+      check_in: p_check_in,
+      check_out: p_check_out,
+      room_ids: roomIDArray, 
+      guest_id: p_guest_id,
+      rooms: getSafeInt(p_rooms_count, 1),
+      guests: getSafeInt(raw_guests, 1),
+      adults: getSafeInt(raw_adults, 1),    
+      children: getSafeInt(raw_children, 0), 
+      discount: inputP.discount || $sp.getParameter('discount')
+    };
+
+    /* 2. VALIDATION */
+    if (data.params.room_ids.length === 0 || !data.params.guest_id) {
+      data.valid = false;
+      return; 
+    }
+
+    // A. FETCH ROOMS
+    var totalRatePerNight = 0;
+    var roomGR = new GlideRecord('x_1844390_d_mei_0_room');
+    roomGR.addQuery('sys_id', 'IN', data.params.room_ids);
+    roomGR.query();
+    
+    while (roomGR.next()) {
+      var rObj = {
+        sys_id: roomGR.getUniqueValue(),
+        name: roomGR.getValue('name'),
+        rate: parseFloat(roomGR.getValue('room_rate')) || 0
+      };
+      data.room_list.push(rObj);
+      totalRatePerNight += rObj.rate;
+    }
+
+    if (data.room_list.length === 0) {
+      data.valid = false;
+      return;
+    }
+
+    // B. FETCH GUEST
+    if (data.valid) {
+      var guestGR = new GlideRecord('x_1844390_d_mei_0_hotel_user');
+      if (guestGR.get(data.params.guest_id)) {
+        data.guest = {
+          first_name: guestGR.getValue('first_name'),
+          last_name: guestGR.getValue('last_name'),
+          email: guestGR.getValue('email'),
+          mobile_phone: guestGR.getValue('mobile_phone'),
+          special_requests: guestGR.getValue('special_requests'),
+          dietary: guestGR.getValue('special_dietary_requirements'),
+          accessibility: guestGR.getValue('accessibility_features')
+        };
+        data.guest.hasRequests = (data.guest.special_requests || data.guest.dietary || data.guest.accessibility);
+      } else {
+        data.valid = false;
+        return;
+      }
+    }
+
+    // C. CALCULATE FINANCIALS & DATES
+    if (data.valid && data.params.check_in && data.params.check_out) {
+      var start = new GlideDateTime(data.params.check_in + " 00:00:00");
+      var end = new GlideDateTime(data.params.check_out + " 00:00:00");
+      var duration = GlideDateTime.subtract(start, end);
+      var nights = Math.ceil(duration.getNumericValue() / 86400000);
+      if (nights < 1) nights = 1;
+
+      var now = new GlideDateTime();
+      var cancelDT = new GlideDateTime(start);
+      cancelDT.addDaysLocalTime(-3); 
+
+      var isNonRefundable = cancelDT.before(now);
+      var cancelText = isNonRefundable ? "Non-Refundable (Within 72hr window)" : cancelDT.getDate().getByFormat('MMMM dd, yyyy');
+
+      data.dates = {
+        check_in: data.params.check_in,
+        check_out: data.params.check_out,
+        nights: nights,
+        cancellation_display: cancelText,
+        is_non_refundable: isNonRefundable 
+      };
+
+      // Financials
+      var subtotal = totalRatePerNight * nights; 
+      if (data.room_list.length === 1 && data.params.rooms > 1) {
+        subtotal = (totalRatePerNight * data.params.rooms) * nights;
+      }
+
+      var taxAmount = subtotal * 0.10;
+      var discountAmount = 0;
+      if (data.params.rooms >= 3 || data.params.discount == 'true') {
+        discountAmount = subtotal * 0.15;
+      }
+
+      var grandTotal = subtotal + taxAmount - discountAmount;
+
+      data.pricing = {
+        subtotal_raw: subtotal,
+        tax_raw: taxAmount,
+        discount_raw: discountAmount,
+        total_raw: grandTotal,
+        formatted_subtotal: "$" + subtotal.toFixed(2),
+        formatted_tax: "$" + taxAmount.toFixed(2),
+        formatted_discount: "$" + discountAmount.toFixed(2),
+        formatted_total: "$" + grandTotal.toFixed(2),
+        formatted_avg: "$" + (grandTotal / nights).toFixed(2)
+      };
+    }
+
+    /* 3. CONFIRMATION ACTION */
+    if (input && input.action === 'confirm_booking') {
+      var p = data.params; 
+      var price = input.pricing; 
+      var createdIDs = [];
+
+      var roomCount = p.rooms;
+      var totalAdults = p.adults;
+      var totalChildren = p.children;
+
+      // --- ARCHITECT FIX: RESOLVE SYS_USER ---
+      // We must link the reservation to a sys_user, not the hotel_user profile.
+      // 1. Default to logged-in user (Self-Service)
+      var targetSysUser = gs.getUserID();
+      
+      // 2. Optional: If profile has a linked user (e.g. Admin booked for someone else)
+      var profileGR = new GlideRecord('x_1844390_d_mei_0_hotel_user');
+      if (profileGR.get(p.guest_id)) {
+          var linkedUser = profileGR.getValue('sys_user');
+          if (linkedUser) {
+              targetSysUser = linkedUser;
+          }
+      }
+      // ---------------------------------------
+
+      // Guest Distribution Logic
+      var baseAdults = Math.floor(totalAdults / roomCount);
+      var extraAdults = totalAdults % roomCount;
+      var baseChildren = Math.floor(totalChildren / roomCount);
+      var extraChildren = totalChildren % roomCount;
+      
+      // Recalculate duration
+      var startDt = new GlideDateTime(p.check_in + " 00:00:00");
+      var endDt = new GlideDateTime(p.check_out + " 00:00:00");
+      var diff = GlideDateTime.subtract(startDt, endDt);
+      var calcNights = Math.ceil(diff.getNumericValue() / 86400000);
+      if(calcNights < 1) calcNights = 1;
+
+      for (var i = 0; i < roomCount; i++) {
+        var targetRoomID = (p.room_ids.length > i) ? p.room_ids[i] : p.room_ids[0];
+        var assignedAdults = baseAdults + (i < extraAdults ? 1 : 0);
+        var assignedChildren = baseChildren + (i < extraChildren ? 1 : 0);
+
+        var res = new GlideRecord('x_1844390_d_mei_0_reservation');
+        res.initialize();
+        
+        // Correctly set the Reference field to sys_user
+        res.setValue('guest', targetSysUser); 
+        
+        res.setValue('room', targetRoomID); 
+        res.setValue('check_in_date', p.check_in);
+        res.setValue('check_out_date', p.check_out);
+        res.setValue('days', calcNights); 
+        res.setValue('status', 'confirmed');
+        res.setValue('adults', assignedAdults);
+        res.setValue('children', assignedChildren);
+        
+        if (price.discount_raw > 0) {
+          res.setValue('discount', 15);
+        }
+        
+        var sysId = res.insert();
+        if (sysId) {
+            createdIDs.push(sysId);
+        }
+      }
+      
+      if (createdIDs.length > 0) {
+          data.success = true;
+          data.main_id = createdIDs[0];
+          data.all_ids = createdIDs.join(',');
+      } else {
+          data.success = false;
+          gs.addErrorMessage("Reservation failed validation rules.");
+      }
+    }
+    
+  } catch (e) {
+    data.valid = false;
+    data.success = false;
+    gs.error("Booking Widget Error: " + e.message);
+  }
+})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-28 16:28:01</sys_created_on>
+        <sys_id>3d8a3ede83c272105d6894b6feaad35a</sys_id>
+        <sys_mod_count>26</sys_mod_count>
+        <sys_name>Widget HRS Booking Step4</sys_name>
+        <sys_package display_value="Velara" source="x_1844390_d_mei_0">2945d42fc311b2104f493eec0501317a</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Velara">2945d42fc311b2104f493eec0501317a</sys_scope>
+        <sys_update_name>sp_widget_3d8a3ede83c272105d6894b6feaad35a</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-01-01 04:23:12</sys_updated_on>
+        <template><![CDATA[<div class="hrs-booking-step4">
+  
+  <div ng-if="c.data.loading" class="state-container text-center p-5">
+    <i class="fa fa-spinner fa-spin fa-3x text-primary"></i>
+    <p class="mt-4 text-secondary">Finalizing your reservation details...</p>
+  </div>
+
+  <div ng-if="!c.data.loading && !c.data.valid" class="state-container empty-state">
+    <div class="empty-card">
+      <div class="icon-circle icon-circle-gray">
+        <i class="fa fa-clock-o"></i>
+      </div>
+      
+      <h3>Session Timed Out</h3>
+      <p>To ensure real-time availability and pricing, reservation sessions expire after inactivity. Please restart your search to view the latest offers.</p>
+      
+      <button class="button button-primary mt-6" ng-click="c.goHome()">
+        Start New Booking
+      </button>
+    </div>
+  </div>
+
+  <div class="content-wrapper" ng-if="!c.data.loading && c.data.valid">
+    
+    <div class="step-header">
+      <h2>Review & Pay</h2>
+      <p>Please review your details before confirming.</p>
+    </div>
+
+    <div class="review-grid">
+      <div class="review-col-main">
+        
+        <div class="section-card">
+          <div class="card-header-flex">
+            <h3 class="card-title-sm">Booking Details</h3>
+            <button class="btn-link" ng-click="c.editStep('dates')">Edit</button>
+          </div>
+          
+          <div class="room-names-wrapper mb-4">
+             <div ng-repeat="r in c.data.room_list" class="room-highlight-item">
+               <h4 class="room-highlight">{{r.name}}</h4>
+             </div>
+          </div>
+
+          <div class="detail-group">
+            <div class="detail-row">
+              <span class="label">Check-in</span>
+              <span class="value">{{c.data.dates.check_in}}</span>
+            </div>
+            <div class="detail-row">
+              <span class="label">Check-out</span>
+              <span class="value">{{c.data.dates.check_out}}</span>
+            </div>
+            <div class="detail-row">
+              <span class="label">Duration</span>
+              <span class="value">{{c.data.dates.nights}} Night(s)</span>
+            </div>
+            <div class="detail-row">
+              <span class="label">Configuration</span>
+              <span class="value text-primary"><strong>{{c.data.params.rooms}} Room(s)</strong>, {{c.data.params.guests}} Guest(s)</span>
+            </div>
+            <div class="detail-row">
+              <span class="label">Breakdown</span>
+              <span class="value" style="color: #64748b;">
+                {{c.data.params.adults}} Adult(s), {{c.data.params.children}} Child(ren)
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-card mt-6">
+          <div class="card-header-flex">
+            <h3 class="card-title-sm">Primary Guest</h3>
+            <button class="btn-link" ng-click="c.editStep('guest')">Edit</button>
+          </div>
+          <div class="guest-info-block">
+            <div class="guest-name">{{c.data.guest.first_name}} {{c.data.guest.last_name}}</div>
+            <div class="guest-contact">
+              <div class="contact-item"><i class="fa fa-envelope"></i> {{c.data.guest.email}}</div>
+              <div class="contact-item"><i class="fa fa-phone"></i> {{c.data.guest.mobile_phone}}</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-card mt-6" ng-if="c.data.guest.hasRequests">
+          <div class="card-header-flex">
+            <h3 class="card-title-sm">Special Requests</h3>
+            <button class="btn-link" ng-click="c.editStep('guest')">Edit</button>
+          </div>
+          <ul class="request-list">
+            <li ng-if="c.data.guest.special_requests">"{{c.data.guest.special_requests}}"</li>
+            <li ng-if="c.data.guest.dietary"><strong>Dietary:</strong> {{c.data.guest.dietary}}</li>
+            <li ng-if="c.data.guest.accessibility"><strong>Accessibility:</strong> {{c.data.guest.accessibility}}</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="review-col-sidebar">
+        <div class="section-card price-card">
+          <h3 class="card-title-sm">Payment Summary</h3>
+          <div class="price-body">
+            <div class="price-row">
+              <span>Room Rate <small class="text-secondary">(Total)</small></span>
+              <span>{{c.data.pricing.formatted_subtotal}}</span>
+            </div>
+            <div class="price-row">
+              <span>Taxes & Fees <small class="text-secondary">(10%)</small></span>
+              <span>{{c.data.pricing.formatted_tax}}</span>
+            </div>
+            <div class="price-row discount" ng-if="c.data.pricing.discount_raw > 0">
+              <span>Group Discount <small>(15%)</small></span>
+              <span>-{{c.data.pricing.formatted_discount}}</span>
+            </div>
+            <div class="divider"></div>
+            <div class="price-total">
+              <span>Total</span>
+              <span class="total-amount">{{c.data.pricing.formatted_total}}</span>
+            </div>
+            <div class="price-note">
+              Avg. {{c.data.pricing.formatted_avg}} /night
+            </div>
+          </div>
+        </div>
+
+        <div class="policy-card mt-6" ng-class="{'policy-warning': c.data.dates.is_non_refundable}">
+          <div class="policy-icon-wrapper">
+            <i class="fa" ng-class="c.data.dates.is_non_refundable ? 'fa-lock' : 'fa-info'"></i>
+          </div>
+          
+          <div class="policy-text">
+            <div ng-if="!c.data.dates.is_non_refundable">
+              <strong>Free Cancellation</strong>
+              <p>Cancel before <span class="text-dark">{{c.data.dates.cancellation_display}}</span> for a full refund.</p>
+            </div>
+            <div ng-if="c.data.dates.is_non_refundable">
+              <strong class="text-danger">Non-Refundable</strong>
+              <p>This booking is within the 72-hour window. Cancellations are not eligible for a refund.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-section mt-8">
+      <div class="legal-checks">
+        <label class="custom-checkbox">
+          <input type="checkbox" ng-model="c.agreed">
+          <span class="checkmark"></span>
+          <span class="checkbox-text">
+            I agree to the <a href="?id=hrs_terms" target="_blank">Terms & Conditions</a> <span class="text-error">*</span>
+          </span>
+        </label>
+        <label class="custom-checkbox mt-3">
+          <input type="checkbox" ng-model="c.promo">
+          <span class="checkmark"></span>
+          <span class="checkbox-text">I want to receive promotional emails and offers</span>
+        </label>
+      </div>
+      
+      <div class="action-buttons">
+        <button class="button button-secondary btn-back" ng-click="c.editStep('guest')">Back</button>
+        <button class="button button-primary btn-confirm" 
+                ng-click="c.confirmBooking()" 
+                ng-disabled="!c.agreed || c.submitting">
+          <span ng-if="!c.submitting">Confirm Booking</span>
+          <span ng-if="c.submitting"><i class="fa fa-spinner fa-spin"></i> Processing...</span>
+        </button>
+      </div>
+    </div>
+
+  </div>
+</div>]]></template>
+    </sp_widget>
+    <sys_es_latest_script action="INSERT_OR_UPDATE">
+        <id>3d8a3ede83c272105d6894b6feaad35a</id>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-28 16:28:01</sys_created_on>
+        <sys_id>fd8a3ede83c272105d6894b6feaad35f</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-28 16:28:01</sys_updated_on>
+        <table>sp_widget</table>
+        <use_es_latest>true</use_es_latest>
+    </sys_es_latest_script>
+</record_update>

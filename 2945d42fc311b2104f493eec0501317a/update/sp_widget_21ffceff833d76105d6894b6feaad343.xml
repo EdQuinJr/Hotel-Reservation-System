@@ -1,0 +1,290 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function() {
+  /* widget controller */
+  var c = this;
+};]]></client_script>
+        <controller_as>c</controller_as>
+        <css>/* Container &amp; Header */
+.hrs-recent-reservations {
+  padding: 0; /* Let table flush with edges */
+  overflow: hidden; /* Contains the table borders */
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-6) var(--space-8);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.card-title {
+  margin: 0;
+  font-size: var(--size-h3);
+}
+
+/* Table Styling Overrides */
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.hrs-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.hrs-table th {
+  background-color: var(--color-background);
+  color: var(--color-text-secondary);
+  font-size: var(--size-label);
+  text-transform: uppercase;
+  letter-spacing: var(--letter-loose);
+  padding: var(--space-4) var(--space-8);
+  border-bottom: 1px solid var(--color-border);
+  font-weight: var(--font-weight-bold);
+  text-align: left;
+}
+
+.hrs-table td {
+  padding: var(--space-4) var(--space-8);
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text-primary);
+  font-size: var(--size-body);
+  vertical-align: middle;
+}
+
+.hrs-table tr:last-child td {
+  border-bottom: none;
+}
+
+.hrs-table tr:hover {
+  background-color: var(--color-background); /* Subtle hover from theme */
+}
+
+/* Specific Columns */
+.primary-cell {
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-primary-dark);
+}
+
+.text-right {
+  text-align: right;
+}
+
+/* Status Badges - Revised for Visual Hierarchy */
+
+/* 1. CONFIRMED: Stronger Green to signal "Definite &amp; Secure" */
+.badge-confirmed {
+  background-color: rgba(16, 185, 129, 0.2); /* Increased opacity from 0.1 */
+  color: #065F46; /* Darker green (Emerald-800) for higher contrast */
+  border: 1px solid rgba(16, 185, 129, 0.4); /* Border adds definition */
+  font-weight: var(--font-weight-bold);
+}
+
+/* 2. COMPLETED: Brand Teal to signal "Successful Journey" */
+/* Replaces the "Disabled Gray" look */
+.badge-completed {
+  background-color: var(--color-primary-light); /* Using your Brand Light Token */
+  color: var(--color-primary-dark); /* Using your Brand Dark Token */
+  border: 1px solid rgba(13, 148, 136, 0.3); /* Subtle teal border */
+  font-weight: var(--font-weight-medium);
+}
+
+/* 3. CANCELLED: Red (Error) - Kept standard */
+.badge-cancelled {
+  background-color: rgba(239, 68, 68, 0.15);
+  color: var(--color-error);
+  border: 1px solid rgba(239, 68, 68, 0.2);
+}
+
+/* 4. PENDING: Yellow (Warning) - Kept standard */
+.badge-pending {
+  background-color: rgba(255, 193, 7, 0.15);
+  color: #B45309; /* Darker yellow/orange for readability */
+  border: 1px solid rgba(255, 193, 7, 0.3);
+}
+
+.badge-pending {
+  background-color: rgba(255, 193, 7, 0.15);
+  color: var(--color-warning);
+}
+
+/* Action Button Sizing */
+.button-sm {
+  width: 32px;
+  height: 32px;
+  font-size: var(--size-small);
+}
+
+/* Empty State Styling */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-24) var(--space-8);
+  text-align: center;
+}
+
+.empty-icon {
+  font-size: var(--icon-xl);
+  color: var(--color-text-light);
+  margin-bottom: var(--space-4);
+}
+
+.empty-text {
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-6);
+  font-size: var(--size-body);
+}</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>true</has_preview>
+        <id>widget_hrs_recent_reservations</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {  }]]></link>
+        <name>Widget Hrs Recent Reservations</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function() {
+  /* Data Initialization */
+  data.reservations = [];
+  var userId = gs.getUserID();
+  
+  // Query: User's Active Reservations (Limit 5)
+  var gr = new GlideRecord('x_1844390_d_mei_0_reservation');
+  gr.addQuery('guest', userId); 
+  gr.orderByDesc('sys_created_on'); 
+  gr.setLimit(5);
+  gr.query();
+  
+  while (gr.next()) {
+    var res = {};
+    res.sys_id = gr.getUniqueValue();
+    
+    // --- ARCHITECT FIX: LOGIC FOR ACTIVITY VS ROOM ---
+    if (!gr.activity.nil()) {
+        res.name = gr.getDisplayValue('activity'); 
+        res.type = 'Activity'; 
+    } else {
+        res.name = gr.getDisplayValue('room') || "Unknown Room"; 
+        res.type = 'Room';
+    }
+
+    // --- ROUTING LOGIC (Standardized) ---
+    // Directs user to the Booking Success / Ticket View page
+    res.targetUrl = "?id=hrs_booking_success&sys_id=" + res.sys_id;
+    
+    // Dates
+    res.check_in = gr.getDisplayValue('check_in_date');
+    res.check_out = gr.getDisplayValue('check_out_date');
+    
+    // Status Logic
+    var status = gr.getValue('status'); 
+    res.statusLabel = gr.getDisplayValue('status'); 
+    
+    switch (status) {
+      case 'confirmed':
+        res.statusClass = 'badge-confirmed';
+        break;
+      case 'completed':
+        res.statusClass = 'badge-completed';
+        break;
+      case 'cancelled':
+        res.statusClass = 'badge-cancelled';
+        break;
+      default:
+        res.statusClass = 'badge-pending'; 
+    }
+    
+    data.reservations.push(res);
+  }
+})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-20 18:57:13</sys_created_on>
+        <sys_id>21ffceff833d76105d6894b6feaad343</sys_id>
+        <sys_mod_count>4</sys_mod_count>
+        <sys_name>Widget Hrs Recent Reservations</sys_name>
+        <sys_package display_value="Velara" source="x_1844390_d_mei_0">2945d42fc311b2104f493eec0501317a</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Velara">2945d42fc311b2104f493eec0501317a</sys_scope>
+        <sys_update_name>sp_widget_21ffceff833d76105d6894b6feaad343</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-02-12 03:46:22</sys_updated_on>
+        <template><![CDATA[<div class="hrs-recent-reservations card">
+  <div class="card-header">
+    <h3 class="card-title">Recent Reservations</h3>
+    <a href="?id=hrs_my_reservations" class="button button-tertiary">View All</a>
+  </div>
+
+  <div class="table-responsive" ng-if="c.data.reservations.length > 0">
+    <table class="hrs-table">
+      <thead>
+        <tr>
+          <th>Service</th> 
+          <th>Check-in</th>
+          <th>Check-out</th>
+          <th>Status</th>
+          <th class="text-right">Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr ng-repeat="res in c.data.reservations">
+          <td class="primary-cell">
+            <i class="fa" ng-class="{'fa-ticket': res.type == 'Activity', 'fa-bed': res.type == 'Room'}" aria-hidden="true" style="margin-right: 5px; color: #666;"></i>
+            <span class="room-name">{{res.name}}</span>
+          </td>
+          
+          <td>{{res.check_in}}</td>
+          <td>{{res.check_out}}</td>
+          
+          <td>
+            <span class="badge" ng-class="res.statusClass">
+              {{res.statusLabel}}
+            </span>
+          </td>
+          
+          <td class="text-right">
+            <a ng-href="{{res.targetUrl}}" 
+               class="button button-icon-secondary button-sm" 
+               aria-label="View details for {{res.name}}">
+              <i class="fa fa-chevron-right"></i>
+            </a>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="empty-state" ng-if="c.data.reservations.length === 0">
+    <div class="empty-icon">
+      <i class="fa fa-calendar-o"></i>
+    </div>
+    <p class="empty-text">No reservations yet.</p>
+    <a href="?id=hrs_room_availability" class="button button-primary">
+      Create First Booking
+    </a>
+  </div>
+</div>]]></template>
+    </sp_widget>
+    <sys_es_latest_script action="INSERT_OR_UPDATE">
+        <id>21ffceff833d76105d6894b6feaad343</id>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-20 18:57:13</sys_created_on>
+        <sys_id>2dffc233837d76105d6894b6feaad38d</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-20 18:57:13</sys_updated_on>
+        <table>sp_widget</table>
+        <use_es_latest>true</use_es_latest>
+    </sys_es_latest_script>
+</record_update>

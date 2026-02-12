@@ -1,0 +1,803 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function($scope, $window, spUtil, $rootScope, $location) {
+  var c = this;
+
+  // --- INITIALIZATION ---
+  c.viewMode = $location.search().view || 'grid';
+  c.showModal = false;    
+  c.selectedRoom = {};    
+
+  // 1. Listen for View Changes
+  $rootScope.$on('hrs.view.updated', function(evt, mode) {
+    c.viewMode = mode;
+  });
+
+  // 2. STATE PERSISTENCE & BROADCAST
+  var itemsPerPage = 9; 
+  var currentPage = c.data.pagination.currentPage;
+  var currentCount = c.data.rooms.length;
+  
+  var startRange = ((currentPage - 1) * itemsPerPage) + 1;
+  var endRange = startRange + currentCount - 1;
+  if (currentCount === 0) { startRange = 0; endRange = 0; }
+
+  $rootScope.hrsData = {
+    start: startRange,
+    end: endRange,
+    total: c.data.pagination.totalItems
+  };
+  $rootScope.$broadcast('hrs.results.count', $rootScope.hrsData);
+
+  // --- MODAL LOGIC ---
+  c.openDetails = function(room) {
+    c.selectedRoom = room;
+    c.showModal = true;
+    angular.element('body').css('overflow', 'hidden'); 
+  };
+
+  c.closeModal = function() {
+    c.showModal = false;
+    c.selectedRoom = {};
+    angular.element('body').css('overflow', ''); 
+  };
+
+  // --- ARCHITECT FIX: INTELLIGENT HANDOVER ---
+  // Captures current search context (Dates, Guests) and passes them to the Booking Wizard
+  c.bookRoom = function(room) {
+    c.closeModal();
+    
+    var currentParams = $location.search();
+    var url = '?id=hrs_new_reservation';
+    
+    // 1. Pass the selected room
+    url += '&room_id=' + room.sys_id; 
+    
+    // 2. Pass existing date filters
+    if (currentParams.check_in) url += '&check_in=' + currentParams.check_in;
+    if (currentParams.check_out) url += '&check_out=' + currentParams.check_out;
+    if (currentParams.rooms) url += '&rooms=' + currentParams.rooms;
+
+    // 3. GUEST LOGIC (Smart Defaults)
+    // If specific breakdown exists, pass it. Otherwise, assume "Guests" = "Adults"
+    if (currentParams.adults || currentParams.children) {
+        if (currentParams.adults) url += '&adults=' + currentParams.adults;
+        if (currentParams.children) url += '&children=' + currentParams.children;
+        if (currentParams.guests) url += '&guests=' + currentParams.guests;
+    } 
+    else {
+        // Default Behavior: If user just picked "3 Guests", assume 3 Adults, 0 Children
+        var g = currentParams.guests || 1;
+        url += '&guests=' + g;
+        url += '&adults=' + g; 
+        url += '&children=0';
+    }
+
+    $window.location.href = url;
+  };
+
+  // =======================================================
+  // 5. TOGGLE WISHLIST
+  // =======================================================
+  c.toggleWishlist = function(room, $event) {
+    if ($event) $event.stopPropagation(); 
+    
+    room.isWishlisted = !room.isWishlisted;
+    
+    c.server.get({
+      action: 'toggle_wishlist',
+      room_id: room.sys_id
+    }).then(function(r) {
+      // Silent update
+    });
+  };
+  
+  // Cleanup
+  $scope.$on('$destroy', function() {
+    angular.element('body').css('overflow', ''); 
+  });
+};]]></client_script>
+        <controller_as>c</controller_as>
+        <css>/* GRID LAYOUT */
+.hrs-grid-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 3 Columns Desktop */
+  gap: var(--space-12);
+  margin-bottom: var(--space-24);
+	padding-top: 16px;
+}
+
+/* CARD BASE */
+.room-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--shadow-level-2);
+  transition: all 0.25s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.room-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-level-4);
+}
+
+/* MEDIA SECTION */
+.card-media {
+  position: relative;
+  width: 100%;
+  height: 200px;
+}
+
+.media-img {
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  transition: filter 0.3s ease;
+}
+
+.room-card:hover .media-img {
+  filter: brightness(1.05); /* Brightness increase on hover */
+}
+
+.wishlist-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 36px;
+  height: 36px;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+  border: none;
+  color: var(--color-text-light);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  transition: all 0.2s;
+  box-shadow: var(--shadow-level-1);
+}
+
+.wishlist-btn.active {
+  color: var(--color-error); /* Heart Red */
+}
+
+.wishlist-btn:hover {
+  transform: scale(1.1);
+}
+
+/* AVAILABILITY BADGES */
+.card-badges {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+}
+
+.status-badge {
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: var(--size-label);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.badge-available { background: #ECFDF5; color: #047857; border: 1px solid #A7F3D0; }
+.badge-occupied { background: #F3F4F6; color: #4B5563; border: 1px solid #E5E7EB; }
+.badge-maintenance { background: #FEF2F2; color: #B91C1C; border: 1px solid #FECACA; }
+
+/* CONTENT SECTION */
+.card-content {
+  padding: var(--space-12);
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.room-title {
+  margin: 0 0 4px 0;
+  font-size: var(--size-h3);
+  color: var(--color-text-primary);
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.room-title:hover {
+  color: var(--color-primary);
+}
+
+.room-meta {
+  font-size: var(--size-small);
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-8);
+}
+
+.room-desc {
+  font-size: var(--size-body);
+  color: var(--color-text-secondary);
+  display: -webkit-box;
+  -webkit-line-clamp: 2; /* Truncate after 2 lines */
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-bottom: var(--space-12);
+  flex-grow: 1;
+}
+
+.content-footer {
+  margin-top: auto;
+  border-top: 1px solid var(--color-border);
+  padding-top: var(--space-12);
+}
+
+.price-tag {
+  margin-bottom: var(--space-8);
+}
+
+.amount {
+  font-size: var(--size-h2);
+  font-weight: 800;
+  color: var(--color-primary-dark);
+}
+
+.unit {
+  font-size: var(--size-small);
+  color: var(--color-text-light);
+}
+
+/* --- COMPACT BUTTON GROUP --- */
+.button-group {
+  display: flex;
+  gap: var(--space-4);
+  margin-top: var(--space-8);
+}
+
+.btn-half {
+  flex: 1;
+  justify-content: center;
+  
+  /* OVERRIDE: Make buttons compact */
+  min-height: 36px;       /* Reduced from global 44px */
+  padding: 0 var(--space-4); /* Tighter padding */
+  font-size: 13px;        /* Slightly smaller text */
+  line-height: 1;         /* Tighter line height */
+}
+
+/* LIST VIEW OVERRIDE (Toggled by ng-class) */
+/* --- LIST VIEW OVERRIDES --- */
+.list-view {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+
+.list-view .room-card {
+  flex-direction: row; /* Side-by-side */
+  /* CRITICAL FIX: Remove fixed height, use min-height */
+  height: auto; 
+  min-height: 220px;
+}
+
+.list-view .card-media {
+  /* Fix width of image section */
+  width: 300px;
+  flex-shrink: 0; /* Prevent image squishing */
+  height: auto;   /* Match parent height */
+  min-height: 200px;
+}
+
+.list-view .card-content {
+  justify-content: space-between; /* Spread content out */
+}
+
+.list-view .room-desc {
+  /* Show description in list view (remove truncation if desired, or increase lines) */
+  -webkit-line-clamp: 3; 
+  margin-bottom: var(--space-16);
+  display: block; /* Ensure it's visible */
+}
+
+/* Fix Button Group in List View to not be cut off */
+.list-view .content-footer {
+  border-top: none; /* Cleaner look for list */
+  padding-top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* Price left, Buttons right */
+  flex-wrap: wrap;
+  gap: var(--space-12);
+}
+
+.list-view .price-tag {
+  margin-bottom: 0; /* Align with buttons */
+}
+
+.list-view .button-group {
+  margin-top: 0;
+  width: auto; /* Let buttons take natural width */
+  flex-shrink: 0;
+}
+
+/* Mobile Fallback for List View */
+@media (max-width: 768px) {
+  .list-view .room-card {
+    flex-direction: column;
+  }
+  .list-view .card-media {
+    width: 100%;
+    height: 200px;
+  }
+  .list-view .content-footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .list-view .button-group {
+    width: 100%;
+  }
+}
+
+/* MODAL STYLES (Basic) */
+/* --- MODAL OVERLAY ARCHITECTURE --- */
+.velara-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(15, 23, 42, 0.6); /* Dark Slate dimming */
+  backdrop-filter: blur(4px); /* Modern glass blur effect */
+  z-index: 9999; /* Highest priority */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-16);
+  animation: fadeIn 0.2s ease-out;
+}
+
+.velara-modal-wrapper {
+  width: 100%;
+  max-width: 900px; /* Limits width on large screens */
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* --- MODAL CONTENT STYLING --- */
+.velara-modal {
+  background: var(--color-surface);
+  border-radius: 12px;
+  box-shadow: var(--shadow-level-4);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  max-height: 90vh; /* Ensures it fits in viewport */
+}
+
+.modal-header {
+  padding: var(--space-12) var(--space-16);
+  border-bottom: 1px solid var(--color-border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--color-surface);
+}
+
+.modal-header h3 {
+  margin: 0;
+  font-size: var(--size-h3);
+  color: var(--color-text-primary);
+}
+
+.close-btn {
+  background: transparent;
+  border: none;
+  font-size: var(--icon-md);
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+  transition: all 0.2s;
+}
+
+.close-btn:hover {
+  background-color: var(--color-background);
+  color: var(--color-error);
+}
+
+.modal-body {
+  padding: var(--space-24);
+  overflow-y: auto; /* Allows internal scrolling if content is long */
+}
+
+/* --- FIXED IMAGE CSS --- */
+.modal-hero-img {
+  display: block;
+  width: 100%;
+  height: 300px; /* Fixed height for consistency */
+  object-fit: cover; /* Prevents stretching */
+  border-radius: 8px;
+  margin-bottom: var(--space-24);
+  box-shadow: var(--shadow-level-2);
+}
+
+/* --- GRID LAYOUT --- */
+.modal-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr; /* Main content vs Sidebar */
+  gap: var(--space-24);
+}
+
+.amenities-list {
+  list-style: none;
+  padding: 0;
+  margin-top: var(--space-8);
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* 2 columns for amenities */
+  gap: var(--space-4);
+}
+
+.amenities-list li {
+  font-size: var(--size-body);
+  color: var(--color-text-secondary);
+}
+
+/* Sidebar Box */
+.price-box {
+  background: var(--color-background);
+  padding: var(--space-16);
+  border-radius: 12px;
+  border: 1px solid var(--color-border);
+}
+
+.price-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: var(--space-8);
+  font-size: var(--size-small);
+  color: var(--color-text-secondary);
+}
+
+.price-row .val {
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+  font-size: var(--size-body);
+}
+
+.price-row .amount {
+  font-size: var(--size-h3);
+  color: var(--color-primary-dark);
+}
+
+/* --- BUTTON GROUP ADJUSTMENT (Requested Fix) --- */
+.button-group {
+  display: flex;
+  gap: var(--space-4);
+  margin-top: var(--space-8);
+}
+
+.btn-half {
+  flex: 1;
+  justify-content: center;
+  /* COMPACT STYLING */
+  min-height: 36px !important; /* Force smaller height */
+  padding: 0 var(--space-4);
+  font-size: var(--size-small); /* Smaller text */
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.98); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .modal-grid { grid-template-columns: 1fr; }
+  .amenities-list { grid-template-columns: 1fr; }
+  .modal-hero-img { height: 200px; }
+}</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>true</has_preview>
+        <id>widget_hrs_room_cards_grid</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {  }]]></link>
+        <name>Widget HRS Room Cards Grid</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function() {
+  // --- ARCHITECT: SHARED VARIABLES ---
+  var userId = gs.getUserID();
+  var table = 'x_1844390_d_mei_0_room';
+
+  /* =========================================
+     1. INPUT HANDLER (Write Logic)
+     ========================================= */
+  if (input && input.action == 'toggle_wishlist') {
+    // Security: Only allow logged-in users
+    if (!userId) return;
+
+    var wishGR = new GlideRecord('x_1844390_d_mei_0_wishlist');
+    wishGR.addQuery('guest', userId);
+    wishGR.addQuery('room', input.room_id);
+    wishGR.setLimit(1);
+    wishGR.query();
+
+    if (wishGR.next()) {
+      // Record exists? DELETE it (Toggle Off)
+      wishGR.deleteRecord();
+      data.op = 'deleted';
+    } else {
+      // Record missing? CREATE it (Toggle On)
+      wishGR.initialize();
+      wishGR.guest = userId;
+      wishGR.room = input.room_id;
+      wishGR.insert();
+      data.op = 'inserted';
+    }
+    return; // Stop processing to keep response light
+  }
+
+  /* =========================================
+     2. DATA INITIALIZATION (Read Logic)
+     ========================================= */
+  
+  // Get URL Params
+  var checkIn = $sp.getParameter('check_in');
+  var checkOut = $sp.getParameter('check_out');
+  var guests = parseInt($sp.getParameter('guests')) || 1;
+  var minPrice = parseInt($sp.getParameter('min_price')) || 0;
+  var maxPrice = parseInt($sp.getParameter('max_price')) || 10000;
+  var types = $sp.getParameter('types') ? $sp.getParameter('types').split(',') : [];
+  var sortBy = $sp.getParameter('sort') || 'match';
+  var page = parseInt($sp.getParameter('p')) || 1;
+  var itemsPerPage = 9;
+  
+  /* 3. AVAILABILITY LOGIC (The Filter) */
+  var bookedRooms = [];
+  
+  if (checkIn && checkOut) {
+    var resGR = new GlideRecord('x_1844390_d_mei_0_reservation');
+    resGR.addQuery('status', 'IN', 'confirmed,checked_in'); 
+    resGR.addQuery('check_in_date', '<', checkOut); 
+    resGR.addQuery('check_out_date', '>', checkIn);
+    resGR.query();
+    while (resGR.next()) {
+      bookedRooms.push(resGR.getValue('room'));
+    }
+  } else if ($sp.getParameter('availability') == 'now') {
+    var today = new GlideDate();
+    var tomorrow = new GlideDate(); tomorrow.addDaysLocalTime(1);
+    var resNow = new GlideRecord('x_1844390_d_mei_0_reservation');
+    resNow.addQuery('status', 'IN', 'confirmed,checked_in');
+    resNow.addQuery('check_in_date', '<', tomorrow);
+    resNow.addQuery('check_out_date', '>', today);
+    resNow.query();
+    while (resNow.next()) {
+      bookedRooms.push(resNow.getValue('room'));
+    }
+  }
+
+  /* 4. WISHLIST READ LOGIC */
+  var myWishlist = [];
+  if (userId) {
+    var loadWish = new GlideRecord('x_1844390_d_mei_0_wishlist');
+    loadWish.addQuery('guest', userId);
+    loadWish.query();
+    while(loadWish.next()) {
+      myWishlist.push(loadWish.getValue('room'));
+    }
+  }
+
+  /* 5. BUILD MAIN ROOM QUERY */
+  var roomGR = new GlideRecord(table);
+  roomGR.addQuery('active', true);
+  
+  if (bookedRooms.length > 0) {
+    roomGR.addQuery('sys_id', 'NOT IN', bookedRooms);
+  }
+  
+  roomGR.addQuery('room_rate', '>=', minPrice);
+  roomGR.addQuery('room_rate', '<=', maxPrice);
+  roomGR.addQuery('capacity', '>=', guests);
+  if (types.length > 0) {
+    roomGR.addQuery('type', 'IN', types);
+  }
+  
+  if (sortBy === 'price_asc') roomGR.orderBy('room_rate');
+  else if (sortBy === 'price_desc') roomGR.orderByDesc('room_rate');
+  else if (sortBy === 'newest') roomGR.orderByDesc('sys_created_on');
+  
+  /* 6. PAGINATION & EXECUTION */
+  roomGR.query();
+  var totalCount = roomGR.getRowCount();
+  
+  var startRow = (page - 1) * itemsPerPage;
+  var endRow = startRow + itemsPerPage;
+  roomGR.chooseWindow(startRow, endRow);
+  roomGR.query();
+  
+  /* 7. PROCESS RESULTS */
+  data.rooms = [];
+  while (roomGR.next()) {
+    var room = {};
+    room.sys_id = roomGR.getUniqueValue();
+    room.name = roomGR.getValue('name');
+    room.short_desc = roomGR.getValue('short_description');
+    room.description = roomGR.getValue('description');
+    room.price = parseFloat(roomGR.getValue('room_rate'));
+    room.formatted_price = "$" + room.price;
+    room.type = roomGR.getDisplayValue('type');
+    room.bed = roomGR.getValue('bed_configuration');
+    room.capacity = roomGR.getValue('capacity');
+    room.status = roomGR.getValue('room_status');
+    
+    // Image Logic
+    room.image = "x_1844390_d_mei_0.room_placeholder.png"; 
+    var att = new GlideRecord('sys_attachment');
+    att.addQuery('table_sys_id', room.sys_id);
+    att.setLimit(1);
+    att.query();
+    if (att.next()) {
+      room.image = "/" + att.getValue('sys_id') + ".iix";
+    }
+    
+    room.isWishlisted = (myWishlist.indexOf(room.sys_id) > -1);
+    
+    var rawAmenities = roomGR.getValue('key_amenities') || "";
+    room.amenities = rawAmenities.split(/\r?\n/).filter(function(a){ return a.trim() !== ""; });
+    
+    if (room.status == 'maintenance') {
+      room.badgeLabel = 'Maintenance';
+      room.badgeClass = 'badge-maintenance';
+    } else if (bookedRooms.indexOf(room.sys_id) > -1 || room.status == 'occupied') {
+      room.badgeLabel = 'Occupied';
+      room.badgeClass = 'badge-occupied';
+    } else {
+      room.badgeLabel = 'Available';
+      room.badgeClass = 'badge-available';
+    }
+    
+    data.rooms.push(room);
+  }
+  
+  /* 8. BROADCAST METADATA */
+  data.pagination = {
+    currentPage: page,
+    totalPages: Math.ceil(totalCount / itemsPerPage),
+    totalItems: totalCount
+  };
+  
+})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-23 09:34:22</sys_created_on>
+        <sys_id>02eb67a483863e105d6894b6feaad3ca</sys_id>
+        <sys_mod_count>13</sys_mod_count>
+        <sys_name>Widget HRS Room Cards Grid</sys_name>
+        <sys_package display_value="Velara" source="x_1844390_d_mei_0">2945d42fc311b2104f493eec0501317a</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Velara">2945d42fc311b2104f493eec0501317a</sys_scope>
+        <sys_update_name>sp_widget_02eb67a483863e105d6894b6feaad3ca</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-31 06:55:49</sys_updated_on>
+        <template><![CDATA[<div class="hrs-grid-container" ng-class="{'list-view': c.viewMode === 'list'}">
+  
+  <div ng-if="c.data.rooms.length === 0" class="no-results">
+    <i class="fa fa-search"></i>
+    <h3>No rooms found</h3>
+    <p>Try adjusting your search criteria.</p>
+  </div>
+
+  <div class="room-card" ng-repeat="room in c.data.rooms">
+    
+    <div class="card-media">
+      <div class="media-img" ng-style="{'background-image': 'url(' + room.image + ')'}"></div>
+      <div class="card-badges">
+        <span class="status-badge" ng-class="room.badgeClass">{{room.badgeLabel}}</span>
+      </div>
+      <button class="wishlist-btn" 
+              ng-class="{'active': room.isWishlisted}" 
+              ng-click="c.toggleWishlist(room, $event)"
+              aria-label="Add to Wishlist">
+        <i class="fa" ng-class="room.isWishlisted ? 'fa-heart' : 'fa-heart-o'"></i>
+      </button>
+    </div>
+
+    <div class="card-content">
+      <div class="content-header">
+        <h3 class="room-title" ng-click="c.openDetails(room)">{{room.name}}</h3>
+        <div class="room-meta">
+          <span><i class="fa fa-bed"></i> {{room.bed}}</span>
+          <span class="separator">|</span>
+          <span><i class="fa fa-users"></i> Up to {{room.capacity}}</span>
+        </div>
+      </div>
+      
+      <p class="room-desc">{{room.short_desc}}</p>
+      
+      <div class="content-footer">
+        <div class="price-tag">
+          <span class="amount">{{room.formatted_price}}</span>
+          <span class="unit">per night</span>
+        </div>
+        
+        <div class="button-group">
+          <button class="button button-secondary btn-half" ng-click="c.openDetails(room)">View Details</button>
+          <button class="button button-primary btn-half" ng-click="c.bookRoom(room)">Book Now</button>
+        </div>
+      </div>
+    </div>
+    
+  </div> </div> <div class="velara-modal-overlay" ng-if="c.showModal">
+  <div class="velara-modal-wrapper">
+    
+    <div class="velara-modal" ng-click="$event.stopPropagation()">
+      
+      <div class="modal-header">
+        <h3>{{c.selectedRoom.name}}</h3>
+        <button class="close-btn" ng-click="c.closeModal()" aria-label="Close">
+          <i class="fa fa-times"></i>
+        </button>
+      </div>
+      
+      <div class="modal-body">
+        <img ng-src="{{c.selectedRoom.image}}" class="modal-hero-img" alt="{{c.selectedRoom.name}}">
+        
+        <div class="modal-grid">
+          <div class="modal-main">
+            <h4>Description</h4>
+            <div ng-bind-html="c.selectedRoom.description" class="text-content"></div>
+            
+            <h4 class="mt-4">Key Amenities</h4>
+            <ul class="amenities-list">
+              <li ng-repeat="item in c.selectedRoom.amenities">
+                <i class="fa fa-check-circle text-primary"></i> {{item}}
+              </li>
+            </ul>
+          </div>
+          
+          <div class="modal-sidebar">
+            <div class="price-box">
+              <div class="price-row">
+                <span class="label">Price</span>
+                <span class="val amount">{{c.selectedRoom.formatted_price}}</span>
+              </div>
+              <div class="price-row">
+                <span class="label">Capacity</span>
+                <span class="val">{{c.selectedRoom.capacity}} Guests</span>
+              </div>
+              <button class="button button-primary full-width mt-4" ng-click="c.bookRoom(c.selectedRoom)">
+                Book This Room
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+    </div>
+  </div>
+</div>]]></template>
+    </sp_widget>
+    <sys_es_latest_script action="INSERT_OR_UPDATE">
+        <id>02eb67a483863e105d6894b6feaad3ca</id>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-23 09:34:22</sys_created_on>
+        <sys_id>0eeb6fa483863e105d6894b6feaad3f7</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-23 09:34:22</sys_updated_on>
+        <table>sp_widget</table>
+        <use_es_latest>true</use_es_latest>
+    </sys_es_latest_script>
+</record_update>

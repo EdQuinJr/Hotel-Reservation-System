@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function() {
+  /* widget controller */
+  var c = this;
+};]]></client_script>
+        <controller_as>c</controller_as>
+        <css>/* Widget-Specific Styles consuming Velara Theme Tokens */
+
+.hrs-hero {
+  position: relative;
+  height: 400px; /* Requirement: 400px desktop height */
+  width: 100%;
+  border-radius: 12px; /* Consistent with .card radius */
+  overflow: hidden;
+  margin-bottom: var(--space-16);
+  box-shadow: var(--shadow-level-3);
+  display: flex;
+  align-items: center; /* Vertically center content */
+}
+
+/* BACKGROUND LAYER */
+.hero-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  z-index: 1;
+}
+
+/* OVERLAY LAYER */
+/* Requirement: Teal Gradient + Semi-transparent dark overlay */
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  /* Gradient logic: Mix primary teal with the required dark overlay rgba(30, 41, 59, 0.3) */
+  background: linear-gradient(
+    135deg,
+    rgba(20, 184, 166, 0.85), /* --color-primary with opacity */
+    rgba(13, 148, 136, 0.9),  /* --color-primary-dark with opacity */
+    rgba(30, 41, 59, 0.3)     /* The specific dark overlay requirement */
+  );
+  z-index: 2;
+}
+
+/* CONTENT LAYER */
+.hero-content {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  padding: 0 var(--space-24); /* Requirement: --space-24 padding */
+  max-width: 1200px; 
+  margin: 0 auto;
+}
+
+.hero-text-container {
+  max-width: 600px; /* Optimal reading width */
+}
+
+/* TYPOGRAPHY OVERRIDES FOR HERO CONTEXT */
+/* Text must be white to contrast with the dark/teal overlay */
+
+.hero-greeting {
+  /* Inherits h1 styles but overrides color for dark background */
+  color: #FFFFFF; 
+  margin-bottom: var(--space-4);
+  text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.highlight {
+  font-weight: var(--font-weight-black);
+}
+
+.hero-subheading {
+  /* Inherits h2 styles but overrides color */
+  color: rgba(255, 255, 255, 0.95);
+  font-weight: var(--font-weight-medium);
+  margin-bottom: var(--space-12);
+}
+
+/* ACTION BUTTONS */
+.hero-actions {
+  display: flex;
+  gap: var(--space-4); /* 8px gap */
+}
+
+/* Specific styling for the secondary button on hero background */
+/* Specific styling for the secondary button on hero background */
+/* Needs to be visible against teal, so we use a "Glass" effect */
+.hero-btn-secondary {
+  color: #FFFFFF !important;
+  border: 1px solid rgba(255, 255, 255, 0.5); /* Explicit border width */
+  background: rgba(255, 255, 255, 0.1); 
+  backdrop-filter: blur(4px);
+  /* Add transition for smooth hover effect */
+  transition: all 0.2s ease-in-out;
+}
+
+/* FIX: Force white text on hover to override global 'a' tag styles */
+.button-primary:hover {
+  background: var(--color-primary-dark);
+  color: #FFFFFF !important; 
+  text-decoration: none !important; 
+  box-shadow: var(--shadow-level-3);
+}
+
+/* CORRECTED CSS for Secondary Button Hover */
+.hero-btn-secondary:hover {
+  /* 1. Make background brighter/more opaque */
+  background: rgba(255, 255, 255, 0.25) !important;
+  
+  /* 2. Remove underline explicitly */
+  text-decoration: none !important;
+  
+  /* 3. Make border fully solid white */
+  border-color: #FFFFFF !important;
+  
+  /* 4. Add shadow for depth */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+  
+  /* 5. Keep text white */
+  color: #FFFFFF !important;
+  
+  /* 6. Slight movement up */
+  transform: translateY(-1px);
+}</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>true</has_preview>
+        <id>widget_hrs_hero_home</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {  }]]></link>
+        <name>HRS Hero Home</name>
+        <option_schema/>
+        <public>true</public>
+        <roles/>
+        <script><![CDATA[(function() {
+  /* Populate User Data for Greeting */
+  var user = gs.getUser();
+  data.firstName = user.getFirstName();
+  
+  // Fallback if first name is empty (e.g. for Admin sometimes)
+  if (!data.firstName) {
+    data.firstName = user.getDisplayName();
+  }
+})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-20 08:37:07</sys_created_on>
+        <sys_id>4602ccb783f936105d6894b6feaad321</sys_id>
+        <sys_mod_count>7</sys_mod_count>
+        <sys_name>HRS Hero Home</sys_name>
+        <sys_package display_value="Velara" source="x_1844390_d_mei_0">2945d42fc311b2104f493eec0501317a</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Velara">2945d42fc311b2104f493eec0501317a</sys_scope>
+        <sys_update_name>sp_widget_4602ccb783f936105d6894b6feaad321</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-20 09:03:36</sys_updated_on>
+        <template><![CDATA[<section class="hrs-hero" aria-label="Welcome Section">
+  <div class="hero-background" 
+       style="background-image: url('x_1844390_d_mei_0.hero_home.png');">
+    <div class="hero-overlay"></div>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-text-container">
+      <h1 class="hero-greeting">
+        Welcome Back, <span class="highlight">{{::c.data.firstName}}</span>!
+      </h1>
+      <h2 class="hero-subheading">
+        Your Next Adventure Awaits
+      </h2>
+      
+      <div class="hero-actions">
+        <a href="?id=hrs_room_availability" 
+           class="button button-primary" 
+           role="button">
+          <i class="fa fa-search icon-sm"></i> Search Rooms
+        </a>
+        
+        <a href="?id=hrs_promotions" 
+           class="button button-secondary hero-btn-secondary" 
+           role="button">
+          View Deals
+        </a>
+      </div>
+    </div>
+  </div>
+</section>]]></template>
+    </sp_widget>
+    <sys_es_latest_script action="INSERT_OR_UPDATE">
+        <id>4602ccb783f936105d6894b6feaad321</id>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-20 08:37:07</sys_created_on>
+        <sys_id>0602ccb783f936105d6894b6feaad326</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-20 08:37:07</sys_updated_on>
+        <table>sp_widget</table>
+        <use_es_latest>true</use_es_latest>
+    </sys_es_latest_script>
+</record_update>

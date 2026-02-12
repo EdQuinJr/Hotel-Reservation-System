@@ -1,0 +1,380 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function($window, $location) {
+  var c = this;
+
+  c.goHome = function() {
+    $window.location.href = '?id=hrs_home'; // Or your home page ID
+  };
+
+  c.printTicket = function() {
+    $window.print();
+  };
+};]]></client_script>
+        <controller_as>c</controller_as>
+        <css>/* CONTAINER */
+.hrs-success-page {
+  padding: var(--space-20) var(--space-4);
+  min-height: 80vh;
+  display: flex;
+  justify-content: center;
+}
+
+.success-layout {
+  width: 100%;
+  max-width: 700px; /* Slightly narrower for receipt look */
+}
+
+/* SUCCESS ICON ANIMATION */
+.success-animation-icon {
+  width: 80px;
+  height: 80px;
+  background-color: #ECFDF5;
+  color: var(--color-success);
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40px;
+  box-shadow: 0 0 0 8px #D1FAE5;
+  animation: popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes popIn {
+  0% { transform: scale(0); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* TICKET CARD */
+.ticket-card {
+  padding: 0;
+  overflow: hidden;
+  border-top: 4px solid var(--color-success);
+}
+
+/* --- MANIFEST LIST (For Multiple Rooms) --- */
+.room-manifest {
+  background: var(--color-surface);
+}
+
+.manifest-item {
+  display: flex;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.manifest-item:last-child {
+  border-bottom: none;
+}
+
+.manifest-image {
+  width: 140px; /* Smaller image for list view */
+  background-size: cover;
+  background-position: center;
+  flex-shrink: 0;
+  border-right: 1px solid var(--color-border);
+}
+
+.manifest-details {
+  flex: 1;
+}
+
+/* SMALLER DATE BADGES FOR LIST */
+.date-badge-sm {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--size-small);
+  color: var(--color-text-primary);
+  background: var(--color-background);
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+
+/* UTILS */
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: var(--space-4);
+  font-size: var(--size-body);
+}
+
+.info-block {
+  margin-bottom: var(--space-4);
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+  .manifest-item {
+    flex-direction: column;
+  }
+  .manifest-image {
+    width: 100%;
+    height: 140px;
+    border-right: none;
+    border-bottom: 1px solid var(--color-border);
+  }
+}
+
+/* PRINT */
+@media print {
+  .hrs-success-page { padding: 0; }
+  .button { display: none; }
+  .card { box-shadow: none; border: 1px solid #000; }
+  .manifest-item { page-break-inside: avoid; }
+}</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>true</has_preview>
+        <id>widget_hrs_success_card</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {  }]]></link>
+        <name>Widget Hrs Success Card</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function() {
+  data.valid = false;
+  data.reservations = [];
+  
+  // 1. GET IDs
+  var idsParam = $sp.getParameter('sys_ids') || $sp.getParameter('sys_id');
+  
+  if (!idsParam) {
+    data.error = "No reservation reference provided.";
+    return;
+  }
+
+  var idList = idsParam.split(',');
+  var totalGrand = 0;
+  var taxGrand = 0;
+
+  // 2. QUERY
+  var gr = new GlideRecord('x_1844390_d_mei_0_reservation');
+  gr.addQuery('sys_id', 'IN', idList);
+  gr.query();
+
+  while (gr.next()) {
+    data.valid = true;
+    var item = {};
+    var isActivity = !gr.activity.nil(); // Check if this is Activity or Room
+    
+    // Common Fields
+    item.number = gr.getValue('reservation_number') || gr.getValue('number'); 
+    item.check_in = gr.getValue('check_in_date');
+    item.check_out = gr.getValue('check_out_date');
+    item.days = gr.getValue('days') || 1;
+    
+    var rTotal = parseFloat(gr.getValue('total_payment') || gr.getValue('total_price')) || 0;
+    var rTax = parseFloat(gr.getValue('tax')) || 0;
+    
+    totalGrand += rTotal;
+    taxGrand += rTax;
+    
+    // --- POLYMORPHIC LOGIC (Fixing the Room bias) ---
+    if (isActivity) {
+        // Activity Logic
+        item.room_name = gr.activity.name.toString(); // Map activity name to "room_name" field used in HTML
+        item.room_type = "Activity";
+        item.image = "x_1844390_d_mei_0.activity_placeholder.png";
+        
+        // Fetch Activity Image
+        var attAct = new GlideRecord('sys_attachment');
+        attAct.addQuery('table_sys_id', gr.getValue('activity'));
+        attAct.addQuery('content_type', 'STARTSWITH', 'image/');
+        attAct.setLimit(1);
+        attAct.orderByDesc('sys_created_on');
+        attAct.query();
+        if (attAct.next()) item.image = "/" + attAct.getValue('sys_id') + ".iix";
+
+    } else {
+        // Room Logic
+        item.room_name = gr.room.name.toString();
+        item.room_type = gr.room.type.getDisplayValue();
+        item.image = "x_1844390_d_mei_0.room_placeholder.png"; 
+
+        // Fetch Room Image
+        var attRoom = new GlideRecord('sys_attachment');
+        attRoom.addQuery('table_sys_id', gr.getValue('room'));
+        attRoom.addQuery('content_type', 'STARTSWITH', 'image/');
+        attRoom.setLimit(1);
+        attRoom.orderByDesc('sys_created_on');
+        attRoom.query();
+        if (attRoom.next()) item.image = "/" + attRoom.getValue('sys_id') + ".iix";
+    }
+
+    // Guest Details
+    if (!data.guest) {
+      data.guest = {
+        name: gr.guest.first_name + " " + gr.guest.last_name,
+        email: gr.guest.email.toString(),
+        phone: gr.guest.mobile_phone.toString()
+      };
+    }
+    
+    data.reservations.push(item);
+  }
+
+  // 3. FINAL TOTALS
+  if (data.valid) {
+    var subGrand = totalGrand - taxGrand;
+    data.pricing = {
+      total: "$" + totalGrand.toFixed(2),
+      tax: "$" + taxGrand.toFixed(2),
+      subtotal: "$" + subGrand.toFixed(2)
+    };
+    
+    // Main Reference Badge Logic
+    if (data.reservations.length > 0) {
+        data.main_ref = data.reservations[0].number;
+        if (data.reservations.length > 1) {
+          data.main_ref += " + " + (data.reservations.length - 1) + " others";
+        }
+    }
+  } else {
+    data.error = "Reservations not found.";
+  }
+
+})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-30 08:08:47</sys_created_on>
+        <sys_id>a87b1bfa838676105d6894b6feaad338</sys_id>
+        <sys_mod_count>5</sys_mod_count>
+        <sys_name>Widget Hrs Success Card</sys_name>
+        <sys_package display_value="Velara" source="x_1844390_d_mei_0">2945d42fc311b2104f493eec0501317a</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Velara">2945d42fc311b2104f493eec0501317a</sys_scope>
+        <sys_update_name>sp_widget_a87b1bfa838676105d6894b6feaad338</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-02-12 02:18:16</sys_updated_on>
+        <template><![CDATA[<div class="hrs-success-page">
+  
+  <div ng-if="!c.data.valid" class="state-container">
+    <div class="card p-12 text-center" style="max-width: 500px; margin: 0 auto;">
+      <h2 class="text-error">Booking Not Found</h2>
+      <p class="mb-8">{{c.data.error}}</p>
+      <button class="button button-secondary" ng-click="c.goHome()">Return Home</button>
+    </div>
+  </div>
+
+  <div ng-if="c.data.valid" class="success-layout">
+    
+    <div class="text-center mb-12">
+      <div class="success-animation-icon mb-6">
+        <i class="fa fa-check"></i>
+      </div>
+      <h1 class="mb-2">Booking Confirmed!</h1>
+      <p class="text-secondary" style="font-size: var(--size-h3);">
+        Thank you, {{c.data.guest.name}}. 
+        <span ng-if="c.data.reservations.length > 1">Your {{c.data.reservations.length}} rooms are secured.</span>
+        <span ng-if="c.data.reservations.length === 1">Your reservation is secured.</span>
+      </p>
+      <div class="mt-4">
+        <span class="badge badge-success">Ref: {{c.data.main_ref}}</span>
+      </div>
+    </div>
+
+    <div class="card ticket-card">
+      
+      <div class="room-manifest">
+        
+        <div ng-repeat="item in c.data.reservations" class="manifest-item">
+          
+          <div class="manifest-image" ng-style="{'background-image': 'url(' + item.image + ')'}"></div>
+          
+          <div class="manifest-details p-6">
+            <div class="flex-center" style="justify-content: space-between; margin-bottom: 8px;">
+              <small class="label text-primary">{{item.room_type}}</small>
+              <span class="badge badge-primary">{{item.number}}</span>
+            </div>
+            
+            <h3 class="mb-4">{{item.room_name}}</h3>
+            
+            <div class="flex-center" style="justify-content: flex-start; gap: 12px; flex-wrap: wrap;">
+              <div class="date-badge-sm">
+                <i class="fa fa-calendar text-secondary"></i>
+                <span>{{item.check_in}}</span>
+              </div>
+              <i class="fa fa-arrow-right text-light" style="font-size: 12px;"></i>
+              <div class="date-badge-sm">
+                <i class="fa fa-calendar text-secondary"></i>
+                <span>{{item.check_out}}</span>
+              </div>
+              <span class="text-secondary small">({{item.days}} nights)</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <hr style="margin: 0;">
+
+      <div class="section-content p-8">
+        
+        <div class="info-block">
+          <h3 class="card-title-sm">Guest Contact</h3>
+          <div class="detail-row">
+            <span class="text-secondary">Email</span>
+            <strong>{{c.data.guest.email}}</strong>
+          </div>
+          <div class="detail-row">
+            <span class="text-secondary">Phone</span>
+            <span>{{c.data.guest.phone}}</span>
+          </div>
+        </div>
+
+        <div class="info-block" style="background: var(--color-background); padding: 16px; border-radius: 8px;">
+          <h3 class="card-title-sm">Payment Summary</h3>
+          <div class="detail-row">
+            <span class="text-secondary">Subtotal</span>
+            <span>{{c.data.pricing.subtotal}}</span>
+          </div>
+          <div class="detail-row">
+            <span class="text-secondary">Taxes & Fees</span>
+            <span>{{c.data.pricing.tax}}</span>
+          </div>
+          <hr style="margin: 12px 0; border-color: var(--color-border);">
+          <div class="detail-row" style="font-size: var(--size-h3);">
+            <strong>Grand Total</strong>
+            <strong class="text-primary">{{c.data.pricing.total}}</strong>
+          </div>
+        </div>
+
+      </div>
+
+      <hr style="margin: 0;">
+
+      <div class="p-8 flex-center" style="justify-content: space-between; flex-wrap: wrap; gap: 16px;">
+        <div class="help-text">
+          <small>Questions? <a href="#">Contact Hotel Support</a></small>
+        </div>
+        <div class="action-group" style="display: flex; gap: 12px;">
+          <button class="button button-secondary" ng-click="c.printTicket()">
+            <i class="fa fa-print"></i> Print
+          </button>
+          <button class="button button-primary" ng-click="c.goHome()">
+            Done
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>]]></template>
+    </sp_widget>
+    <sys_es_latest_script action="INSERT_OR_UPDATE">
+        <id>a87b1bfa838676105d6894b6feaad338</id>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-30 08:08:47</sys_created_on>
+        <sys_id>e47b1bfa838676105d6894b6feaad33d</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-30 08:08:47</sys_updated_on>
+        <table>sp_widget</table>
+        <use_es_latest>true</use_es_latest>
+    </sys_es_latest_script>
+</record_update>

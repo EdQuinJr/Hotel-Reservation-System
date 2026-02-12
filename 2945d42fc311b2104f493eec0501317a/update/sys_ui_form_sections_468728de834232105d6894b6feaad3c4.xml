@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_ui_form_sections form_id="468728de834232105d6894b6feaad3c4" sys_domain="global" table="x_1844390_d_mei_0_hotel_user" version="3">
+        <sys_ui_form_section action="INSERT_OR_UPDATE">
+            <position>0</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2025-12-28 05:45:47</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>5e8728de834232105d6894b6feaad3ca</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_overrides/>
+            <sys_ui_form display_value="x_1844390_d_mei_0_hotel_user" name="x_1844390_d_mei_0_hotel_user" sys_domain="global" view="Default view">468728de834232105d6894b6feaad3c4</sys_ui_form>
+            <sys_ui_section caption="NULL" display_value="" name="x_1844390_d_mei_0_hotel_user" sys_domain="global" view="Default view">02ab542bc351b2104f493eec05013179</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2025-12-28 05:45:47</sys_updated_on>
+        </sys_ui_form_section>
+        <sys_ui_form_section action="INSERT_OR_UPDATE">
+            <position>1</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2025-12-28 05:45:47</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>5a8728de834232105d6894b6feaad3cc</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_overrides/>
+            <sys_ui_form display_value="x_1844390_d_mei_0_hotel_user" name="x_1844390_d_mei_0_hotel_user" sys_domain="global" view="Default view">468728de834232105d6894b6feaad3c4</sys_ui_form>
+            <sys_ui_section caption="Special Request" display_value="Special Request" name="x_1844390_d_mei_0_hotel_user" sys_domain="global" view="Default view">428728de834232105d6894b6feaad3c1</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2025-12-28 05:45:47</sys_updated_on>
+        </sys_ui_form_section>
+        <sys_ui_form action="INSERT_OR_UPDATE">
+            <name>x_1844390_d_mei_0_hotel_user</name>
+            <roles/>
+            <sys_class_name>sys_ui_form</sys_class_name>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2025-12-28 05:45:47</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>468728de834232105d6894b6feaad3c4</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>x_1844390_d_mei_0_hotel_user</sys_name>
+            <sys_overrides/>
+            <sys_package display_value="Velara" source="x_1844390_d_mei_0">2945d42fc311b2104f493eec0501317a</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="Velara">2945d42fc311b2104f493eec0501317a</sys_scope>
+            <sys_update_name>sys_ui_form_sections_468728de834232105d6894b6feaad3c4</sys_update_name>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2025-12-28 05:45:47</sys_updated_on>
+            <sys_user/>
+            <view display_value="Default view" name="NULL">Default view</view>
+            <view_name/>
+        </sys_ui_form>
+    </sys_ui_form_sections>
+</record_update>

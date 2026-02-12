@@ -4,13 +4,13 @@
             <element>name</element>
             <position>0</position>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2025-12-18 18:51:16</sys_created_on>
-            <sys_id>876bffc383f932105d6894b6feaad3dd</sys_id>
+            <sys_created_on>2025-12-23 05:53:59</sys_created_on>
+            <sys_id>3979f66083023e105d6894b6feaad3c9</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_ui_formatter/>
             <sys_ui_section caption="Room Details" display_value="Room Details" name="x_1844390_d_mei_0_room" sys_domain="global" view="Default view">ac279423c351b2104f493eec050131ae</sys_ui_section>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2025-12-18 18:51:16</sys_updated_on>
+            <sys_updated_on>2025-12-23 05:53:59</sys_updated_on>
             <sys_user/>
             <type/>
         </sys_ui_element>
@@ -18,113 +18,169 @@
             <element>type</element>
             <position>1</position>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2025-12-18 18:51:16</sys_created_on>
-            <sys_id>cf6bffc383f932105d6894b6feaad3de</sys_id>
+            <sys_created_on>2025-12-23 05:53:59</sys_created_on>
+            <sys_id>b579f66083023e105d6894b6feaad3ca</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_ui_formatter/>
             <sys_ui_section caption="Room Details" display_value="Room Details" name="x_1844390_d_mei_0_room" sys_domain="global" view="Default view">ac279423c351b2104f493eec050131ae</sys_ui_section>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2025-12-18 18:51:16</sys_updated_on>
+            <sys_updated_on>2025-12-23 05:53:59</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>bed_configuration</element>
+            <position>2</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2025-12-23 05:53:59</sys_created_on>
+            <sys_id>3579f66083023e105d6894b6feaad3cb</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Room Details" display_value="Room Details" name="x_1844390_d_mei_0_room" sys_domain="global" view="Default view">ac279423c351b2104f493eec050131ae</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2025-12-23 05:53:59</sys_updated_on>
             <sys_user/>
             <type/>
         </sys_ui_element>
         <sys_ui_element action="INSERT_OR_UPDATE">
             <element>room_status</element>
-            <position>2</position>
+            <position>3</position>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2025-12-18 18:51:16</sys_created_on>
-            <sys_id>4f6bffc383f932105d6894b6feaad3df</sys_id>
+            <sys_created_on>2025-12-23 05:53:59</sys_created_on>
+            <sys_id>b179f66083023e105d6894b6feaad3cc</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_ui_formatter/>
             <sys_ui_section caption="Room Details" display_value="Room Details" name="x_1844390_d_mei_0_room" sys_domain="global" view="Default view">ac279423c351b2104f493eec050131ae</sys_ui_section>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2025-12-18 18:51:16</sys_updated_on>
+            <sys_updated_on>2025-12-23 05:53:59</sys_updated_on>
             <sys_user/>
             <type/>
         </sys_ui_element>
         <sys_ui_element action="INSERT_OR_UPDATE">
             <element>.split</element>
-            <position>3</position>
+            <position>4</position>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2025-12-18 18:51:16</sys_created_on>
-            <sys_id>cb6bffc383f932105d6894b6feaad3e0</sys_id>
+            <sys_created_on>2025-12-23 05:53:59</sys_created_on>
+            <sys_id>3179f66083023e105d6894b6feaad3cd</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_ui_formatter/>
             <sys_ui_section caption="Room Details" display_value="Room Details" name="x_1844390_d_mei_0_room" sys_domain="global" view="Default view">ac279423c351b2104f493eec050131ae</sys_ui_section>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2025-12-18 18:51:16</sys_updated_on>
+            <sys_updated_on>2025-12-23 05:53:59</sys_updated_on>
             <sys_user/>
             <type>.split</type>
         </sys_ui_element>
         <sys_ui_element action="INSERT_OR_UPDATE">
             <element>capacity</element>
-            <position>4</position>
+            <position>5</position>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2025-12-18 18:51:16</sys_created_on>
-            <sys_id>4b6bffc383f932105d6894b6feaad3e1</sys_id>
+            <sys_created_on>2025-12-23 05:53:59</sys_created_on>
+            <sys_id>bd79f66083023e105d6894b6feaad3cd</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_ui_formatter/>
             <sys_ui_section caption="Room Details" display_value="Room Details" name="x_1844390_d_mei_0_room" sys_domain="global" view="Default view">ac279423c351b2104f493eec050131ae</sys_ui_section>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2025-12-18 18:51:16</sys_updated_on>
+            <sys_updated_on>2025-12-23 05:53:59</sys_updated_on>
             <sys_user/>
             <type/>
         </sys_ui_element>
         <sys_ui_element action="INSERT_OR_UPDATE">
             <element>room_rate</element>
-            <position>5</position>
+            <position>6</position>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2025-12-18 18:51:16</sys_created_on>
-            <sys_id>c76bffc383f932105d6894b6feaad3e2</sys_id>
+            <sys_created_on>2025-12-23 05:53:59</sys_created_on>
+            <sys_id>3d79f66083023e105d6894b6feaad3ce</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_ui_formatter/>
             <sys_ui_section caption="Room Details" display_value="Room Details" name="x_1844390_d_mei_0_room" sys_domain="global" view="Default view">ac279423c351b2104f493eec050131ae</sys_ui_section>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2025-12-18 18:51:16</sys_updated_on>
+            <sys_updated_on>2025-12-23 05:53:59</sys_updated_on>
             <sys_user/>
             <type/>
         </sys_ui_element>
         <sys_ui_element action="INSERT_OR_UPDATE">
             <element>active</element>
-            <position>6</position>
+            <position>7</position>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2025-12-18 18:51:16</sys_created_on>
-            <sys_id>476bffc383f932105d6894b6feaad3e3</sys_id>
+            <sys_created_on>2025-12-23 05:53:59</sys_created_on>
+            <sys_id>b979f66083023e105d6894b6feaad3cf</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_ui_formatter/>
             <sys_ui_section caption="Room Details" display_value="Room Details" name="x_1844390_d_mei_0_room" sys_domain="global" view="Default view">ac279423c351b2104f493eec050131ae</sys_ui_section>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2025-12-18 18:51:16</sys_updated_on>
+            <sys_updated_on>2025-12-23 05:53:59</sys_updated_on>
             <sys_user/>
             <type/>
         </sys_ui_element>
         <sys_ui_element action="INSERT_OR_UPDATE">
             <element>.end_split</element>
-            <position>7</position>
+            <position>8</position>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2025-12-18 18:51:16</sys_created_on>
-            <sys_id>c36bffc383f932105d6894b6feaad3e4</sys_id>
+            <sys_created_on>2025-12-23 05:53:59</sys_created_on>
+            <sys_id>3979f66083023e105d6894b6feaad3d0</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_ui_formatter/>
             <sys_ui_section caption="Room Details" display_value="Room Details" name="x_1844390_d_mei_0_room" sys_domain="global" view="Default view">ac279423c351b2104f493eec050131ae</sys_ui_section>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2025-12-18 18:51:16</sys_updated_on>
+            <sys_updated_on>2025-12-23 05:53:59</sys_updated_on>
             <sys_user/>
             <type>.end_split</type>
         </sys_ui_element>
         <sys_ui_element action="INSERT_OR_UPDATE">
-            <element>description</element>
-            <position>8</position>
+            <element>short_description</element>
+            <position>9</position>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2025-12-18 18:51:16</sys_created_on>
-            <sys_id>436bffc383f932105d6894b6feaad3e5</sys_id>
+            <sys_created_on>2025-12-23 05:53:59</sys_created_on>
+            <sys_id>b579f66083023e105d6894b6feaad3d1</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_ui_formatter/>
             <sys_ui_section caption="Room Details" display_value="Room Details" name="x_1844390_d_mei_0_room" sys_domain="global" view="Default view">ac279423c351b2104f493eec050131ae</sys_ui_section>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2025-12-18 18:51:16</sys_updated_on>
+            <sys_updated_on>2025-12-23 05:53:59</sys_updated_on>
             <sys_user/>
             <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>description</element>
+            <position>10</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2025-12-23 05:53:59</sys_created_on>
+            <sys_id>3579f66083023e105d6894b6feaad3d2</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Room Details" display_value="Room Details" name="x_1844390_d_mei_0_room" sys_domain="global" view="Default view">ac279423c351b2104f493eec050131ae</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2025-12-23 05:53:59</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>key_amenities</element>
+            <position>11</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2025-12-23 05:53:59</sys_created_on>
+            <sys_id>b179f66083023e105d6894b6feaad3d3</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Room Details" display_value="Room Details" name="x_1844390_d_mei_0_room" sys_domain="global" view="Default view">ac279423c351b2104f493eec050131ae</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2025-12-23 05:53:59</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>REL.x_1844390_d_mei_0_room.REL:b9edf0ca0a0a0b010035de2d6b579a03</element>
+            <position>12</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2025-12-23 05:53:59</sys_created_on>
+            <sys_id>3179f66083023e105d6894b6feaad3d4</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Room Details" display_value="Room Details" name="x_1844390_d_mei_0_room" sys_domain="global" view="Default view">ac279423c351b2104f493eec050131ae</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2025-12-23 05:53:59</sys_updated_on>
+            <sys_user/>
+            <type>list</type>
         </sys_ui_element>
         <sys_ui_section action="INSERT_OR_UPDATE">
             <caption>Room Details</caption>

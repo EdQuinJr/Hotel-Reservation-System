@@ -1,0 +1,392 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function($location, $scope, $timeout) {
+  var c = this;
+  
+  // 1. Initialize State from URL (Deep Linking support)
+  var s = $location.search();
+  c.filter = s.filter || 'all'; // all, active, upcoming, past
+  c.sort = s.sort || 'newest';
+  c.searchQuery = s.q || '';
+
+  // 2. Filter Options
+  c.filters = [
+    { id: 'all', label: 'All' },
+    { id: 'active', label: 'Active' },
+    { id: 'upcoming', label: 'Upcoming' },
+    { id: 'past', label: 'Past' }
+  ];
+
+  // 3. Sort Options
+  c.sortOptions = [
+    { id: 'newest', label: 'Newest First' },
+    { id: 'oldest', label: 'Oldest First' },
+    { id: 'checkin_asc', label: 'Check-in (Earliest)' },
+    { id: 'checkin_desc', label: 'Check-in (Latest)' }
+  ];
+
+  // --- ACTIONS ---
+
+  // A. Apply Filter
+  c.setFilter = function(id) {
+    c.filter = id;
+    $location.search('filter', id);
+    // Reset page on filter change
+    $location.search('p', 1);
+  };
+
+  // B. Apply Sort
+  c.setSort = function() {
+    $location.search('sort', c.sort);
+  };
+
+  // C. Apply Search (Debounced)
+  var searchTimeout;
+  c.updateSearch = function() {
+    if (searchTimeout) $timeout.cancel(searchTimeout);
+    
+    searchTimeout = $timeout(function() {
+      if (c.searchQuery) {
+        $location.search('q', c.searchQuery);
+      } else {
+        $location.search('q', null);
+      }
+      $location.search('p', 1); // Reset pagination
+    }, 500); // 500ms delay for performance
+  };
+
+};]]></client_script>
+        <controller_as>c</controller_as>
+        <css>/* CONTAINER - Surface Style */
+.reservations-header {
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  margin-bottom: var(--space-24);
+  box-shadow: var(--shadow-level-1);
+  width: 100%;
+}
+
+.header-content-wrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--space-20) var(--space-16);
+}
+
+/* TOP ROW LAYOUT */
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-24);
+  margin-bottom: var(--space-24);
+  flex-wrap: wrap;
+}
+
+.title-block {
+  flex: 1;
+  min-width: 200px;
+}
+
+.title-block h1 {
+  margin: 0 0 var(--space-4) 0;
+  color: var(--color-text-primary);
+  letter-spacing: var(--letter-tight);
+}
+
+.count-text {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--size-body);
+  display: flex;
+  align-items: center;
+}
+
+.text-light {
+  color: var(--color-text-light);
+}
+
+/* SEARCH BAR */
+.search-block {
+  flex: 0 0 280px;
+  max-width: 100%;
+}
+
+.input-icon-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.input-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-text-light);
+  pointer-events: none;
+}
+
+.search-input {
+  padding-left: 40px; 
+  padding-right: 36px;
+  border-radius: 8px;
+  background-color: var(--color-background);
+  border: 1px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.search-input:focus {
+  background-color: var(--color-surface);
+  border-color: var(--color-primary);
+  box-shadow: var(--shadow-focus);
+}
+
+.clear-btn {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: var(--color-text-light);
+  cursor: pointer;
+  padding: 4px;
+}
+
+.clear-btn:hover {
+  color: var(--color-text-secondary);
+}
+
+/* CONTROLS BAR */
+.controls-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-16);
+  padding-top: var(--space-4);
+}
+
+/* FILTER GROUP */
+.filter-group {
+  display: flex;
+  gap: var(--space-8);
+  flex-wrap: wrap;
+}
+
+.filter-chip {
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-family: var(--font-primary);
+  font-size: var(--size-small);
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.filter-chip:hover {
+  border-color: var(--color-text-light);
+  background-color: var(--color-background);
+}
+
+.filter-chip.active {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: white;
+  box-shadow: var(--shadow-level-2);
+}
+
+/* SORT GROUP */
+.sort-group {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.sort-label {
+  font-size: var(--size-small);
+  color: var(--color-text-light);
+  white-space: nowrap;
+}
+
+.select-wrapper {
+  position: relative;
+  min-width: 160px;
+}
+
+/* FIX: REMOVE DEFAULT BROWSER ARROW */
+.sort-select {
+  padding: 6px 32px 6px 12px;
+  font-size: var(--size-small);
+  cursor: pointer;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  height: auto;
+  min-height: 36px;
+  
+  /* Critical for removing double icon */
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+}
+
+.select-arrow {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  font-size: 10px;
+  color: var(--color-text-secondary);
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .header-top {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-16);
+  }
+  
+  .search-block {
+    flex: auto;
+    width: 100%;
+  }
+  
+  .controls-bar {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+  
+  .filter-group {
+    width: 100%;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    white-space: nowrap;
+  }
+  
+  .sort-group {
+    justify-content: space-between;
+    width: 100%;
+  }
+}</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>true</has_preview>
+        <id>widget_hrs_reservations_header</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {  }]]></link>
+        <name>widget HRS Reservations Header</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function() {
+  /* 1. INITIALIZE DATA */
+  data.activeCount = 0;
+  var userId = gs.getUserID();
+  
+  if (!userId) return; // Security Guard
+
+  /* 2. CALCULATE "ACTIVE" BOOKINGS (Currently In-House) */
+  // Logic: Status is Confirmed AND (Today is between Check-In and Check-Out)
+  var gr = new GlideRecord('x_1844390_d_mei_0_reservation');
+  gr.addQuery('guest', userId);
+  gr.addQuery('status', 'confirmed');
+  
+  // Date Logic: Check-in <= Today AND Check-out >= Today
+  var today = new GlideDate(); 
+  gr.addQuery('check_in_date', '<=', today);
+  gr.addQuery('check_out_date', '>=', today);
+  
+  gr.query();
+  data.activeCount = gr.getRowCount();
+
+})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-01-01 13:24:12</sys_created_on>
+        <sys_id>10d6766b8382fa105d6894b6feaad360</sys_id>
+        <sys_mod_count>4</sys_mod_count>
+        <sys_name>widget HRS Reservations Header</sys_name>
+        <sys_package display_value="Velara" source="x_1844390_d_mei_0">2945d42fc311b2104f493eec0501317a</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Velara">2945d42fc311b2104f493eec0501317a</sys_scope>
+        <sys_update_name>sp_widget_10d6766b8382fa105d6894b6feaad360</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-01-02 06:30:48</sys_updated_on>
+        <template><![CDATA[<div class="reservations-header">
+  <div class="header-content-wrapper">
+    
+    <div class="header-top">
+      <div class="title-block">
+        <h1>My Reservations</h1>
+        <p class="count-text" ng-if="c.data.activeCount > 0">
+          <i class="fa fa-circle text-success" style="font-size: 8px; vertical-align: middle; margin-right: 6px;"></i>
+          You have <strong class="text-primary">&nbsp;{{c.data.activeCount}}&nbsp;</strong> active stay(s) right now.
+        </p>
+        <p class="count-text text-light" ng-if="c.data.activeCount === 0">
+          Manage your upcoming and past trips.
+        </p>
+      </div>
+
+      <div class="search-block">
+        <div class="input-icon-wrapper">
+          <i class="fa fa-search input-icon"></i>
+          <input type="text" class="input search-input" 
+                 placeholder="Search bookings..." 
+                 ng-model="c.searchQuery" 
+                 ng-change="c.updateSearch()">
+          <button class="clear-btn" ng-if="c.searchQuery" ng-click="c.searchQuery=''; c.updateSearch()">
+            <i class="fa fa-times-circle"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="controls-bar">
+      
+      <div class="filter-group">
+        <button class="filter-chip" 
+                ng-repeat="f in c.filters" 
+                ng-class="{'active': c.filter === f.id}"
+                ng-click="c.setFilter(f.id)">
+          {{f.label}}
+        </button>
+      </div>
+
+      <div class="sort-group">
+        <span class="sort-label">Sort by</span>
+        <div class="select-wrapper">
+          <select class="input sort-select" 
+                  ng-model="c.sort" 
+                  ng-options="opt.id as opt.label for opt in c.sortOptions"
+                  ng-change="c.setSort()">
+          </select>
+          <i class="fa fa-chevron-down select-arrow"></i>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>]]></template>
+    </sp_widget>
+    <sys_es_latest_script action="INSERT_OR_UPDATE">
+        <id>10d6766b8382fa105d6894b6feaad360</id>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-01-01 13:24:12</sys_created_on>
+        <sys_id>1cd63aab8382fa105d6894b6feaad34a</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-01-01 13:24:12</sys_updated_on>
+        <table>sp_widget</table>
+        <use_es_latest>true</use_es_latest>
+    </sys_es_latest_script>
+</record_update>

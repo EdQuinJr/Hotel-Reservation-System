@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function($location, $scope, $rootScope) {
+  var c = this;
+  var itemsPerPage = 9; // Must match Grid limit
+
+  // 1. Initialize State
+  c.data.current = parseInt($location.search().p) || 1;
+  c.data.totalPages = 0; 
+
+  // === HELPER FUNCTION: Calculate Pages ===
+  function updatePages(totalItems) {
+    if (totalItems > 0) {
+      c.data.totalPages = Math.ceil(totalItems / itemsPerPage);
+      // Logic check: if we are on page 5 but there are only 2 pages, go back
+      if (c.data.current > c.data.totalPages) {
+        c.goToPage(1);
+      }
+    } else {
+      c.data.totalPages = 0;
+    }
+  }
+
+  // === THE FIX IS HERE ===
+  // 2. CHECK IMMEDIATELY: Did the Grid load before me?
+  if ($rootScope.hrsData && $rootScope.hrsData.total) {
+    // console.log("Found existing data!", $rootScope.hrsData); // Uncomment to debug
+    updatePages($rootScope.hrsData.total);
+  }
+
+  // 3. LISTEN FOR UPDATES: Wait for future changes
+  $rootScope.$on('hrs.results.count', function(evt, data) {
+    // console.log("Heard new data!", data); // Uncomment to debug
+    $scope.$evalAsync(function() {
+       updatePages(data.total);
+    });
+  });
+
+  // 4. Navigation Logic
+  c.goToPage = function(page) {
+    if (page < 1 || page > c.data.totalPages) return;
+    c.data.current = page;
+    $location.search('p', page);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  // 5. Array Builder
+  c.getPages = function() {
+    var pages = [];
+    for(var i = 1; i <= c.data.totalPages; i++) {
+      pages.push(i);
+    }
+    return pages;
+  };
+};]]></client_script>
+        <controller_as>c</controller_as>
+        <css>.hrs-pagination {
+  display: flex;
+  justify-content: center;
+  padding-bottom: 24px;
+  width: 100%;
+}
+
+.pagination-dots {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  background: var(--color-surface);
+  padding: var(--space-4) var(--space-12);
+  border-radius: 24px;
+  box-shadow: var(--shadow-level-2);
+  border: 1px solid var(--color-border);
+}
+
+/* Dots Styling */
+.page-dot {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: var(--color-text-secondary);
+  font-family: var(--font-primary);
+  font-size: var(--size-body);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.page-dot:hover {
+  background: var(--color-background);
+  color: var(--color-primary);
+}
+
+.page-dot.active {
+  background: var(--color-primary);
+  color: white;
+  box-shadow: var(--shadow-level-2);
+  pointer-events: none; /* Prevent clicking active page */
+}
+
+/* Arrow Styling */
+.page-arrow {
+  background: transparent;
+  border: none;
+  color: var(--color-primary);
+  cursor: pointer;
+  padding: 0 var(--space-4);
+  height: 32px;
+  width: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.2s;
+}
+
+.page-arrow:hover {
+  background-color: var(--color-background);
+  border-radius: 50%;
+}
+
+.page-arrow:disabled {
+  color: var(--color-text-light);
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.page-arrow:disabled:hover {
+  background-color: transparent;
+}</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>true</has_preview>
+        <id>widget_hrs_pagination</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {  }]]></link>
+        <name>Widget HRS Pagination</name>
+        <option_schema/>
+        <public>true</public>
+        <roles/>
+        <script><![CDATA[(function() {  /* populate the 'data' object */  /* e.g., data.table = $sp.getValue('table'); */})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-23 09:30:39</sys_created_on>
+        <sys_id>6f0b6f2483863e105d6894b6feaad38a</sys_id>
+        <sys_mod_count>4</sys_mod_count>
+        <sys_name>Widget HRS Pagination</sys_name>
+        <sys_package display_value="Velara" source="x_1844390_d_mei_0">2945d42fc311b2104f493eec0501317a</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Velara">2945d42fc311b2104f493eec0501317a</sys_scope>
+        <sys_update_name>sp_widget_6f0b6f2483863e105d6894b6feaad38a</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-23 13:29:07</sys_updated_on>
+        <template><![CDATA[<div class="hrs-pagination" ng-if="c.data.totalPages > 1">
+  <div class="pagination-dots">
+    
+    <button class="page-arrow" 
+            ng-disabled="c.data.current == 1" 
+            ng-click="c.goToPage(c.data.current - 1)"
+            aria-label="Previous Page">
+      <i class="fa fa-chevron-left"></i>
+    </button>
+
+    <button ng-repeat="p in c.getPages()" 
+            class="page-dot" 
+            ng-class="{'active': p == c.data.current}"
+            ng-click="c.goToPage(p)"
+            aria-label="Page {{p}}">
+      {{p}}
+    </button>
+
+    <button class="page-arrow" 
+            ng-disabled="c.data.current == c.data.totalPages" 
+            ng-click="c.goToPage(c.data.current + 1)"
+            aria-label="Next Page">
+      <i class="fa fa-chevron-right"></i>
+    </button>
+    
+  </div>
+</div>]]></template>
+    </sp_widget>
+    <sys_es_latest_script action="INSERT_OR_UPDATE">
+        <id>6f0b6f2483863e105d6894b6feaad38a</id>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-23 09:30:39</sys_created_on>
+        <sys_id>ab0be36483863e105d6894b6feaad300</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-23 09:30:39</sys_updated_on>
+        <table>sp_widget</table>
+        <use_es_latest>true</use_es_latest>
+    </sys_es_latest_script>
+</record_update>

@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_client_script">
+    <sys_ux_client_script action="DELETE">
+        <controller_preset/>
+        <includes/>
+        <macroponent display_value="Landing Page">e60a75a683eab2105d6894b6feaad3e7</macroponent>
+        <name>Fetch my tasks</name>
+        <preset/>
+        <required_translations>[
+    {
+        "message": "Approval due: {0}"
+    },
+    {
+        "message": "Approval overdue: {0}"
+    },
+    {
+        "message": "Approval Request: {0}"
+    }
+]</required_translations>
+        <script><![CDATA[/**
+ * @param {params} params
+ * @param {api} params.api
+ * @param {any} params.event
+ * @param {any} params.imports
+ * @param {ApiHelpers} params.helpers
+ */
+async function handler({
+    api,
+    event,
+    helpers,
+    imports
+}) {
+    const input = api.data.evam_mytasks.compositeDataViews;
+    for (var i = 0; i < input.items.length; i++) {
+        var model = input.items[i].propValues;
+        var currDate = new Date();
+        var dueDate = new Date(model.model.due_date);
+        if (model.model.due_date != "") {
+            model.highlightedHeaderLabel = await helpers.translate("Approval due: {0}", dueDate);
+            if (currDate.getTime() > dueDate.getTime()) {
+                model.highlightedHeaderBkgColor = "critical";
+                model.highlightedHeaderLabel =await helpers.translate("Approval overdue: {0}", dueDate);
+            }
+        }
+        model.title = await helpers.translate("Approval Request: {0}", model.title);
+        if (model.model.table == "sc_req_item") {
+            if (model.model.recurring_frequency != "") {
+                model.subtitle = model.subtitle + " + " + model.model.recurring_price + " " + model.model.recurring_frequency;
+            }
+        }
+        if (model.model.sys_created_on != "") {
+            var createdDate = new Date(model.model.sys_created_on);
+            model.detailValueOne = [createdDate.getFullYear(), createdDate.getMonth() + 1, createdDate.getDate()].join('-');
+        }
+    }
+    api.setState('mytaskData', input);
+}]]></script>
+        <script_api_version>2.0.0</script_api_version>
+        <sys_class_name>sys_ux_client_script</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-01-23 02:56:08</sys_created_on>
+        <sys_id>3a0ab5a683eab2105d6894b6feaad36b</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Fetch my tasks</sys_name>
+        <sys_package display_value="Velara" source="x_1844390_d_mei_0">2945d42fc311b2104f493eec0501317a</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Velara">2945d42fc311b2104f493eec0501317a</sys_scope>
+        <sys_update_name>sys_ux_client_script_3a0ab5a683eab2105d6894b6feaad36b</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-01-23 02:56:08</sys_updated_on>
+        <target>macroponent</target>
+        <type>default</type>
+    </sys_ux_client_script>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="Velara">2945d42fc311b2104f493eec0501317a</application>
+        <file_path/>
+        <instance_id>70a900d01b96fdd439a54089bd4bcb0f</instance_id>
+        <instance_name>dev198543</instance_name>
+        <name>sys_ux_client_script_3a0ab5a683eab2105d6894b6feaad36b</name>
+        <payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update table="sys_ux_client_script"&gt;&lt;sys_ux_client_script action="INSERT_OR_UPDATE"&gt;&lt;controller_preset/&gt;&lt;includes/&gt;&lt;macroponent display_value="Landing Page"&gt;e60a75a683eab2105d6894b6feaad3e7&lt;/macroponent&gt;&lt;name&gt;Fetch my tasks&lt;/name&gt;&lt;preset/&gt;&lt;required_translations&gt;[
+    {
+        "message": "Approval due: {0}"
+    },
+    {
+        "message": "Approval overdue: {0}"
+    },
+    {
+        "message": "Approval Request: {0}"
+    }
+]&lt;/required_translations&gt;&lt;script&gt;&lt;![CDATA[/**
+ * @param {params} params
+ * @param {api} params.api
+ * @param {any} params.event
+ * @param {any} params.imports
+ * @param {ApiHelpers} params.helpers
+ */
+async function handler({
+    api,
+    event,
+    helpers,
+    imports
+}) {
+    const input = api.data.evam_mytasks.compositeDataViews;
+    for (var i = 0; i &lt; input.items.length; i++) {
+        var model = input.items[i].propValues;
+        var currDate = new Date();
+        var dueDate = new Date(model.model.due_date);
+        if (model.model.due_date != "") {
+            model.highlightedHeaderLabel = await helpers.translate("Approval due: {0}", dueDate);
+            if (currDate.getTime() &gt; dueDate.getTime()) {
+                model.highlightedHeaderBkgColor = "critical";
+                model.highlightedHeaderLabel =await helpers.translate("Approval overdue: {0}", dueDate);
+            }
+        }
+        model.title = await helpers.translate("Approval Request: {0}", model.title);
+        if (model.model.table == "sc_req_item") {
+            if (model.model.recurring_frequency != "") {
+                model.subtitle = model.subtitle + " + " + model.model.recurring_price + " " + model.model.recurring_frequency;
+            }
+        }
+        if (model.model.sys_created_on != "") {
+            var createdDate = new Date(model.model.sys_created_on);
+            model.detailValueOne = [createdDate.getFullYear(), createdDate.getMonth() + 1, createdDate.getDate()].join('-');
+        }
+    }
+    api.setState('mytaskData', input);
+}]]&gt;&lt;/script&gt;&lt;script_api_version&gt;2.0.0&lt;/script_api_version&gt;&lt;sys_class_name&gt;sys_ux_client_script&lt;/sys_class_name&gt;&lt;sys_created_by&gt;admin&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2026-01-23 02:56:08&lt;/sys_created_on&gt;&lt;sys_id&gt;3a0ab5a683eab2105d6894b6feaad36b&lt;/sys_id&gt;&lt;sys_mod_count&gt;0&lt;/sys_mod_count&gt;&lt;sys_name&gt;Fetch my tasks&lt;/sys_name&gt;&lt;sys_package display_value="Velara" source="x_1844390_d_mei_0"&gt;2945d42fc311b2104f493eec0501317a&lt;/sys_package&gt;&lt;sys_policy/&gt;&lt;sys_scope display_value="Velara"&gt;2945d42fc311b2104f493eec0501317a&lt;/sys_scope&gt;&lt;sys_update_name&gt;sys_ux_client_script_3a0ab5a683eab2105d6894b6feaad36b&lt;/sys_update_name&gt;&lt;sys_updated_by&gt;admin&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2026-01-23 02:56:08&lt;/sys_updated_on&gt;&lt;target&gt;macroponent&lt;/target&gt;&lt;type&gt;default&lt;/type&gt;&lt;/sys_ux_client_script&gt;&lt;/record_update&gt;</payload>
+        <payload_hash>-1059413822</payload_hash>
+        <record_name>Fetch my tasks</record_name>
+        <reverted_from/>
+        <source>7edd971d83657a105d6894b6feaad36e</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-01-23 02:56:08</sys_created_on>
+        <sys_id>720ab5a683eab2105d6894b6feaad36f</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>19be8c7d50c0000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-01-23 02:56:08</sys_updated_on>
+        <type>UX Client Script</type>
+        <update_guid>320ab5a68beab21085c2a15c5a1dc86e</update_guid>
+        <update_guid_history>320ab5a68beab21085c2a15c5a1dc86e:-1059413822</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-01-23 02:56:56</sys_created_on>
+        <sys_db_object display_value="" name="sys_ux_client_script">sys_ux_client_script</sys_db_object>
+        <sys_id>10e8d724998949dea0e1405fecc144e4</sys_id>
+        <sys_metadata>3a0ab5a683eab2105d6894b6feaad36b</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Fetch my tasks</sys_name>
+        <sys_package display_value="Velara" source="x_1844390_d_mei_0">2945d42fc311b2104f493eec0501317a</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="Velara">2945d42fc311b2104f493eec0501317a</sys_scope>
+        <sys_scope_delete display_value="">48be9a5439be4eecab6af9449829bba1</sys_scope_delete>
+        <sys_update_name>sys_ux_client_script_3a0ab5a683eab2105d6894b6feaad36b</sys_update_name>
+        <sys_update_version display_value="sys_ux_client_script_3a0ab5a683eab2105d6894b6feaad36b">720ab5a683eab2105d6894b6feaad36f</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-01-23 02:56:56</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

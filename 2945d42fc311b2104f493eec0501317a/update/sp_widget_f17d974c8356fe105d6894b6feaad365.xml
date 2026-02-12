@@ -1,0 +1,549 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function($rootScope, $scope) {
+  var c = this;
+  
+  // --- INITIALIZATION ---
+  c.$onInit = function() {
+      // SET DEFAULT RANGE: 40 - 100
+      c.filters = {
+          allCategories: true,
+          minPrice: 40,  // Requirement: Default Min
+          maxPrice: 100  // Requirement: Default Max
+      };
+  };
+
+  // --- WATCHER: Validation against Server Data ---
+  // When the server tells us the REAL limit (e.g. 120, or 80), we must validate our defaults.
+  $scope.$watch('c.data.filterOptions.maxPriceLimit', function(realLimit) {
+      if (realLimit) {
+          // Safety Check 1: If default Max (100) is higher than available price (e.g. 80), clamp it.
+          if (c.filters.maxPrice > realLimit) {
+              c.filters.maxPrice = realLimit;
+          }
+          
+          // Safety Check 2: If default Min (40) is higher than available price, reset it.
+          if (c.filters.minPrice > realLimit) {
+              c.filters.minPrice = 0;
+          }
+      }
+  });
+
+  // --- FILTER LOGIC ---
+  c.applyFilters = function() {
+    var selectedCats = [];
+    if (!c.filters.allCategories && c.data.filterOptions.categories) {
+      c.data.filterOptions.categories.forEach(function(cat) {
+        if (cat.selected) selectedCats.push(cat.value);
+      });
+    }
+
+    var selectedDurations = [];
+    if (c.data.filterOptions.durations) {
+      c.data.filterOptions.durations.forEach(function(dur) {
+        if (dur.selected) selectedDurations.push(dur.value);
+      });
+    }
+
+    var selectedTimes = [];
+    if (c.data.filterOptions.times) {
+      c.data.filterOptions.times.forEach(function(time) {
+        if (time.selected) selectedTimes.push(time.value);
+      });
+    }
+
+    var filterPayload = {
+      categories: c.filters.allCategories ? 'all' : selectedCats,
+      durations: selectedDurations,
+      times: selectedTimes,
+      price: {
+        min: parseInt(c.filters.minPrice),
+        max: parseInt(c.filters.maxPrice)
+      }
+    };
+
+    $rootScope.$broadcast('hrs_activities_filter_applied', filterPayload);
+  };
+
+  // --- RESET FILTERS ---
+  c.resetFilters = function() {
+    c.filters.allCategories = true;
+    
+    // Reset to requirements: 40 - 100 (or limit if 100 is too high)
+    var limit = c.data.filterOptions.maxPriceLimit || 200;
+    c.filters.minPrice = 40;
+    c.filters.maxPrice = (100 > limit) ? limit : 100;
+    
+    if(c.data.filterOptions.categories) c.data.filterOptions.categories.forEach(function(x){ x.selected = false; });
+    if(c.data.filterOptions.durations) c.data.filterOptions.durations.forEach(function(x){ x.selected = false; });
+    if(c.data.filterOptions.times) c.data.filterOptions.times.forEach(function(x){ x.selected = false; });
+    
+    c.applyFilters();
+  };
+
+  // --- HELPERS ---
+  c.updateCategorySelection = function(type) {
+    if (type === 'all') {
+      if (c.filters.allCategories) {
+        c.data.filterOptions.categories.forEach(function(cat){ cat.selected = false; });
+      }
+    } else {
+      c.filters.allCategories = false;
+    }
+  };
+
+  c.validateMin = function() {
+    if (parseInt(c.filters.minPrice) > parseInt(c.filters.maxPrice) - 5) {
+      c.filters.minPrice = parseInt(c.filters.maxPrice) - 5;
+    }
+  };
+
+  c.validateMax = function() {
+    if (parseInt(c.filters.maxPrice) < parseInt(c.filters.minPrice) + 5) {
+      c.filters.maxPrice = parseInt(c.filters.minPrice) + 5;
+    }
+  };
+
+  // --- STYLE CALCULATOR ---
+  c.getRangeStyle = function() {
+    var limit = c.data.filterOptions ? c.data.filterOptions.maxPriceLimit : 0;
+    
+    // Hide bar if no limit
+    if (!limit) return { 'left': '0%', 'width': '0%' };
+
+    var minVal = parseInt(c.filters.minPrice) || 0;
+    var maxVal = parseInt(c.filters.maxPrice) || 0;
+
+    // Visual Clamp: Ensure we never calculate a width > 100%
+    if (maxVal > limit) maxVal = limit;
+    if (minVal > limit) minVal = limit;
+
+    var leftPercent = (minVal / limit) * 100;
+    var widthPercent = ((maxVal - minVal) / limit) * 100;
+    
+    return {
+      'left': leftPercent + '%',
+      'width': widthPercent + '%'
+    };
+  };
+};]]></client_script>
+        <controller_as>c</controller_as>
+        <css>/* ===== COMPONENT: SIDEBAR &amp; FILTER GROUPS ===== */
+.hrs-filters-sidebar {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: var(--space-8) var(--space-12);
+  height: fit-content;
+  box-shadow: var(--shadow-level-2);
+}
+
+.filters-header h3 {
+  margin: 0 0 var(--space-8) 0;
+  font-family: var(--font-primary);
+  font-size: var(--size-h3);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: var(--space-4);
+}
+
+.filter-group {
+  margin-bottom: var(--space-12);
+}
+
+.filter-label {
+  display: block;
+  font-family: var(--font-primary);
+  font-size: var(--size-body);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+  margin-bottom: var(--space-4);
+}
+
+/* ===== COMPONENT: DUAL RANGE SLIDER ===== */
+.price-display {
+  font-size: var(--size-small);
+  color: var(--color-primary);
+  font-weight: var(--font-weight-bold);
+  margin-bottom: var(--space-4);
+}
+
+.range-slider-container {
+  position: relative;
+  width: 100%;
+  height: 24px;
+  margin-top: var(--space-2);
+}
+
+/* 1. Gray Background Track */
+.slider-track {
+  position: absolute;
+  width: 100%;
+  height: 6px;
+  background-color: var(--color-border);
+  top: 50%;
+  transform: translateY(-50%);
+  border-radius: 3px;
+  z-index: 1;
+}
+
+/* 2. Colored Active Range */
+.slider-range {
+  position: absolute;
+  height: 6px;
+  background-color: var(--color-primary);
+  top: 50%;
+  transform: translateY(-50%);
+  border-radius: 3px;
+  z-index: 2;
+}
+
+/* 3. The Inputs (CRITICAL FIX HERE) */
+.thumb {
+  position: absolute;
+  width: 100%;
+  height: 0; /* Key: 0 height allows clicks to pass, but thumbs overflow visible */
+  top: 50%;
+  left: 0;
+  margin: 0;
+  
+  /* Reset Native Styles */
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent; /* Hides the input track */
+  border: none;
+  outline: none;
+  
+  /* KEY FIX: Opacity must be 1 so the thumb pseudo-element is visible */
+  opacity: 1; 
+  
+  /* Interaction: Allow clicking through the empty space */
+  pointer-events: none; 
+  z-index: 3;
+}
+
+/* 4. The Thumb Handle (Webkit) */
+.thumb::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  pointer-events: auto; /* Re-enable clicking ONLY on the handle */
+  
+  /* Visual Style */
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: var(--color-surface);
+  border: 2px solid var(--color-primary);
+  box-shadow: var(--shadow-level-1);
+  cursor: pointer;
+  
+  /* Positioning Fix */
+  margin-top: -10px; 
+  transition: transform 150ms ease, box-shadow 150ms ease;
+}
+
+.thumb::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+  box-shadow: var(--shadow-level-2);
+  background-color: var(--color-primary-light);
+}
+
+/* 5. The Thumb Handle (Firefox) */
+.thumb::-moz-range-thumb {
+  pointer-events: auto;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: var(--color-surface);
+  border: 2px solid var(--color-primary);
+  box-shadow: var(--shadow-level-1);
+  cursor: pointer;
+  transform: translateZ(0);
+}
+
+.thumb::-moz-range-thumb:hover {
+  transform: scale(1.1);
+  box-shadow: var(--shadow-level-2);
+}
+
+/* Remove Firefox Focus Dotted Line */
+.thumb::-moz-focus-outer {
+  border: 0;
+}
+
+/* ===== COMPONENT: CHECKBOXES ===== */
+.checkbox-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.custom-checkbox {
+  display: flex;
+  align-items: center;
+  position: relative;
+  padding-left: 28px;
+  cursor: pointer;
+  font-size: var(--size-body);
+  user-select: none;
+  color: var(--color-text-secondary);
+}
+
+.custom-checkbox input {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+  height: 0;
+  width: 0;
+}
+
+.checkmark {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 18px;
+  width: 18px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  transition: all 150ms ease;
+}
+
+.custom-checkbox:hover .checkmark {
+  border-color: var(--color-primary);
+  background-color: var(--color-background);
+}
+
+.custom-checkbox input:checked ~ .checkmark {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.checkmark:after {
+  content: "";
+  position: absolute;
+  display: none;
+  left: 6px;
+  top: 2px;
+  width: 5px;
+  height: 10px;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.custom-checkbox input:checked ~ .checkmark:after {
+  display: block;
+}
+
+.count {
+  font-size: var(--size-small);
+  color: var(--color-text-light);
+  margin-left: 4px;
+}
+
+/* ===== UTILS ===== */
+.full-width { width: 100%; justify-content: center; }
+.mb-4 { margin-bottom: var(--space-4); }</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>true</has_preview>
+        <id>widget_hrs_activity_filters</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {  }]]></link>
+        <name>Widget Hrs Activity Filters</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function() {
+  var tableName = 'x_1844390_d_mei_0_sports_activity';
+  
+  // 1. BUILD FILTER OPTIONS
+  data.filterOptions = getFilterOptions();
+
+  function getFilterOptions() {
+      var options = {
+          categories: [],
+          durations: [],
+          times: [],
+          maxPriceLimit: 200 // Default fallback
+      };
+
+      // A. Categories
+      var catAgg = new GlideAggregate(tableName);
+      catAgg.addQuery('status', '!=', 'maintenance');
+      catAgg.addAggregate('COUNT', 'category');
+      catAgg.query();
+      while(catAgg.next()) {
+          var catVal = catAgg.getValue('category');
+          if(catVal) {
+              options.categories.push({
+                  label: catAgg.getDisplayValue('category'),
+                  value: catVal,
+                  count: catAgg.getAggregate('COUNT', 'category'),
+                  selected: false
+              });
+          }
+      }
+
+      // B. Durations
+      var durAgg = new GlideAggregate(tableName);
+      durAgg.addQuery('status', '!=', 'maintenance');
+      durAgg.addAggregate('COUNT', 'duration');
+      durAgg.query();
+      while(durAgg.next()) {
+          var dVal = durAgg.getValue('duration');
+          if(dVal) {
+             var dDisplay = durAgg.getDisplayValue('duration').replace(/^1970-01-01\s+/, '');
+             options.durations.push({ label: dDisplay, value: dVal, selected: false });
+          }
+      }
+
+      // C. Max Price
+      var priceGr = new GlideRecord(tableName);
+      priceGr.addQuery('status', '!=', 'maintenance');
+      priceGr.orderByDesc('activity_rate');
+      priceGr.setLimit(1);
+      priceGr.query();
+      if (priceGr.next()) {
+          var rawRate = priceGr.getValue('activity_rate');
+          if(rawRate) {
+              // Robust Currency Parsing
+              var priceVal = (rawRate.indexOf(';') > -1) ? parseFloat(rawRate.split(';')[1]) : parseFloat(rawRate);
+              // Round up to nearest 10
+              options.maxPriceLimit = Math.ceil(priceVal / 10) * 10;
+          }
+      }
+
+      // D. Times
+      options.times = [
+          {label: 'Morning', value: 'Morning', selected: false},
+          {label: 'Afternoon', value: 'Afternoon', selected: false},
+          {label: 'Evening', value: 'Evening', selected: false}
+      ];
+
+      return options;
+  }
+})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-01-03 05:30:01</sys_created_on>
+        <sys_id>f17d974c8356fe105d6894b6feaad365</sys_id>
+        <sys_mod_count>14</sys_mod_count>
+        <sys_name>Widget Hrs Activity Filters</sys_name>
+        <sys_package display_value="Velara" source="x_1844390_d_mei_0">2945d42fc311b2104f493eec0501317a</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Velara">2945d42fc311b2104f493eec0501317a</sys_scope>
+        <sys_update_name>sp_widget_f17d974c8356fe105d6894b6feaad365</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-01-06 04:43:26</sys_updated_on>
+        <template><![CDATA[<aside class="hrs-filters-sidebar">
+  
+  <div class="filters-header">
+    <h3>Filters</h3>
+  </div>
+
+  <form class="filters-form" ng-submit="c.applyFilters()">
+
+    <div class="filter-group">
+      <label class="filter-label">Activity Category</label>
+      <div class="checkbox-list">
+        <label class="custom-checkbox">
+          <input type="checkbox" 
+                 ng-model="c.filters.allCategories"
+                 ng-change="c.updateCategorySelection('all')">
+          <span class="checkmark"></span>
+          <span class="checkbox-text">All Categories</span>
+        </label>
+
+        <label class="custom-checkbox" ng-repeat="cat in c.data.filterOptions.categories">
+          <input type="checkbox" 
+                 ng-model="cat.selected"
+                 ng-change="c.updateCategorySelection('single')">
+          <span class="checkmark"></span>
+          <span class="checkbox-text">
+            {{::cat.label}} 
+            <span class="count" ng-if="cat.count > 0">({{::cat.count}})</span>
+          </span>
+        </label>
+      </div>
+    </div>
+
+    <div class="filter-group" ng-if="c.data.filterOptions.maxPriceLimit">
+      <label class="filter-label">Price Range</label>
+      <div class="price-display">
+        Selected: ${{c.filters.minPrice}} - ${{c.filters.maxPrice}}
+      </div>
+      
+      <div class="range-slider-container">
+        <div class="slider-track"></div>
+        <div class="slider-range" ng-style="c.getRangeStyle()"></div>
+        
+        <input type="range" 
+               min="0" max="{{c.data.filterOptions.maxPriceLimit}}" step="5" 
+               ng-model="c.filters.minPrice" 
+               ng-change="c.validateMin()"
+               class="thumb thumb-left"
+               aria-label="Minimum Price">
+               
+        <input type="range" 
+               min="0" max="{{c.data.filterOptions.maxPriceLimit}}" step="5" 
+               ng-model="c.filters.maxPrice" 
+               ng-change="c.validateMax()"
+               class="thumb thumb-right"
+               aria-label="Maximum Price">
+      </div>
+    </div>
+
+    <div class="filter-group">
+      <label class="filter-label">Duration</label>
+      <div class="checkbox-list">
+        <label class="custom-checkbox" ng-repeat="dur in c.data.filterOptions.durations">
+          <input type="checkbox" ng-model="dur.selected">
+          <span class="checkmark"></span>
+          <span class="checkbox-text">{{::dur.label}}</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="filter-group">
+      <label class="filter-label">Time of Day</label>
+      <div class="checkbox-list">
+        <label class="custom-checkbox" ng-repeat="time in c.data.filterOptions.times">
+          <input type="checkbox" ng-model="time.selected">
+          <span class="checkmark"></span>
+          <span class="checkbox-text">{{::time.label}}</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="filter-actions">
+      <button type="submit" class="button button-primary full-width mb-4">
+        Apply Filters
+      </button>
+      <button type="button" class="button button-tertiary full-width" ng-click="c.resetFilters()">
+        Reset Filters
+      </button>
+    </div>
+
+  </form>
+</aside>]]></template>
+    </sp_widget>
+    <sys_es_latest_script action="INSERT_OR_UPDATE">
+        <id>f17d974c8356fe105d6894b6feaad365</id>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-01-03 05:30:01</sys_created_on>
+        <sys_id>317d974c8356fe105d6894b6feaad36a</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-01-03 05:30:01</sys_updated_on>
+        <table>sp_widget</table>
+        <use_es_latest>true</use_es_latest>
+    </sys_es_latest_script>
+</record_update>

@@ -1,7 +1,31 @@
 <?xml version="1.0" encoding="UTF-8"?><database>
     <element db_object_id="a4b8d423c351b2104f493eec050131d2" label="Sports Activity" max_length="40" name="x_1844390_d_mei_0_sports_activity" type="collection">
+        <element label="Duration" max_length="255" name="duration" type="glide_duration"/>
+        <element label="Session Time" max_length="255" name="session_time" type="glide_time"/>
         <element label="Date Time" max_length="40" name="date_time" type="glide_date_time"/>
-        <element label="Activity Rate" max_length="20" name="activity_rate" type="currency"/>
+        <element label="End Time" max_length="255" name="end_time" type="glide_date_time"/>
+        <element label="Description" max_length="500" name="description" type="string"/>
+        <element label="Capacity" max_length="40" name="capacity" type="string"/>
+        <element choice="1" label="Status" max_length="40" name="status" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Free" sequence="1" value="free"/>
+                <element inactive_on_update="false" label="In Session" sequence="0" value="in_session"/>
+                <element inactive_on_update="false" label="Maintenance" sequence="2" value="maintenance"/>
+            </choice>
+        </element>
         <element label="Name" max_length="40" name="name" type="string"/>
+        <element label="Whats Included" max_length="500" name="whats_included" type="string"/>
+        <element label="Activity Rate" max_length="20" name="activity_rate" type="currency"/>
+        <element label="Start Time" max_length="255" name="start_time" type="glide_date_time"/>
+        <element default="javascript:gs.getUserID();" dynamic_default_value="90d1921e5f510100a9ad2572f2b477fe" label="Guest" max_length="32" name="guest" reference="sys_user" type="reference" use_dynamic_default="true"/>
+        <element label="Times" max_length="40" name="times" type="string"/>
+        <element choice="1" label="Category" max_length="40" name="category" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Land Sports" sequence="1" value="land_sports"/>
+                <element inactive_on_update="false" label="Kids" sequence="3" value="kids"/>
+                <element inactive_on_update="false" label="Water Sports" sequence="0" value="water_sports"/>
+                <element inactive_on_update="false" label="Indoor" sequence="2" value="indoor"/>
+            </choice>
+        </element>
     </element>
 </database>

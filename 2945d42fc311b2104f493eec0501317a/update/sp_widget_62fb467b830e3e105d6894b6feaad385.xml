@@ -1,0 +1,509 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function($scope, $location, spUtil, $timeout) {
+  var c = this;
+  c.modalItem = null; // Stores the item pending cancellation
+
+  // Listen for URL changes
+  $scope.$on('$locationChangeSuccess', function() {
+    c.server.update(); 
+  });
+
+  // --- CUSTOM MODAL LOGIC ---
+  c.openCancelModal = function(item) {
+    c.modalItem = item;
+    // Prevent background scrolling
+    angular.element('body').css('overflow', 'hidden');
+  };
+
+  c.closeModal = function() {
+    c.modalItem = null;
+    angular.element('body').css('overflow', '');
+  };
+
+  c.confirmCancel = function() {
+    if (!c.modalItem) return;
+    
+    var item = c.modalItem;
+    c.closeModal(); // Close first to update UI
+    
+    c.server.get({
+      action: 'cancel_booking',
+      sys_id: item.sys_id
+    }).then(function(r) {
+      if (r.data.error) {
+        spUtil.addErrorMessage(r.data.error);
+      } else {
+        c.server.update(); // Refresh list
+      }
+    });
+  };
+};]]></client_script>
+        <controller_as>c</controller_as>
+        <css>/* ===== RESERVATIONS LIST ===== */
+.reservations-list { max-width: 1000px; margin: 0 auto; padding-bottom: var(--space-32); }
+
+/* ===== EMPTY STATE ===== */
+.empty-state-card { text-align: center; padding: var(--space-32); background: var(--color-surface); border-radius: 12px; border: 1px dashed var(--color-border); margin-top: var(--space-16); }
+.empty-icon { font-size: 48px; color: var(--color-text-light); margin-bottom: var(--space-16); }
+
+/* ===== CARD ===== */
+.reservation-card { display: flex; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 12px; margin-bottom: var(--space-16); box-shadow: var(--shadow-level-1); overflow: hidden; transition: all 0.2s ease; }
+.reservation-card:hover { box-shadow: var(--shadow-level-2); transform: translateY(-2px); }
+
+/* --- MEDIA --- */
+.card-media { width: 240px; background-size: cover; background-position: center; position: relative; flex-shrink: 0; }
+
+/* Status Badge (Top Left) */
+.status-badge { position: absolute; top: 12px; left: 12px; padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; text-transform: uppercase; color: white; background: rgba(0,0,0,0.6); backdrop-filter: blur(4px); display: flex; align-items: center; gap: 6px; box-shadow: 0 2px 4px rgba(0,0,0,0.2); }
+.badge-success { background: var(--color-success); }
+.badge-error { background: var(--color-error); }
+.badge-neutral { background: var(--color-text-secondary); }
+
+/* Type Badge (Top Right) - Corrected positioning */
+.type-badge { 
+  position: absolute; 
+  top: 12px; 
+  right: 12px; /* Moves it to the right */
+  left: auto; /* Resets left */
+  background: rgba(0, 0, 0, 0.6); 
+  color: white; 
+  padding: 4px 8px; 
+  border-radius: 4px; 
+  font-size: 11px; 
+  font-weight: 600; 
+  text-transform: uppercase; 
+  z-index: 2; 
+  backdrop-filter: blur(4px); 
+}
+
+/* --- BODY --- */
+.card-body { flex: 1; padding: var(--space-16); display: flex; flex-direction: column; }
+.card-header-row { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: var(--space-12); }
+.room-title { margin: 0 0 4px 0; color: var(--color-primary); font-size: var(--size-h3); }
+.meta-row { color: var(--color-text-secondary); font-size: var(--size-small); display: flex; gap: 8px; align-items: center; }
+.separator { color: var(--color-border); }
+.countdown-tag { display: inline-block; margin-top: 8px; background: var(--color-primary-light); color: var(--color-primary-dark); font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 4px; }
+.price-block { text-align: right; min-width: 100px; }
+.total-price { display: block; font-size: var(--size-h3); font-weight: 700; color: var(--color-text-primary); }
+.price-label { font-size: 11px; color: var(--color-text-secondary); }
+.ref-row { margin-bottom: var(--space-16); font-size: var(--size-small); display: flex; align-items: center; }
+.ref-label { color: var(--color-text-secondary); margin-right: 8px; }
+.ref-code { background: var(--color-background); padding: 4px 8px; border-radius: 4px; color: var(--color-text-primary); font-family: 'Monaco', 'Menlo', monospace; font-weight: 600; letter-spacing: 0.5px; border: 1px solid var(--color-border); }
+
+/* --- ACTION --- */
+.action-row { margin-top: auto; display: flex; justify-content: space-between; align-items: center; padding-top: var(--space-12); border-top: 1px dashed var(--color-border); }
+.button-group { display: flex; gap: 12px; }
+.button-sm { padding: 6px 12px; font-size: var(--size-small); min-height: 32px; }
+.btn-cancel-ghost { background: transparent; border: 1px solid transparent; color: var(--color-error); font-weight: 600; transition: all 0.2s ease; }
+.btn-cancel-ghost:hover { background-color: rgba(239, 68, 68, 0.08); color: #DC2626; }
+.btn-cancel-ghost.disabled { color: var(--color-text-light); cursor: not-allowed; opacity: 0.7; }
+.expand-btn { background: none; border: none; color: var(--color-text-secondary); font-size: var(--size-small); cursor: pointer; display: flex; align-items: center; gap: 4px; }
+.expand-btn:hover { color: var(--color-primary); }
+
+/* --- EXPANDED --- */
+.expanded-content { margin-top: var(--space-16); background-color: var(--color-background); border-radius: 8px; padding: 0; overflow: hidden; animation: slideDown 0.2s ease-out; border: 1px solid var(--color-border); }
+.info-grid { display: grid; grid-template-columns: 1fr 1.2fr; }
+.info-col { padding: 16px 20px; }
+.border-left { border-left: 1px solid var(--color-border); }
+.col-header { font-size: 11px; text-transform: uppercase; color: var(--color-text-secondary); margin-top: 0; margin-bottom: 12px; font-weight: 700; letter-spacing: 0.05em; }
+.time-row { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: var(--size-small); }
+.time-row .label { color: var(--color-text-secondary); }
+.time-row .val { color: var(--color-text-primary); font-weight: 600; }
+.policy-note { margin-top: 12px; font-size: 11px; color: var(--color-text-secondary); background: white; padding: 6px 10px; border-radius: 4px; border: 1px solid var(--color-border); display: inline-block; }
+.room-short-desc { font-size: var(--size-small); color: var(--color-text-primary); margin-bottom: 12px; line-height: 1.5; }
+.spec-row { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; color: var(--color-text-primary); font-weight: 500; font-size: var(--size-small); }
+.spec-row i { color: var(--color-text-secondary); }
+.amenities-list { display: flex; flex-wrap: wrap; gap: 6px; }
+.amenity-pill { font-size: 11px; background-color: white; border: 1px solid var(--color-border); padding: 2px 8px; border-radius: 12px; color: var(--color-text-secondary); }
+.amenity-pill.more { background-color: var(--color-background); color: var(--color-primary); font-weight: 600; }
+
+@keyframes slideDown { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+
+/* --- MODAL --- */
+.velara-modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background-color: rgba(15, 23, 42, 0.6); backdrop-filter: blur(4px); z-index: 9999; display: flex; align-items: center; justify-content: center; animation: fadeIn 0.2s ease-out; }
+.velara-modal-card { background: var(--color-surface); width: 90%; max-width: 400px; padding: 32px; border-radius: 16px; text-align: center; box-shadow: var(--shadow-level-4); animation: scaleUp 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+.modal-icon-wrapper { width: 56px; height: 56px; background-color: #FEF2F2; color: var(--color-error); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; margin: 0 auto 16px auto; }
+.velara-modal-card h3 { margin: 0 0 12px 0; color: var(--color-text-primary); font-size: var(--size-h2); }
+.velara-modal-card p { color: var(--color-text-secondary); font-size: var(--size-body); line-height: 1.5; margin-bottom: 24px; }
+.modal-actions { display: flex; flex-direction: column; gap: 12px; }
+.modal-actions .button { width: 100%; justify-content: center; min-height: 44px; }
+.button-danger { background-color: var(--color-error); color: white; border: none; box-shadow: var(--shadow-level-2); }
+.button-danger:hover { background-color: #DC2626; box-shadow: var(--shadow-level-3); }
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes scaleUp { from { transform: scale(0.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+/* --- MOBILE --- */
+@media (max-width: 768px) {
+  .reservation-card { flex-direction: column; }
+  .card-media { width: 100%; height: 160px; }
+  .card-header-row { flex-direction: column-reverse; gap: 12px; align-items: flex-start; }
+  .price-block { text-align: left; margin-bottom: 8px; }
+  .action-row { flex-direction: column; align-items: flex-start; gap: 16px; }
+  .button-group { width: 100%; flex-direction: column; }
+  .button-sm { width: 100%; justify-content: center; }
+  .expand-btn { width: 100%; justify-content: center; padding-top: 8px; }
+  .info-grid { grid-template-columns: 1fr; }
+  .border-left { border-left: none; border-top: 1px solid var(--color-border); }
+}</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>true</has_preview>
+        <id>widget_hrs_reservations_list</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {  }]]></link>
+        <name>Widget Hrs Reservations List</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function() {
+  /* 1. INITIALIZE */
+  data.reservations = [];
+  data.loading = true;
+  var userId = gs.getUserID();
+  if (!userId) return;
+
+  /* 2. GET PARAMS */
+  var filter = $sp.getParameter('filter') || 'all';
+  var sort = $sp.getParameter('sort') || 'newest';
+  
+  /* 3. BUILD QUERY */
+  var gr = new GlideRecord('x_1844390_d_mei_0_reservation');
+  gr.addQuery('guest', userId);
+
+  var todayObj = new GlideDate();
+  var todayStr = todayObj.getValue(); 
+  
+  // Filter Logic
+  if (filter === 'active') {
+    gr.addQuery('status', 'confirmed');
+    gr.addQuery('check_out_date', '>=', todayStr);
+  } 
+  else if (filter === 'upcoming') {
+    gr.addQuery('status', 'confirmed');
+    gr.addQuery('check_in_date', '>', todayStr);
+  } 
+  else if (filter === 'past') {
+    var qc = gr.addQuery('status', 'IN', 'completed,cancelled');
+    qc.addOrCondition('check_out_date', '<', todayStr);
+  }
+
+  // Sort Logic
+  if (sort === 'oldest') gr.orderBy('sys_created_on');
+  else if (sort === 'checkin_asc') gr.orderBy('check_in_date');
+  else gr.orderByDesc('sys_created_on'); 
+
+  /* 4. EXECUTE & MAP */
+  gr.query();
+  
+  while (gr.next()) {
+    var item = {};
+    var isActivity = !gr.activity.nil();
+    
+    // Core Info
+    item.sys_id = gr.getUniqueValue();
+    item.number = gr.getValue('reservation_number') || gr.getValue('number');
+    item.status = gr.getValue('status');
+    item.statusLabel = gr.getDisplayValue('status');
+    item.check_in = gr.getValue('check_in_date');
+    item.check_out = gr.getValue('check_out_date');
+    item.date_range = (item.check_in && item.check_out) ? (item.check_in + " to " + item.check_out) : "Date TBD";
+    
+    var price = parseFloat(gr.getValue('total_payment') || gr.getValue('total_price')) || 0;
+    item.price = "$" + price.toFixed(2);
+
+    // --- POLYMORPHIC MAPPING ---
+    if (isActivity) {
+        item.typeLabel = "Activity";
+        item.title = gr.activity.name.toString();
+        item.short_desc = gr.activity.description.toString();
+        var duration = gr.activity.duration.getDisplayValue(); 
+        item.duration_text = duration ? duration.replace(/^1970-01-01\s+/, '') : "";
+        item.guests = "1 Guest"; 
+        item.image = getImageUrl(gr.getValue('activity')) || "x_1844390_d_mei_0.activity_placeholder.png";
+        var included = gr.activity.whats_included.toString();
+        item.amenities = included ? included.split(/[\n,]+/) : [];
+        item.config_info = gr.activity.category.getDisplayValue(); 
+        item.start_display = extractTime(item.check_in);
+        item.end_display = extractTime(item.check_out);
+    } else {
+        item.typeLabel = "Room Stay";
+        item.title = gr.room.name.toString();
+        item.short_desc = gr.room.short_description.toString();
+        item.duration_text = (gr.getValue('days') || 1) + " Nights";
+        item.guests = ((parseInt(gr.getValue('adults')) || 0) + (parseInt(gr.getValue('children')) || 0)) + " Guests";
+        item.image = getImageUrl(gr.getValue('room')) || "x_1844390_d_mei_0.room_placeholder.png";
+        var amens = gr.room.key_amenities.toString();
+        item.amenities = amens ? amens.split(/[\n,]+/) : [];
+        item.config_info = gr.room.bed_configuration.toString();
+        item.start_display = "After 11:00 AM";
+        item.end_display = "Before 11:00 AM";
+    }
+
+    // --- ARCHITECT FIX: ROUTING ---
+    // Point BOTH types to the Success/Details page
+    item.targetUrl = "?id=hrs_booking_success&sys_id=" + item.sys_id;
+
+    // --- LOGIC: CANCELLATION & COUNTDOWN ---
+    item.can_cancel = false;
+    
+    if (item.check_in) {
+        var checkInGDT = new GlideDateTime(item.check_in + " 00:00:00");
+        var nowGDT = new GlideDateTime();
+        var gdtDeadline = new GlideDateTime(checkInGDT);
+        gdtDeadline.addDaysLocalTime(-3);
+        
+        var deadlineDate = gdtDeadline.getDate();
+        item.cancellation_deadline = deadlineDate ? deadlineDate.getByFormat('MMMM dd, yyyy') : "";
+
+        if (item.status === 'confirmed') {
+            if (nowGDT.getNumericValue() < gdtDeadline.getNumericValue()) {
+                item.can_cancel = true;
+            } else {
+                item.cancel_message = "Non-refundable (Deadline passed)";
+            }
+        }
+
+        if (item.status === 'confirmed') {
+            var msDiff = checkInGDT.getNumericValue() - nowGDT.getNumericValue();
+            var daysUntil = Math.ceil(msDiff / (1000 * 60 * 60 * 24));
+            if (daysUntil > 0) item.countdown = "In " + daysUntil + " days";
+            else if (daysUntil === 0) item.countdown = "Today!";
+        }
+    }
+
+    if (item.status === 'confirmed') item.badgeClass = 'badge-success';
+    else if (item.status === 'cancelled') item.badgeClass = 'badge-error';
+    else if (item.status === 'pending') item.badgeClass = 'badge-warning';
+    else item.badgeClass = 'badge-neutral';
+
+    data.reservations.push(item);
+  }
+  
+  if (input && input.action === 'cancel_booking') {
+      var cancelGR = new GlideRecord('x_1844390_d_mei_0_reservation');
+      if (cancelGR.get(input.sys_id)) {
+          if (cancelGR.getValue('guest') == userId) {
+              cancelGR.setValue('status', 'cancelled');
+              cancelGR.update();
+              gs.addInfoMessage("Reservation " + cancelGR.getValue('reservation_number') + " cancelled.");
+          }
+      }
+  }
+  
+  data.loading = false;
+
+  function getImageUrl(sysId) {
+    if (!sysId) return "";
+    var att = new GlideRecord('sys_attachment');
+    att.addQuery('table_sys_id', sysId);
+    att.addQuery('content_type', 'STARTSWITH', 'image/'); 
+    att.setLimit(1);
+    att.orderByDesc('sys_created_on');
+    att.query();
+    return att.next() ? "/" + att.getValue('sys_id') + ".iix" : "";
+  }
+
+  function extractTime(dtStr) {
+    if (!dtStr) return "";
+    return dtStr.indexOf(' ') > -1 ? dtStr.split(' ')[1] : dtStr;
+  }
+})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-01-02 04:55:30</sys_created_on>
+        <sys_id>62fb467b830e3e105d6894b6feaad385</sys_id>
+        <sys_mod_count>15</sys_mod_count>
+        <sys_name>Widget Hrs Reservations List</sys_name>
+        <sys_package display_value="Velara" source="x_1844390_d_mei_0">2945d42fc311b2104f493eec0501317a</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Velara">2945d42fc311b2104f493eec0501317a</sys_scope>
+        <sys_update_name>sp_widget_62fb467b830e3e105d6894b6feaad385</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-02-12 02:17:56</sys_updated_on>
+        <template><![CDATA[<div class="reservations-list">
+  
+  <div ng-if="c.data.reservations.length === 0 && !c.data.loading" class="empty-state-card">
+    <div class="empty-icon"><i class="fa fa-calendar-o"></i></div>
+    <h3>No reservations found</h3>
+    <p class="text-secondary">You haven't booked anything matching this filter.</p>
+    <a href="?id=hrs_room_availability" class="button button-primary mt-6">Book Now</a>
+  </div>
+
+  <div class="reservation-card" ng-repeat="item in c.data.reservations">
+    
+    <div class="card-media" ng-style="{'background-image': 'url(' + item.image + ')'}">
+      
+      <div class="status-badge" ng-class="item.badgeClass">
+        <i class="fa" ng-class="{
+            'fa-check': item.status == 'confirmed', 
+            'fa-times': item.status == 'cancelled', 
+            'fa-history': item.status == 'completed', 
+            'fa-clock-o': item.status == 'pending'
+        }"></i>
+        {{item.statusLabel}}
+      </div>
+      
+      <div class="type-badge" ng-if="item.typeLabel == 'Activity'">
+          {{item.typeLabel}}
+      </div>
+    </div>
+
+    <div class="card-body">
+      
+      <div class="card-header-row">
+        <div>
+          <h3 class="room-title">{{item.title}}</h3>
+          
+          <div class="meta-row">
+            <span><i class="fa fa-calendar"></i> {{item.date_range}}</span>
+            
+            <span class="separator">•</span>
+            <span>{{item.duration_text}}</span>
+            
+            <span class="separator" ng-if="item.guests_count > 0">•</span>
+            <span ng-if="item.guests_count > 0">{{item.guests}}</span>
+          </div>
+          
+          <div class="countdown-tag" ng-if="item.countdown">
+            <i class="fa fa-clock-o"></i> {{item.countdown}}
+          </div>
+        </div>
+        
+        <div class="price-block">
+          <span class="total-price">{{item.price}}</span>
+          <span class="price-label">Total</span>
+        </div>
+      </div>
+
+      <div class="ref-row">
+        <span class="ref-label">Confirmation #</span>
+        <code class="ref-code">{{item.number}}</code>
+      </div>
+
+      <div class="action-row">
+        <div class="button-group">
+         <div class="button-group">
+          <a ng-href="{{item.targetUrl}}" class="button button-secondary button-sm">
+             View Details
+          </a>
+          
+          <button class="button btn-cancel-ghost button-sm" 
+                  ng-if="item.status == 'confirmed' && item.can_cancel"
+                  ng-click="c.openCancelModal(item)">
+            Cancel
+          </button>
+          
+          <button class="button btn-cancel-ghost button-sm disabled" 
+                  ng-if="item.status == 'confirmed' && !item.can_cancel"
+                  disabled
+                  title="{{item.cancel_message}}">
+            Non-Refundable
+          </button>
+        </div>
+        
+        <button class="expand-btn" ng-click="item.expanded = !item.expanded">
+          {{item.expanded ? 'Hide Details' : 'More Info'}} 
+          <i class="fa" ng-class="item.expanded ? 'fa-chevron-up' : 'fa-chevron-down'"></i>
+        </button>
+      </div>
+
+      <div class="expanded-content" ng-if="item.expanded">
+        
+        <div class="info-grid">
+          <div class="info-col">
+            <h5 class="col-header">Schedule</h5>
+            <div class="time-block">
+              <div class="time-row">
+                <span class="label">Start / Check-in</span>
+                <span class="val">{{item.start_display}}</span>
+              </div>
+              <div class="time-row">
+                <span class="label">End / Check-out</span>
+                <span class="val">{{item.end_display}}</span>
+              </div>
+            </div>
+            
+            <div class="policy-note-wrapper" ng-if="item.status == 'confirmed'">
+              <label class="col-header mt-4">Cancellation Policy</label>
+              
+              <div class="policy-note success" ng-if="item.can_cancel">
+                <i class="fa fa-check-circle"></i>
+                <span>Free cancellation until <strong>{{item.cancellation_deadline}}</strong></span>
+              </div>
+              
+              <div class="policy-note locked" ng-if="!item.can_cancel">
+                <i class="fa fa-lock"></i>
+                <span>Deadline passed ({{item.cancellation_deadline}})</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="info-col border-left">
+            <h5 class="col-header">Details</h5>
+            <p class="room-short-desc" ng-if="item.short_desc">{{item.short_desc}}</p>
+            
+            <div class="spec-row" ng-if="item.config_info">
+              <i class="fa" ng-class="item.typeLabel == 'Activity' ? 'fa-tag' : 'fa-bed'"></i> 
+              <span>{{item.config_info}}</span>
+            </div>
+            
+            <div class="amenities-list" ng-if="item.amenities.length > 0">
+              <span class="amenity-pill" ng-repeat="a in item.amenities | limitTo:4">
+                {{a}}
+              </span>
+              <span class="amenity-pill more" ng-if="item.amenities.length > 4">
+                +{{item.amenities.length - 4}}
+              </span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <div class="velara-modal-overlay" ng-if="c.modalItem">
+    <div class="velara-modal-card">
+      <div class="modal-icon-wrapper">
+        <i class="fa fa-exclamation-triangle"></i>
+      </div>
+      <h3>Cancel Booking?</h3>
+      <p>
+        Are you sure you want to cancel your reservation for <strong>{{c.modalItem.title}}</strong>?
+        <br><br>
+        This action cannot be undone.
+      </p>
+      
+      <div class="modal-actions">
+        <button class="button button-secondary" ng-click="c.closeModal()">
+          Keep It
+        </button>
+        <button class="button button-danger" ng-click="c.confirmCancel()">
+          Yes, Cancel it
+        </button>
+      </div>
+    </div>
+  </div>
+
+</div>]]></template>
+    </sp_widget>
+    <sys_es_latest_script action="INSERT_OR_UPDATE">
+        <id>62fb467b830e3e105d6894b6feaad385</id>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-01-02 04:55:30</sys_created_on>
+        <sys_id>aafb4a7b830e3e105d6894b6feaad3b8</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-01-02 04:55:30</sys_updated_on>
+        <table>sp_widget</table>
+        <use_es_latest>true</use_es_latest>
+    </sys_es_latest_script>
+</record_update>
