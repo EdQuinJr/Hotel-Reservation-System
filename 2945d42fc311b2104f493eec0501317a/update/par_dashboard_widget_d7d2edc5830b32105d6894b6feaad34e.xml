@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="par_dashboard_widget">
+    <par_dashboard_widget action="INSERT_OR_UPDATE">
+        <canvas display_value="">b59225c5830b32105d6894b6feaad375</canvas>
+        <component display_value="Rich text">2d56f06d55f46bbd4e79b5e624beb940</component>
+        <component_props>{"html":"&lt;div style=\"padding: 20px; background: #0f172a; color: white; border-radius: 10px;\"&gt;\n&lt;h1 style=\"margin: 0; font-size: 26px;\"&gt;Hotel Reservation Performance Dashboard&lt;/h1&gt;\n&lt;p style=\"margin: 6px 0 0 0; font-size: 14px;\"&gt;Revenue analytics and reservation lifecycle insights based on completed and active bookings.&lt;/p&gt;\n&lt;/div&gt;"}</component_props>
+        <h>6</h>
+        <name/>
+        <stored_component/>
+        <sys_class_name>par_dashboard_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-02-12 05:55:22</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>d7d2edc5830b32105d6894b6feaad34e</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name/>
+        <sys_overrides/>
+        <sys_package display_value="Velara" source="x_1844390_d_mei_0">2945d42fc311b2104f493eec0501317a</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Velara">2945d42fc311b2104f493eec0501317a</sys_scope>
+        <sys_update_name>par_dashboard_widget_d7d2edc5830b32105d6894b6feaad34e</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-02-12 05:55:40</sys_updated_on>
+        <visualization/>
+        <w>48</w>
+        <widget_props/>
+        <x>0</x>
+        <y>0</y>
+    </par_dashboard_widget>
+</record_update>

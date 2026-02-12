@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="par_dashboard_widget">
+    <par_dashboard_widget action="INSERT_OR_UPDATE">
+        <canvas display_value="">b59225c5830b32105d6894b6feaad375</canvas>
+        <component display_value="Column">2bd5dc19a7ad083941b7c992a966dd78</component>
+        <component_props>{"configVersion":"23.0.0-ci-SNAPSHOT","showDataLabels":true,"disableTooltip":false,"showClosestSeriesOnHover":false,"showXGrid":false,"showDateRangeByDefault":false,"showYGrid":true,"hideYAxis0":false,"yAxis0Position":"left","hideYAxis1":false,"yAxis1Position":"right","hideYAxis2":false,"yAxis2Position":"right","hideYAxis3":false,"yAxis3Position":"right","hideYAxis4":false,"yAxis4Position":"right","showLegend":false,"showLegendValue":false,"legendPosition":"bottom","legendHorizontalAlignment":"center","legendExpandToFit":false,"yAxisStyle":"default","lineStrokeWidth":"2","chartVariation":"stacked","extensionType":"bar","showContinuousLine":true,"showMarkers":false,"rangesConfig":{},"colorConfig":{"type":"default"},"newReporting":false,"enableAddZerosAtApi":true,"additionalGroupByConfig":[{"id":"check_out_date","label":"Check Out Date","metricId":"ZEdGaWJHVjRYekU0TkRRek9UQmZaRjl0WldsZk1GOXlaWE5sY25aaGRHbHZiakUzTnpBNE56WTVOemcyTWpjPTE3NzA4NzY5ODEwMjU=","metricLabel":"Total Payment"},{"id":"check_in_date","label":"Check In Date","metricId":"ZEdGaWJHVjRYekU0TkRRek9UQmZaRjl0WldsZk1GOXlaWE5sY25aaGRHbHZiakUzTnpBNE56WTVOemcyTWpjPTE3NzA4NzY5ODEwMjU=","metricLabel":"Total Payment"}],"dataSources":[{"isDatabaseView":false,"allowRealTime":true,"label":"Reservation","sourceType":"table","tableOrViewName":"x_1844390_d_mei_0_reservation","filterQuery":"status=completed","preferredVisualizations":["d24d53f60350de7a652caf3188a46ed2"],"id":"dGFibGV4XzE4NDQzOTBfZF9tZWlfMF9yZXNlcnZhdGlvbjE3NzA4NzY5Nzg2Mjc=","dataCategories":["trend","group","simple"]}],"showHeader":true,"showTotalAggregate":false,"showSubAggregate":false,"showFirstGroupAggregate":false,"showSecondGroupAggregate":false,"hideMatrixAggregate":false,"wrapTitle":false,"showLoadingIndicator":false,"showHeaderSeparator":false,"contextMenuActions":[],"headerTitle":"Gross Sales per Month","headingLevel":2,"showBorder":true,"bareBorder":false,"telemetry":null,"showDataPassthrough":false,"showAdditionalGroupBySelector":false,"allowAdditionalGroupByPerMetric":true,"metrics":[{"dataSource":"dGFibGV4XzE4NDQzOTBfZF9tZWlfMF9yZXNlcnZhdGlvbjE3NzA4NzY5Nzg2Mjc=","id":"ZEdGaWJHVjRYekU0TkRRek9UQmZaRjl0WldsZk1GOXlaWE5sY25aaGRHbHZiakUzTnpBNE56WTVOemcyTWpjPTE3NzA4NzY5ODEwMjU=","aggregateFunction":"SUM","numberFormat":{"customFormat":false},"axisId":"primary","aggregateField":"total_payment"}],"groupBy":null,"filterPerMetric":[],"sortBy":"value","sortByOrder":"desc","trendBy":{"trendByFrequency":"month","trendByMinuteInterval":null,"trendByFields":[{"field":"check_in_date","metric":"ZEdGaWJHVjRYekU0TkRRek9UQmZaRjl0WldsZk1GOXlaWE5sY25aaGRHbHZiakUzTnpBNE56WTVOemcyTWpjPTE3NzA4NzY5ODEwMjU="}]},"showChange":null,"showChangePercentage":null,"showTarget":false,"showForecast":false,"forecastConfig":{"ZEdGaWJHVjRYekU0TkRRek9UQmZaRjl0WldsZk1GOXlaWE5sY25aaGRHbHZiakUzTnpBNE56WTVOemcyTWpjPTE3NzA4NzY5ODEwMjU=":{"periodsToForecast":"2","forecastBasedOn":{"id":"1","value":"ALL_SCORES"},"forecastMethod":{"id":"1","value":"AUTO"}}},"showForecastRange":false,"showTrend":false,"showConfidenceBand":false,"showGapPercentage":null,"showSparkline":null,"showMetricLabel":null,"showThreshold":false,"showComment":false,"showTotalValue":null,"followFilters":true,"showFilterIcon":true,"enableRealTimeUpdate":null,"enableDrilldown":true,"enableClickAndStay":false,"showDataTable":false,"enableCustomEmptyState":false,"componentId":"5fqe3u2z","emptyStateIllustration":"no-data","emptyStateHeading":"No data available.","emptyStateHeadingLevel":3,"emptyStateContent":"There are no scores available for the selected criteria. Contact your admin for more info.","emptyStateAlignment":"vertical-centered","refreshFrequency":null,"hideDevSettings":false,"configPropModifiers":{},"filterConfigurations":"@state.parFilters","showMaximumRange":false,"allowChangeDateRange":false,"applyDateRange":false,"numberOfPeriods":3,"showAbsolutePeriod":false,"scoreType":"latest","showChangeFrom":null,"startTime":null,"endTime":null,"useCurrentDateForEnd":false,"period":null,"useDataCache":false,"cacheExpirationTime":0,"showCacheTime":true,"dateFormat":"default","showRefresh":true,"showFilterAsSeparateSeries":false,"userInfo":"@context.session.user","sharedContext":{"additionalGroupByLabels":[{"label":"Check Out Date","datasourceIds":["dGFibGV4XzE4NDQzOTBfZF9tZWlfMF9yZXNlcnZhdGlvbjE3NzA4NzY5Nzg2Mjc="],"id":"check_out_date"},{"label":"Check In Date","datasourceIds":["dGFibGV4XzE4NDQzOTBfZF9tZWlfMF9yZXNlcnZhdGlvbjE3NzA4NzY5Nzg2Mjc="],"id":"check_in_date"}],"datasourceConfigurations":{"table":{"timeZone":"SESSION","useSeriesLabels":false}}},"colors":{}}</component_props>
+        <h>16</h>
+        <name/>
+        <stored_component/>
+        <sys_class_name>par_dashboard_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-02-12 06:19:33</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>29682dc1834b32105d6894b6feaad3fc</sys_id>
+        <sys_mod_count>4</sys_mod_count>
+        <sys_name/>
+        <sys_overrides/>
+        <sys_package display_value="Velara" source="x_1844390_d_mei_0">2945d42fc311b2104f493eec0501317a</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Velara">2945d42fc311b2104f493eec0501317a</sys_scope>
+        <sys_update_name>par_dashboard_widget_29682dc1834b32105d6894b6feaad3fc</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-02-12 06:50:58</sys_updated_on>
+        <visualization/>
+        <w>34</w>
+        <widget_props/>
+        <x>14</x>
+        <y>16</y>
+    </par_dashboard_widget>
+</record_update>
